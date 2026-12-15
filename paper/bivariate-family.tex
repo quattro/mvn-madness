@@ -1,8 +1,8 @@
 \section{The bivariate endpoint condition}\label{sec:bivariate}
 
-With the lift of the source fixed, we seek the nearest representative
-of the target. We show that the shortest matrix path to this
-representative projects to a minimizing Gaussian geodesic.
+We first show why minimizing over the target fiber gives the Fisher--Rao
+distance. We then use the spectrum of the target representative to
+study how the minimum changes when the mean moves away from zero.
 
 \subsection{Distance to a fiber}
 In mean and covariance coordinates $(\mu,\Sigma)$ on $\mathcal N_d$,
@@ -60,11 +60,12 @@ $\Xi\Theta$ and $-\dot\mu$. Consequently
    = g_\gamma(\dot\gamma,\dot\gamma)
       +\tfrac12\operatorname{tr}(\Theta\Xi\Theta\Xi^\top).
 \end{equation}
-The last term is nonnegative and vanishes precisely when $\Xi=0$.
-Projection therefore contracts length. Conversely, setting $\Xi=0$
-determines $\dot w$ from the mean path. Integrating with $w(0)=0$
-lifts any piecewise smooth path from the standard Gaussian to a
-length-preserving path from $I$. This is its horizontal lift.
+The last term measures the extra squared speed of the lift.
+It is nonnegative and vanishes precisely when $\Xi=0$, so projection
+cannot increase length. Conversely, given any piecewise smooth Gaussian
+path starting at the standard Gaussian, we can set $\Xi=0$ and solve
+for $\dot w$. Integrating with $w(0)=0$ gives the horizontal lift
+starting at $I$. This lift preserves length.
 
 For the trace metric on the left of \eqref{eq:lift-metric}, the unique
 constant-speed shortest path from $I$ to $G$ in the positive-definite
@@ -217,15 +218,14 @@ small positive $\varepsilon$. Differentiating
 \begin{equation}\label{eq:log-recovery}
  L_Y=\frac{DX/X-R\,DY/Y}{DR},\qquad L_X=R L_Y .
 \end{equation}
-Although a differential field need not contain primitives, in this
-case the two primitives are forced. A differential field containing
-$\mathbb C(t)$ and $w$ contains both logarithms after adjoining the
-algebraic elements $X,Y,R$.
+The right side of \eqref{eq:log-recovery} involves only algebraic
+operations and differentiation. Thus a differential field containing
+$\mathbb C(t)$ and $w$ acquires both logarithms as soon as we adjoin
+the algebraic elements $X,Y,R$.
 
-We record two converse algebraic facts for the proof below.
-First, $X,Y$ determine $S=x+y$, so \eqref{eq:coefficients} makes $w$
-algebraic over $\mathbb C(t,X,Y)$. Second, $R$ also determines $w$
-up to algebraic extension. For this assertion, first regard $w$ as an
+Conversely, $X,Y$ determine $S=x+y$, so \eqref{eq:coefficients} makes
+$w$ algebraic over $\mathbb C(t,X,Y)$. In fact the ratio $R$ alone
+suffices in place of $X,Y$. To see this, regard $w$ temporarily as an
 indeterminate. The algebraic expression
 \[
  R^2=\frac{(P_w-S_wy)^2(x^2-4)}
@@ -248,5 +248,6 @@ $N(W)-(R^2+R^{-2})M(W)$ in an indeterminate $W$ is nonzero and
 vanishes at $w$. Since $\sqrt{2t}$ is algebraic over $\mathbb C(t)$,
 $w$ is algebraic over $\mathbb C(t,R)$.
 
-How much information about the minimizing representative survives
-projection to the Gaussian manifold?
+Thus the ratio of the two logarithms retains enough information to
+recover the minimizing coordinate up to algebraic extension. We next
+show how to do the same using quantities on the Gaussian manifold.

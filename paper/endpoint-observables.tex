@@ -2,19 +2,19 @@
 \label{sec:observables}
 
 On the interval of Lemma~\ref{lem:minimizer} the minimizing geodesic
-is the projection of $G(w(t))^\tau$. Either its midpoint or the
-derivative of its length determines $w(t)$ up to algebraic extension. This will exclude both
-formulas, since Theorem~\ref{thm:gauge-obstruction} makes $w$
-transcendental over every admissible tower. We work first on
-\eqref{eq:family}, assuming the observed coordinates lie in a single
-tower of germs. Section~\ref{sec:domains} justifies this reduction for
-formulas with a choice of branches.
+is the projection of $G(w(t))^\tau$. Suppose we had an admissible
+formula for its midpoint or its length. We show that in either case
+$w$ would be algebraic over an admissible tower, contradicting
+Theorem~\ref{thm:gauge-obstruction}. We work first on \eqref{eq:family}
+and assume that all the outputs belong to a single tower of germs.
+Section~\ref{sec:domains} justifies this reduction when the formula
+allows a choice of branches.
 
 \subsection{The midpoint and the distance}\label{sec:distance}
 \paragraph*{The midpoint.}
-The lifted midpoint squares to the lifted target. One block of the
-square suffices to recover the missing coordinate of the midpoint
-up to algebraic extension.
+The lifted midpoint squares to the lifted target. We know only their
+projections, but the upper-left block of this identity gives a
+quadratic equation for the unknown coordinate of the lifted midpoint.
 Write $\mu_m$ and $\Theta_m$ for the mean and precision of the
 midpoint and set $\delta_m=\Theta_m\mu_m$. Its lift along the
 minimizing geodesic is $H=G(w)^{1/2}$. The fiber description
@@ -36,11 +36,10 @@ $(wJ_2-\mu\mu^\top/2)\Theta$, which recovers $w$. This excludes a
 midpoint formula on the family \eqref{eq:family}.
 
 \paragraph*{The distance.}
-For the distance, the information comes from varying the first target
-variance. Let $E_*(t)=E(t,w(t))=2d_{\mathrm F}^2$. Since $E_w=0$ at the
-minimum, $DE_*=\partial_t E(t,w(t))$. We can therefore obtain an
-equation for $w$ without knowing $Dw$. Using
-$E=2(\ell_X^2+\ell_Y^2)$ and \eqref{eq:stationarity}, we obtain
+Now vary the first target variance and write
+$E_*(t)=E(t,w(t))=2d_{\mathrm F}^2$. At the minimum $E_w=0$, so
+$DE_*=\partial_t E(t,w(t))$. Substituting $E=2(\ell_X^2+\ell_Y^2)$
+and using \eqref{eq:stationarity} to eliminate the logarithms gives
 \begin{equation}
   8(Dd_{\mathrm F})^2=\frac{(DE_*)^2}{E_*}
      =Q(t,w),\qquad
@@ -61,12 +60,15 @@ can be written without the logarithms as
        Q=8\,\frac{(x_wy_t-y_wx_t)^2}
                    {x_w^2(y^2-4)+y_w^2(x^2-4)}.
 \]
-The derivatives of $x,y$ are rational in the two roots and the
-coefficients of their quadratic and their derivatives. The last
-quotient is symmetric in the roots, so it is rational in $w$ over
+Implicit differentiation of the spectral quadratic expresses
+$x_w,y_w,x_t,y_t$ rationally in the roots, the coefficients and the
+derivatives of the coefficients. The quotient is symmetric in the
+roots, so it is rational in $w$ over
 $\mathbb C(t,\sqrt{2t})$. Its denominator is positive on our branch.
 
-It remains to show that $Q(t,W)$ depends on the variable $W$.
+If $Q(t,W)$ were constant in $W$, the elimination would tell us
+nothing about the minimizer. We compare its value at $W=0$ with
+its limit at infinity.
 On the branch where $x$ grows quadratically as $W\to+\infty$,
 $R\to0$ and $\partial_t\ell_X$ stays bounded. The other root
 tends to $(t+2)/\sqrt{2t}$, so $\ell_Y$ has leading
@@ -98,8 +100,10 @@ same recovery of $w$ to determine the least differential order of the distance.
 
 \subsection{Two observations at fixed arc lengths}
 
-The squaring identity also applies at two absolute lengths in the
-ratio $1:2$, even when we do not know the total length.
+The midpoint argument used the fact that doubling the time takes
+the midpoint to the target. Doubling an absolute arc length gives
+the same squaring identity for the lifts, independently of the total
+length.
 
 For $(p,q)\in U$ with $p\ne q$, let $\bar\gamma_{p,q}$ denote the
 minimizing geodesic parametrized by arc length from $p$, so that
@@ -146,10 +150,11 @@ extends the argument to the open set $U$.
 
 \subsection{From a single family to open sets and higher dimensions}\label{sec:domains}
 
-We first justify working with a single tower at a regular point of the
-line. The power curve, its midpoint, its positive length and its values
-at fixed valid absolute lengths are analytic in $t$ on the interval
-in question. Given finitely many evaluations, apply
+We must still account for the freedom to choose branches and show
+that the argument survives changes in both endpoints.
+On our interval the midpoint, the positive distance and the path
+values at fixed lengths shorter than the distance are analytic in $t$.
+Given finitely many evaluations, apply
 Definition~\ref{def:admissible} successively to obtain a common regular
 subinterval. If an analytic scalar output $f$ is a pointwise choice
 among branches $f_1,\ldots,f_m$, then $\prod_i(f-f_i)=0$ as a germ.
