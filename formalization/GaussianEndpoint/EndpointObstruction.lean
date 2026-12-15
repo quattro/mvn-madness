@@ -20,7 +20,8 @@ private theorem branch_spectral_data {g a e} (d : Data g a e) (ha : 0 < a)
     (lx : d.L′ = d.X′ / d.X) (ly : d.M′ = d.Y′ / d.Y)
     (stationary : d.L = d.R*d.M) (varying : d.R′ ≠ 0) :
     ∃ W : SpectralLogData (Coefficients a) (At a),
-      W.w = d.w ∧ W.R = d.R ∧ Transcendental (Coefficients a) W.w := by
+      W.w = d.w ∧ W.R = d.R ∧ W.lX = d.L ∧ W.lY = d.M ∧
+      Transcendental (Coefficients a) W.w := by
   obtain ⟨s₀,s₂,p₀,p₁,p₂,ns,np,n₂,hs,hp⟩ := curve
   let B := Coefficients a
   let S := B⟮d.w⟯
@@ -37,12 +38,11 @@ private theorem branch_spectral_data {g a e} (d : Data g a e) (ha : 0 < a)
     hw (mem_algebraicClosure_iff.mpr ax) (mem_algebraicClosure_iff.mpr ay) regular)
   let W : SpectralLogData B (At a) :=
     ⟨s₀,s₂,p₀,p₁,p₂,d.w,d.X,d.Y,d.R,d.L,d.M,ns,np,n₂,x,y,hs,hp,ar,varying,stationary,lx,ly⟩
-  exact ⟨W,rfl,rfl,base_obstruction W m⟩
+  exact ⟨W,rfl,rfl,rfl,rfl,base_obstruction W m⟩
 
-/-- The minimizing coordinate of the actual matrix energy supplies spectral
-logarithm data. It is transcendental over the algebraic endpoint germs, and
-algebraic over the field obtained by adjoining the stationary log ratio. -/
-theorem minimizing_spectral_data :
+/-- Keep the two logarithms tied to the actual minimum energy, so that the
+spectral field also controls the Fisher distance. -/
+theorem minimizing_spectral_energy :
     ∃ g : (ℝ × ℝ) → ℝ, AnalyticAt ℝ g (8,0) ∧ g (8,0) = 0 ∧
       ∀ᶠ p : ℝ × ℝ in 𝓝 (8,0), p.2 ≠ 0 →
         (let E := fun w => ‖cfc Real.log (diagonalLift p.1 2 p.2 p.2 w)‖^2 / 2
@@ -50,7 +50,8 @@ theorem minimizing_spectral_data :
         ∃ h : AnalyticAt ℝ (fun t => g (t,p.2)) p.1,
           ∃ W : SpectralLogData (Coefficients p.1) (At p.1),
           W.w = ofReal _ h ∧ Transcendental (Coefficients p.1) W.w ∧
-            IsAlgebraic (Coefficients p.1)⟮W.R⟯ W.w := by
+            IsAlgebraic (Coefficients p.1)⟮W.R⟯ W.w ∧
+            GermJet.Rep (W.lX^2 + W.lY^2) (fun t => Stationarity.energy t p.2 (g (t,p.2)) / 2) := by
   obtain ⟨g, hg, hg0, hm⟩ := minimizing_germs
   obtain ⟨g', _, _, hmin⟩ := Stationarity.analytic_minimizer
   refine ⟨g,hg,hg0,?_⟩
@@ -73,15 +74,40 @@ theorem minimizing_spectral_data :
     filter_upwards [hpath.tendsto.eventually hreg] with t h
     obtain ⟨h₁,h₂,h₃⟩ := h (g (t,p.2))
     exact ⟨h₁,h₂.trans h₃⟩
-  obtain ⟨W, w_eq, r_eq, w_trans⟩ := branch_spectral_data d ht regular (hcurve g d he)
+  obtain ⟨W, w_eq, r_eq, lx_eq, ly_eq, w_trans⟩ := branch_spectral_data d ht regular (hcurve g d he)
     hx hy hn hL hM hs hv
-  refine ⟨W,w_eq,w_trans,?_⟩
+  have hlogs : GermJet.Rep (W.lX^2 + W.lY^2)
+      (fun t => Stationarity.energy t p.2 (g (t,p.2)) / 2) := by
+    rw [lx_eq, ly_eq]
+    have rx : GermJet.Rep d.L (Real.log ∘ Stationarity.branchX g p.2) := rfl
+    have ry : GermJet.Rep d.M (Real.log ∘ Stationarity.branchY g p.2) := rfl
+    simp only [Stationarity.energy, mul_div_cancel_left₀ _ (by norm_num : (2:ℝ) ≠ 0)]
+    exact GermJet.rep_add (GermJet.rep_pow rx 2) (GermJet.rep_pow ry 2)
+  refine ⟨W,w_eq,w_trans,?_,hlogs⟩
   rw [w_eq,r_eq]
   apply GermJet.ratio_recovers_germ ht d.gauge d.ratio ((hpath.tendsto.eventually htrial).mono (fun _ hh => hh he)) _
     (mem_adjoin_simple_self (Coefficients p.1) d.R)
   filter_upwards [regular, hpath.tendsto.eventually htn, hpath.tendsto.eventually hmn] with t reg ht' hm'
   have min : IsLocalMin (Stationarity.energy t p.2) (g (t,p.2)) := Eventually.of_forall (hm' he).1
   exact RatioRecovery.ratio_identity_at_critical ht' he reg.1 reg.2 min.deriv_eq_zero
+
+/-- The minimizing coordinate of the actual matrix energy supplies spectral
+logarithm data. It is transcendental over the algebraic endpoint germs, and
+algebraic over the field obtained by adjoining the stationary log ratio. -/
+theorem minimizing_spectral_data :
+    ∃ g : (ℝ × ℝ) → ℝ, AnalyticAt ℝ g (8,0) ∧ g (8,0) = 0 ∧
+      ∀ᶠ p : ℝ × ℝ in 𝓝 (8,0), p.2 ≠ 0 →
+        (let E := fun w => ‖cfc Real.log (diagonalLift p.1 2 p.2 p.2 w)‖^2 / 2
+         (∀ w, E (g p) ≤ E w) ∧ (∀ w, E w = E (g p) ↔ w = g p)) ∧
+        ∃ h : AnalyticAt ℝ (fun t => g (t,p.2)) p.1,
+          ∃ W : SpectralLogData (Coefficients p.1) (At p.1),
+          W.w = ofReal _ h ∧ Transcendental (Coefficients p.1) W.w ∧
+            IsAlgebraic (Coefficients p.1)⟮W.R⟯ W.w := by
+  obtain ⟨g,hg,h₀,hs⟩ := minimizing_spectral_energy
+  refine ⟨g,hg,h₀,?_⟩
+  filter_upwards [hs] with p hp he
+  obtain ⟨hm,h,W,hw,ht,hr,_⟩ := hp he
+  exact ⟨hm,h,W,hw,ht,hr⟩
 
 /-- For the concrete family near (8,0), every finite tower of differential
 extensions of ordinary transcendence degree at most one misses the germ of

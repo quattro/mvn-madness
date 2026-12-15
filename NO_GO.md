@@ -13,7 +13,7 @@ Let the input be two Gaussians, and let the output be a minimizing Fisher–Rao 
 - Ordinary strongly normal differential extensions with the same algebraically closed constant field. This includes Picard–Vessiot extensions, which can adjoin a fundamental solution matrix for any finite linear differential system over the field already constructed.
 - Local analytic inverses of fixed primitives with derivative $e^{-p(z)}$ for polynomial $p$. This includes inverse error function evaluations.
 
-In dimension two, the obstruction holds on an open set of endpoints. In each fixed dimension greater than two, it rules out a formula that covers every pair of endpoints. The scalar problem has an elementary solution. On the witness slice the minimizing gauge has algebraic differential order exactly two. The theorem concerns the explicit classes above.
+In dimension two, the obstruction holds on an open set of endpoints. In each fixed dimension greater than two, it rules out a formula that covers every pair of endpoints. The scalar problem has an elementary solution. On the witness slice the minimizing gauge and the Fisher distance both have algebraic differential order exactly two. The theorem concerns the explicit classes above.
 
 ## The witness slice and its spectral functions
 
@@ -124,6 +124,8 @@ $$
 $$
 
 All coefficients are algebraic over $\mathbb C(t,w)$. The two partial derivations extend through the finite algebraic spectral field, and $D=\partial_t+(Dw)\partial_w$ on the germ. Thus (2) makes the field of the spectral data and $L$ differential with transcendence degree at most two. The quantities $w,Dw,D^2w$ are dependent. If $w,Dw$ were dependent, differentiating the square-free minimal relation for $Dw$ would give a differential field algebraic over $\mathbb C(t,w)$, excluded by the one-variable argument. The order is exactly two.
+
+The [distance has the same order](formalization/GaussianEndpoint/DistanceOrder.lean). For $f(t)=d_{\mathrm F}(p,q_t)$, the identity $f^2=(1+R^2)L^2$ places $f$ and all its derivatives in an algebraic extension of this differential field. Conversely, $w$ is algebraic over $\mathbb C(t,Df)$ by the distance calculation below. A differential field of transcendence degree at most one containing $f$ would therefore contradict the one-variable obstruction.
 
 Consider $T=\phi^{-1}(g)$ for a fixed function with $\phi'(z)=e^{-p(z)}$ and a polynomial $p$ of degree $d\ge2$. This includes inverse erf after a constant rescaling. Put $H=e^{p(T)}$, $b_0=Dg\ne0$. Then $DT=b_0H,\ DH/H=b_0Hp'(T)$, so $k(T,H)$ is differential with transcendence degree at most two. Constant inputs add constants. Suppose this stage first makes $w$ algebraic, and enlarge it finitely to $K$ as before. In degree two, $L$ is transcendental over $k(w)$. An algebraic $L$ would make (2) a one-variable differential extension over $k$ containing $w$, which the one-variable argument rules out.
 

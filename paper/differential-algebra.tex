@@ -306,7 +306,25 @@ Section~\ref{sec:bivariate}. Yet $w$ is transcendental over $k_0$,
 and Lemma~\ref{lem:rank-one} preserves this through both adjunctions.
 This contradiction excludes the strongly normal step.
 
-\subsection{Differential order of the minimizing coordinate}
+\subsection{Differential order of the distance and the minimizing coordinate}
+\label{sec:order}
+
+Fix $\varepsilon>0$ as in Lemma~\ref{lem:minimizer} and put
+$K=\mathbb C(t)$. We differentiate with respect to the target variance
+$t$ in \eqref{eq:family}. The \emph{algebraic differential order} of
+a germ $h$ over $K$ is the least $r$ for which
+$h,Dh,\ldots,D^rh$ are algebraically dependent over $K$, when such
+an $r$ exists. In particular, algebraic functions have order zero.
+For background on equations of least order, see
+\citet{teguia2025}.
+
+Write $K\langle h\rangle=K(h,Dh,D^2h,\ldots)$. The order equals the
+ordinary transcendence degree of this field over $K$
+\citep[Lemma~2.15 and Remark~2.16]{pogudin2023}. Indeed, the first
+$r$ terms are independent by minimality. The next is algebraic over
+the field they generate. Differentiating its separable minimal
+polynomial expresses $D^{r+1}h$ in $K(h,\ldots,D^rh)$, so this
+field already contains every derivative.
 
 \begin{proposition}\label{prop:exact-order}
 Over $\mathbb C(t)$ the minimizing fiber coordinate has algebraic differential order
@@ -334,13 +352,40 @@ partial derivations extend to the finite algebraic spectral field over
 $\mathbb C(t,w)$ by separability. On the branch the total derivative
 of a spectral function is $\partial_t+(Dw)\partial_w$ applied to
 that function. Equation~\eqref{eq:gauge-system} thus makes the spectral
-field with $L$ adjoined a differential field of ordinary transcendence
-degree at most two over $\mathbb C(t)$. It contains $w,Dw,D^2w$.
-If $w,Dw$ were dependent, $Dw$ would be algebraic over $\mathbb C(t,w)$
-since $w$ is transcendental. Differentiating its separable minimal
-polynomial would give $D^2w\in\mathbb C(t,w,Dw)$. That field would
-then be a single differential extension of transcendence degree one
-containing $w$, which the two valuation tests have excluded.
+field with $L$ adjoined a differential field of transcendence degree
+at most two over $K$. It contains $K\langle w\rangle$.
+If $K\langle w\rangle$ had transcendence degree at most one, it
+would be a single step of the kind excluded by Lemma~\ref{lem:rank-one},
+since $w$ is transcendental over $K$.
+\end{proof}
+
+One might expect the minimum value to satisfy a simpler equation
+than the minimizer. For the distance, the derivative recovers the
+minimizer up to algebraic extension, and the order stays the same.
+
+\begin{corollary}[Differential order of the Fisher--Rao distance]
+\label{cor:distance-order}
+For the family \eqref{eq:family}, the function
+$f(t)=d_{\mathrm F}(p,q_t)$ has algebraic differential order exactly
+two over $K=\mathbb C(t)$. Thus $f,Df$ are algebraically independent
+over $K$, while $D^2f$ is algebraic over $K(f,Df)$. Equivalently,
+\[
+  \operatorname{trdeg}_{K}K\langle f\rangle=2.
+\]
+\end{corollary}
+\begin{proof}
+The differential field constructed in Proposition~\ref{prop:exact-order}
+contains $R$ and $L=L_Y$. By stationarity,
+\[
+ f^2=L_X^2+L_Y^2=(1+R^2)L^2.
+\]
+Adjoining $f$ is therefore algebraic. The derivation extends to this
+field, so it contains $K\langle f\rangle$ and gives the upper bound
+of two.
+
+Conversely, Section~\ref{sec:distance} shows that $w$ is algebraic over
+$K(Df)$. If $K\langle f\rangle$ had transcendence degree at most one,
+Lemma~\ref{lem:rank-one} would keep $w$ transcendental over it.
 \end{proof}
 
 \subsection{Inverse primitives with exponential integrands}

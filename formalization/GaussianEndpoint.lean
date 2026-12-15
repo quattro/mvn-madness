@@ -6,6 +6,7 @@ import GaussianEndpoint.InvariantForms
 import GaussianEndpoint.InverseGerm
 import GaussianEndpoint.ScalarGaussian
 import GaussianEndpoint.Nielsen
+import GaussianEndpoint.DistanceOrder
 import GaussianEndpoint.SpectralPolynomial
 import GaussianEndpoint.FiniteGaussianOutputs
 import GaussianEndpoint.LinearSystemForms
@@ -78,6 +79,7 @@ lists the axioms of the principal results. See README.md for the precise scope. 
 #print axioms GaussianEndpoint.transcendental_over_rank_one_inverse_tower
 #print axioms GaussianEndpoint.inverse_endpoint_obstruction
 #print axioms GaussianEndpoint.EndpointOrder.minimizing_fiber_exact_order
+#print axioms GaussianEndpoint.DistanceOrder.fisher_distance_exact_order
 #print axioms GaussianEndpoint.EndpointDistance.inverse_fisher_distance_obstruction
 #print axioms GaussianEndpoint.inverse_fisher_midpoint_output
 #print axioms GaussianEndpoint.inverse_two_fisher_samples
