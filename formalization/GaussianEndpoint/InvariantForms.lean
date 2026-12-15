@@ -35,7 +35,7 @@ theorem exact_log_disjoint (L M U V : K) :
       div_eq_mul_inv, mul_smul, algebraMap_smul]
   rw [← hex, (RationalLog.differential_zero_iff_algebraic l).mpr halg]
 
-private theorem relative_changes (l u l' u' : K) (hu : u ≠ 0) (hu' : u' ≠ 0)
+theorem relative_changes (l u l' u' : K) (hu : u ≠ 0) (hu' : u' ≠ 0)
     (h : KaehlerDifferential.D k K l' - u'⁻¹ • KaehlerDifferential.D k K u' =
       KaehlerDifferential.D k K l - u⁻¹ • KaehlerDifferential.D k K u) :
     IsAlgebraic k (l'-l) ∧ IsAlgebraic k (u'/u) := by
@@ -301,13 +301,13 @@ open scoped Differential
 variable [Differential k] [Differential K] [DifferentialAlgebra k K]
   [Differential.ContainConstants k K]
 
-omit [CharZero k] in
+omit [CharZero k] [Differential.ContainConstants k K] in
 /-- In a horizontal basis, a horizontal form has constant coefficients.
 The commutator of each coordinate derivation is zero because its
 evaluations on the basis are derivatives of zeros and ones. -/
-theorem horizontal_coefficients {ι : Type*} (b : Module.Basis ι K Ω[K⁄k])
+theorem horizontal_coord_deriv {ι : Type*} (b : Module.Basis ι K Ω[K⁄k])
     (hb : ∀ i, IsHorizontal (b i)) (ω : Ω[K⁄k]) (hω : IsHorizontal ω) (i : ι) :
-    ∃ a : k, algebraMap k K a = b.coord i ω := by
+    (b.coord i ω)′ = 0 := by
   classical
   let f := b.coord i
   let L := (relativeCommutator (f.compDer (KaehlerDifferential.D k K))).liftKaehlerDifferential
@@ -319,10 +319,15 @@ theorem horizontal_coefficients {ι : Type*} (b : Module.Basis ι K Ω[K⁄k])
     by_cases hj : j=i
     · simp [f, Module.Basis.coord_apply, hj]
     · simp [f, Module.Basis.coord_apply, hj]
-  apply mem_range_of_deriv_eq_zero k
   calc
     _ = L ω := hω f
     _ = 0 := by rw [hzero]; rfl
+
+omit [CharZero k] in
+theorem horizontal_coefficients {ι : Type*} (b : Module.Basis ι K Ω[K⁄k])
+    (hb : ∀ i, IsHorizontal (b i)) (ω : Ω[K⁄k]) (hω : IsHorizontal ω) (i : ι) :
+    ∃ a : k, algebraMap k K a = b.coord i ω :=
+  mem_range_of_deriv_eq_zero k (horizontal_coord_deriv b hb ω hω i)
 
 /-- Equivariance of the coordinate derivations describes invariance of
 the chosen coframe under a family of field automorphisms. It acts on

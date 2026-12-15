@@ -1,6 +1,7 @@
 import GaussianEndpoint.EndpointDistance
 import GaussianEndpoint.NormalizedJet
 import GaussianEndpoint.NormalizedEndpoint
+import GaussianEndpoint.NormalizedOutputTransfer
 
 /-! The Fisher distance envelope on the full normalized bivariate parameter chart. -/
 namespace GaussianEndpoint.NormalizedDistance
@@ -246,15 +247,15 @@ private theorem analytic_norm {g : Params → ℝ} (hg : AnalyticAt ℝ g base) 
   congr 1
   ring
 
-/-- The distance defined as the infimum of Fisher lengths, and its derivative in
-the first variance coordinate, lie outside every finite mixed tower on the
-open set of nearby endpoints with positive product of mean coordinates. -/
-theorem inverse_fisher_distance_obstruction :
+/-- Transfer any normalized obstruction to distance and its derivative
+when the relative algebraic closures are differential fields. -/
+theorem distance_of_obstruction (allowed : GermFieldClass) (obs : GermObstruction allowed)
+    (closed : ∀ a F, allowed a F → DifferentiallyClosed (closedStage F)) :
     ∀ᶠ p : Params in 𝓝 base, positiveMeans p →
       ∃ hd : AnalyticAt ℝ (fun t => fisher (t,p.2)) p.1,
-        ∀ F : IntermediateField (RationalParameter p.1) (At p.1), RankOneInverseTower F →
+        ∀ F : IntermediateField (RationalParameter p.1) (At p.1), allowed p.1 F →
           Transcendental F (ofReal _ hd) ∧ Transcendental F (ofReal _ hd)′ := by
-  obtain ⟨g,hg,h0,hm⟩ := mixed_endpoint_obstruction
+  obtain ⟨g,hg,h0,hm⟩ := obs
   have hb : ∀ᶠ p : Params in 𝓝 base, 0 < p.2.1 :=
     continuousAt_const.eventually_lt (by fun_prop) (by norm_num)
   have hab : ∀ᶠ p : Params in 𝓝 base, p.2.1 < p.1 :=
@@ -267,7 +268,7 @@ theorem inverse_fisher_distance_obstruction :
     have hr (k : ℝ) : SPDDistance.radius (diagonalLift p.1 p.2.1 p.2.2.1 p.2.2.2 (g p)) ≤
         SPDDistance.radius (diagonalLift p.1 p.2.1 p.2.2.1 p.2.2.2 k) :=
       Real.sqrt_le_sqrt (div_le_div_of_nonneg_right (least k) (by norm_num))
-    refine ⟨fun k => by simpa only [←eq] using least k,?_⟩
+    refine ⟨fun k => by simpa only [← eq, endpoint] using least k,?_⟩
     rw [fisher,(FisherDistance.minimizing_power (b.trans ab) b hr).1,
       SPDDistance.radius,ENNReal.toReal_ofReal (Real.sqrt_nonneg _),eq]
     rfl
@@ -291,9 +292,20 @@ theorem inverse_fisher_distance_obstruction :
     rw [eqt.deriv_eq]
     exact pointwise_envelope (t := t) b ab huv aw.differentiableAt aq.differentiableAt h1 (h2.trans h3) min.deriv_eq_zero
   have J := rn.self_of_nhds
-  exact ⟨hd, scalar_tower_conclusion hw hd htr (fun _ dd =>
+  exact ⟨hd, fun F hF ↦ scalar_conclusion_of hw hd F (htr F hF) (closed _ F hF) (fun _ dd =>
     derivative_recovers_germ (J.2.1.trans J.2.2.1) J.2.1 hw hd
       (loc.mono fun t H => H.2.2.2.2 huv) env dd)⟩
+
+/-- The distance defined as the infimum of Fisher lengths, and its derivative in
+the first variance coordinate, lie outside every finite mixed tower on the
+open set of nearby endpoints with positive product of mean coordinates. -/
+theorem inverse_fisher_distance_obstruction :
+    ∀ᶠ p : Params in 𝓝 base, positiveMeans p →
+      ∃ hd : AnalyticAt ℝ (fun t => fisher (t,p.2)) p.1,
+        ∀ F : IntermediateField (RationalParameter p.1) (At p.1), RankOneInverseTower F →
+          Transcendental F (ofReal _ hd) ∧ Transcendental F (ofReal _ hd)′ :=
+  distance_of_obstruction (fun _ F ↦ RankOneInverseTower F) mixed_endpoint_obstruction
+    (fun _ F t ↦ closed_relative_tower F t)
 
 /-- There is a nonempty open set in the four independent normalized coordinates
 on which the scalar distance and its derivative are both excluded. -/

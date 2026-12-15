@@ -25,7 +25,7 @@ matrix realization
 \]
 The projection reads off the upper-left precision block $\Theta$ and its
 adjacent column $\Theta\mu$. The block Cholesky decomposition gives all
-representatives of the target in this space:
+representatives of the target in this space in the form
 \begin{equation}\label{eq:lift}
 \begin{split}
   G(w)&=L(w)\operatorname{diag}(\Theta,1,\Sigma)L(w)^\top,\\
@@ -42,29 +42,46 @@ $\mu$, while its skew-symmetric part is any $2\times2$ skew-symmetric matrix.
 We refer to $w$ as the fiber coordinate. The same representation with general
 $\Theta$ will be used at intermediate points of the path.
 
-At the identity the horizontal lift of $(h,B)$ is
+We give the metric calculation because both the minimization and the
+unit of arc length depend on it. Allow $\mu,\Sigma,w$ to vary along
+a smooth path, write $\gamma=(\mu,\Sigma)$, and put
 \[
- V=\begin{pmatrix}-B&h&0\\h^\top&0&-h^\top\\0&-h&B\end{pmatrix},
- \qquad \tfrac14\operatorname{tr}(V^2)
-       =\|h\|^2+\tfrac12\operatorname{tr}(B^2).
+ \Xi=\dot w J_2+\tfrac12(\mu\dot\mu^\top-\dot\mu\mu^\top).
 \]
-Here horizontal means perpendicular to the tangent space of the fiber.
-Thus one quarter of the affine-invariant trace metric upstairs induces
-\eqref{eq:metric}; equivariance under the affine action gives the same
-normalization at other base points. The symmetric space is totally geodesic
-in the positive-definite cone. Its minimizing segment from $I$ to $G$ is
-$G^\tau$ and has length $\|\log G\|_{\mathrm F}/2$ in this normalization.
-Projection contracts lengths, and a minimizing geodesic in the complete
-Gaussian manifold lifts horizontally through $I$ with its length preserved.
-Minimizing upstairs over the entire endpoint fiber therefore gives
+This is the lower-left block of $L^{-1}\dot L$. In the frame given by
+$L$, the diagonal blocks of $\dot G$ are $\dot\Theta,0,\dot\Sigma$,
+and the three blocks below them are $\dot\mu^\top\Theta$,
+$\Xi\Theta$ and $-\dot\mu$. Consequently
+\begin{equation}\label{eq:lift-metric}
+ \tfrac14\operatorname{tr}\bigl((G^{-1}\dot G)^2\bigr)
+   = g_\gamma(\dot\gamma,\dot\gamma)
+      +\tfrac12\operatorname{tr}(\Theta\Xi\Theta\Xi^\top).
+\end{equation}
+The last term is nonnegative and vanishes precisely when $\Xi=0$.
+Projection therefore contracts length. Conversely, setting $\Xi=0$
+determines $\dot w$ from the mean path. Integrating with $w(0)=0$
+lifts any piecewise smooth path from the standard Gaussian to a
+length-preserving path from $I$. This is its horizontal lift.
+
+For the trace metric on the left of \eqref{eq:lift-metric}, the unique
+constant-speed shortest path from $I$ to $G$ in the positive-definite
+cone is $G^\tau$ and has length $\|\log G\|_{\mathrm F}/2$
+\citep[Ch.~6]{bhatia2007}. It stays in the lifted space since
+$\mathcal J G^\tau\mathcal J=G^{-\tau}$. Every horizontal lift ending
+over $q$ has length at least the infimum of these matrix distances
+over $w$. Conversely each matrix path projects to a path to $q$ of
+at most its length. The infimum is attained by the growth estimate
+below, so
 \begin{equation}\label{eq:lift-distance}
  d_{\mathrm F}(p,q)^2=\tfrac12\min_{w\in\mathbb R}E(w),
  \qquad E(w)=\tfrac12\|\log G(w)\|_{\mathrm F}^2 .
 \end{equation}
-Conversely, the projected segment for any minimizing representative attains the
-distance. If the minimizing representative is unique, every minimizing Gaussian
-geodesic lifts from $I$ to that representative. The unique minimizing
-segment between these two matrices then gives a unique geodesic downstairs.
+At a minimizing representative the projected path has the full length
+of the power curve. Equality in \eqref{eq:lift-metric} then holds
+along the curve, so the projection has constant speed. Conversely,
+the horizontal lift of any constant-speed minimizing geodesic must be
+the power curve to a minimizing representative. Uniqueness of the
+representative thus implies uniqueness of the geodesic.
 
 \subsection{Two spectral logarithms}
 The block exchange matrix $\mathcal J$ conjugates $G$ to $G^{-1}$. Write the eigenvalues as
@@ -96,7 +113,7 @@ $\ell_Y=\log Y=(A-B)/2$. Thus $E=2(\ell_X^2+\ell_Y^2)$. Both
 logarithm arguments are algebraic functions of the endpoint and $w$.
 
 \subsection{A unique analytic minimizing representative}
-The dependence of \eqref{eq:invariants} on $w$ is particularly simple:
+Collecting powers of $w$ in \eqref{eq:invariants} gives
 \begin{equation}\label{eq:coefficients}
  \begin{gathered}
  S=S_0+s_2w^2,\qquad P=P_0+p_1w+p_2w^2,\\
@@ -104,7 +121,14 @@ The dependence of \eqref{eq:invariants} on $w$ is particularly simple:
  p_2=a^{-1}+b^{-1}.
  \end{gathered}
 \end{equation}
-The subscript zero denotes evaluation at $w=0$. Specialize to
+The subscript zero denotes evaluation at $w=0$. For any fixed target,
+$P=xy$ tends to infinity as $|w|\to\infty$, hence so do $x$ and
+$E$. This proves attainment in \eqref{eq:lift-distance}. The linear
+coefficient $p_1$ is nonzero precisely when the two eigenvalues differ
+and both mean components are nonzero. It will be essential in
+Lemma~\ref{lem:spectral-valuations}.
+
+Specialize to
 \eqref{eq:family}, so $a=t$, $b=2$ and $u=v=\varepsilon$. We display both
 variables in $E(t,w)$ and hold $\varepsilon$ fixed when differentiating in $t$.
 
@@ -129,9 +153,7 @@ so these derivatives also give the extensions at spectral collisions.
 
 Here $p_1<0$. By \eqref{eq:coefficients}, $E_w=E_S S_w+E_P P_w$ is
 negative on $w\le0$ and positive on $w\ge c=-p_1/(2p_2)$.
-Every critical point belongs to $(0,c)$. Since $P\to\infty$ with $|w|$,
-at least one of the spectral logarithms tends to infinity and $E$ attains a
-minimum. At $\varepsilon=0$ the interval collapses to zero and
+Every critical point, in particular every minimum, belongs to $(0,c)$. At $\varepsilon=0$ the interval collapses to zero and
 $E_{ww}(t,0)=2s_2E_S+2p_2E_P>0$. At $t=8$ the roots are distinct,
 $x=17/4$ and $y=5/2$. The analytic implicit function theorem gives one
 critical point near $(t,\varepsilon,w)=(8,0,0)$, with positive second
@@ -139,6 +161,33 @@ derivative. Since $c=O(\varepsilon^2)$ uniformly for $t$ near $8$, this
 neighborhood contains every critical point for sufficiently small
 $\varepsilon$.
 \end{proof}
+
+\begin{remark}[Choosing the endpoint representative]\label{rem:representatives}
+The endpoint prescription in \citet[Eqs.~(6)--(9)]{nielsen2023pmlr}
+requires care. As printed, its product $M_iD_iM_i^\top$ uses a
+block diagonal $M_i$ and a unit lower triangular $D_i$. Even at
+$\mu_i=0$ it has upper-left block $\Sigma_i^{-2}$, so inverting this
+block returns $\Sigma_i^2$. This issue with the displayed factors
+is separate from the choice of horizontal lift.
+
+Consider instead the valid representative \eqref{eq:lift} with $w=0$.
+On \eqref{eq:family} we have $E_w(t,0)=p_1 E_P<0$. In fact the
+projection of $G(0)^\tau$ cannot be the constant-speed minimizing
+geodesic. To see this, write $V=\log G(0)$ and let $C$ be its lower-left
+$2\times2$ block. If $N$ has block $J_2$ in that position and zeros
+elsewhere, then $G(w)=(I+wN)G(0)(I+wN)^\top$. Differentiating the trace
+of $\tfrac12(\log G)^2$ gives
+\[
+  E_w(t,0)=\operatorname{tr}\bigl(VG(0)^{-1}G_w(0)\bigr)
+          =2\operatorname{tr}(C^\top J_2),
+\]
+so $C\ne0$. Write $(h,B)$ for the projected initial velocity. Since
+the source is standard, the first block row of $V$ is $(-B,h,C^\top)$.
+The second derivative of the projected precision at time zero is the
+upper-left block of $V^2$, namely $B^2+hh^\top+C^\top C$. The
+horizontal lift of a minimizing geodesic with that velocity would have
+$C=0$ by \eqref{eq:lift-metric} and hence a different second derivative.
+\end{remark}
 
 \subsection{What stationarity determines}
 Retain $\ell_X,\ell_Y$ for the functions of the independent variables
@@ -150,16 +199,24 @@ therefore gives $x_w>0$ and $y_w<0$. At the minimum $E_w=0$ becomes
 \end{equation}
 The partial derivatives are logarithmic derivatives of algebraic functions,
 so $R$ is algebraic over $\mathbb C(t,w)$. Write $D=d/dt$ along the
-minimizing branch. At zero mean the ratio $L_X/L_Y$ equals
-$(\log t+\log 2)/(\log t-\log 2)$. Its derivative at $8$ is nonzero.
-Analyticity of the minimizing branch gives $DR\ne0$ on a smaller interval
-for all sufficiently small positive $\varepsilon$. Differentiating
+minimizing branch. At $\varepsilon=0$ both partial derivatives in the
+quotient defining $R$ vanish. To pass to this limit we use the analytic
+ratio $L_X/L_Y$ on the minimizing branch, where $L_Y>0$. At zero mean
+\[
+ \frac{L_X}{L_Y}=\frac{\log t+\log 2}{\log t-\log 2},
+ \qquad D\!\left(\frac{L_X}{L_Y}\right)
+        =-\frac{2\log 2}{t(\log t-\log 2)^2}.
+\]
+Thus $DR\ne0$ on a smaller interval about $8$ for all sufficiently
+small positive $\varepsilon$. Differentiating
 \eqref{eq:stationarity} now yields
 \begin{equation}\label{eq:log-recovery}
  L_Y=\frac{DX/X-R\,DY/Y}{DR},\qquad L_X=R L_Y .
 \end{equation}
-Thus any differential field containing the minimizing fiber coordinate
-contains both logarithms after a finite algebraic extension.
+Although a differential field need not contain primitives, in this
+case the two primitives are forced. A differential field containing
+$\mathbb C(t)$ and $w$ contains both logarithms after adjoining the
+algebraic elements $X,Y,R$.
 
 We record two converse algebraic facts for the proof below.
 First, $X,Y$ determine $S=x+y$, so \eqref{eq:coefficients} makes $w$
@@ -181,7 +238,9 @@ infinity, choosing $x$ as the root with a pole gives
 Indeed, dividing the spectral quadratic by $w^2$ gives a simple finite root
 $p_2/s_2$ at $w^{-1}=0$ and determines its linear term. On this branch
 $R=O(w^{-1})$. The rational function $R^2+R^{-2}$ is therefore
-nonconstant. Over any coefficient field $k$ containing
-$\mathbb C(t,\sqrt{2t})$ with $w$ transcendental over $k$, clearing
-denominators shows that $w$ is algebraic over $k(R)$. We may adjoin
-$\sqrt{2t}$ to the base throughout.
+nonconstant. Write it in lowest terms as $N(w)/M(w)$. On our branch
+$R$ is finite and nonzero. The polynomial
+$N(W)-(R^2+R^{-2})M(W)$ in an indeterminate $W$ is nonzero and
+vanishes at $w$. Since $\sqrt{2t}$ is algebraic over $\mathbb C(t)$,
+$w$ is algebraic over $\mathbb C(t,R)$. This is the converse needed
+to recover $w$ after adjoining the logarithms in Section~\ref{sec:algebra}.

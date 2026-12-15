@@ -10,6 +10,30 @@ Section~\ref{sec:algebra}, states that $w$ is transcendental over every
 admissible tower. We show here that computing any one of the claimed
 outputs would make $w$ algebraic over such a tower.
 
+We first justify working with a single tower at a regular point of the
+line. The power curve, its midpoint, its positive length and its values
+at fixed valid absolute lengths are analytic in $t$ on the interval
+in question. Given finitely many evaluations, apply
+Definition~\ref{def:admissible} successively to obtain a common regular
+subinterval. If an analytic scalar output $f$ is a pointwise choice
+among branches $f_1,\ldots,f_m$, then $\prod_i(f-f_i)=0$ as a germ.
+The ring of analytic germs is an integral domain, so one branch equals
+$f$ as a germ. This reasoning needs no regularity of the selection rule.
+
+We may combine finitely many such germs in one tower by adjoining the
+successive fields of each tower to the preceding compositum in the
+common field of germs. Ordinary transcendence degree cannot increase
+under this change of base, and the inverse relation of type 3 persists.
+For type 2, suppose $F/k$ is strongly normal and $M$ is the enlarged
+base. The extension $MF/M$ is finitely differentially generated and
+has the same constants. In a common universal overfield, any
+differential embedding over $M$ restricts to a differential embedding
+of $F$ over $k$. Applying \eqref{eq:copies} in both directions to
+the two images of $F$, then adjoining $M$, gives the defining equality
+of the two images of $MF$ after extending constants. This proves the
+required stability under composita, also recorded by
+\citet[p.~140]{kolchin1980}.
+
 \subsection{The midpoint and an arc-length parametrization}
 
 Write $\mu_m$ and $\Theta_m$ for the mean and precision of the
@@ -39,12 +63,8 @@ $2s<d_{\mathrm F}$ throughout a smaller interval and write $H$ for
 the actual lift at $s$. The lift at $2s$ is $H^2$. Using the two
 Gaussian path values in \eqref{eq:midpoint-quadratic}, with the
 precision at $2s$ on the right, makes $H$ algebraic over their
-coordinates. We may concatenate the two towers inside the field of germs.
-Under this change of base a step of transcendence degree at most one
-retains that bound, and an inverse-function step retains its defining
-relation. Strong normality also persists: an embedding fixing the enlarged
-base restricts to one fixing the original base, and the compositum has
-the same constants.
+coordinates. In particular, these two observations determine a lift
+up to algebraic extension without any prior knowledge of $d_{\mathrm F}$.
 
 Since $H=G(w)^{s/d_{\mathrm F}}$, the commutator $[H,G(W)]$
 vanishes at $W=w$. Its entries are polynomials in the indeterminate
@@ -77,9 +97,15 @@ arguments. The expression
               -\partial_w\ell_Y\,\partial_t\ell_X)^2}
              {(\partial_w\ell_X)^2+(\partial_w\ell_Y)^2}
 \]
-is unchanged by exchanging the two spectral roots or changing
-either logarithm's sign. It thus gives the same algebraic function
-of $(t,w)$ for each of those branch choices.
+can be written without the logarithms as
+\[
+       Q=8\,\frac{(x_wy_t-y_wx_t)^2}
+                   {x_w^2(y^2-4)+y_w^2(x^2-4)}.
+\]
+The derivatives of $x,y$ are rational in the two roots and the
+coefficients of their quadratic and their derivatives. The last
+quotient is symmetric in the roots, so it is rational in $w$ over
+$\mathbb C(t,\sqrt{2t})$. Its denominator is positive on our branch.
 
 It remains to show that $Q(t,W)$ depends on the variable $W$.
 On the branch where $x$ grows quadratically as $W\to+\infty$,
@@ -101,13 +127,13 @@ It follows that
     >\frac{2}{t^2}.
 \]
 The two values remain separated for sufficiently small positive
-$\varepsilon$ near $t=8$. Therefore $Q(t,W)$ is nonconstant as an
-algebraic function of $W$ over $\mathbb C(t)$. It follows that $W$
-is algebraic over $\mathbb C(t,Q(t,W))$. On the minimizing branch,
-\eqref{eq:distance-envelope} now makes $w$ algebraic over
-$\mathbb C(t,Dd_{\mathrm F})$. A differential tower containing the
-distance would also contain its derivative, which proves the
-distance obstruction.
+$\varepsilon$ near $t=8$. Thus $Q(t,W)$ is a nonconstant rational
+function of $W$. Clearing denominators in
+$Q(t,W)=8(Dd_{\mathrm F})^2$ gives a nonzero polynomial vanishing
+at $W=w$. Removing the algebraic coefficient extension gives
+$w$ algebraic over $\mathbb C(t,Dd_{\mathrm F})$. Even the distance
+derivative alone is therefore excluded. A differential field
+containing the distance would also contain this derivative.
 
 \subsection{Domains of the obstruction}
 
@@ -116,9 +142,13 @@ $b,u,v$ near $(2,\varepsilon,\varepsilon)$. In this neighborhood $t>b$
 and $uv>0$, so the linear coefficient $p_1$ of $P$ stays nonzero.
 The confinement interval still shrinks with $uv$, and the positive
 Hessian selects the same analytic minimizing branch. The spectral
-roots stay distinct, $DR$ stays nonzero, and the strict separation
-of the two values of $Q$ persists. Thus each choice of these fixed
-parameters gives an obstructed slice in $t$.
+roots stay distinct, $DR$ and the commutator coefficient stay
+nonzero, and the strict separation of the two values of $Q$ persists.
+For general $b$ the limiting value of $y$ at infinity is
+$(t+b)/\sqrt{bt}$, still greater than $2$. The algebraic and residue
+arguments use $\sqrt{bt}$ in place of $\sqrt{2t}$ and the same
+nonvanishing conditions. Thus each choice of these fixed parameters
+gives an obstructed slice in $t$.
 
 To identify the resulting domain in the space of endpoint pairs,
 whiten the source by an affine isometry and diagonalize the target
@@ -126,19 +156,24 @@ covariance by an orthogonal transformation. The two covariance
 eigenvalues are distinct near $(8,2)$, so their ordered eigenbasis
 can be chosen smoothly there. Varying the source, this basis, the
 two eigenvalues, and the two components of the normalized mean
-therefore fills an open set of bivariate endpoint pairs. A dense
-open domain of a proposed formula must meet this set. Since its
-domain is open, the formula would restrict to a subinterval of a
-witness slice through a point of intersection. Undoing its fixed
-affine transformation preserves the allowed formula class.
+therefore fills an open set in the ten-dimensional space of bivariate
+pairs. Through each point, hold the source, eigenbasis, $b,u,v$ fixed
+and vary $t$ alone. Undoing the fixed affine transformation gives
+a line in the original endpoint entries. The midpoint and path values
+transform by polynomial operations with fixed coefficients, and the
+distance is unchanged. A formula on any neighborhood would therefore
+supply one on a subinterval of this line. In particular a formula on a
+dense open domain is impossible, since its domain must meet our set.
 
 Now fix $d>2$. The map adjoining $d-2$ independent standard normal
 coordinates preserves Fisher speed, as the score of the product
 along a path is the score of its bivariate factor. Conversely,
-projection to the first two coordinates decreases Fisher speed.
+projection to the first two coordinates cannot increase Fisher speed.
 Indeed, the marginal score is the conditional expectation of the
 full score given those coordinates, and conditional expectation
-contracts the $L^2$ norm. Marginalizing the product returns the
+contracts the $L^2$ norm \citep[Theorem~7]{pollard2011}. For these
+smooth Gaussian paths the score identity also follows by differentiating
+the marginal density under the integral. Marginalizing the product returns the
 original Gaussian, so the two maps give opposite inequalities for
 the endpoint distances and hence equality. For any minimizing full
 path between product endpoints, its marginal has the same length
@@ -147,7 +182,9 @@ must then be an equality along the geodesic. Marginalization thus
 preserves the midpoint and both arc-length parametrizations on
 these paths. A formula covering all endpoint pairs in dimension
 $d$ would yield the corresponding bivariate formula by restriction
-to these product pairs.
+to these product pairs, since the product embedding preserves affine
+lines. This proves Theorem~\ref{thm:main} subject to the field
+obstruction in Section~\ref{sec:algebra}.
 
 \subsection{The univariate case}
 

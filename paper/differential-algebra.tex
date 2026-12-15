@@ -5,7 +5,9 @@ fields of meromorphic germs with constant field $\mathbb C$. We may pass
 to an algebraic closure of their common differential overfield. In
 characteristic zero the derivation extends uniquely, and an algebraic
 extension introduces no constants when the constant field is algebraically
-closed. We include $\sqrt{2t}$ in the algebraic base whenever needed.
+closed. We may use $\sqrt{bt}$ in algebraic expressions throughout, with $b=2$
+on \eqref{eq:family}. The auxiliary fields in the proof of
+Proposition~\ref{prop:descent} may acquire new constants.
 
 \begin{theorem}\label{thm:gauge-obstruction}
 On the interval of Lemma~\ref{lem:minimizer}, the minimizing fiber coordinate $w$ is transcendental over
@@ -18,23 +20,43 @@ is taken on a local analytic branch.
 All fields are taken with constant field $\mathbb C$.
 \end{theorem}
 
+The proof proceeds by considering the first extension over which $w$
+could become algebraic. We first rule out steps of transcendence degree
+at most one by a residue argument. For a strongly normal step we use
+two field embeddings to reduce the problem to that case. Finally the
+differential equation for $w$ gives a separate test for the inverse
+functions in Definition~\ref{def:admissible}.
+
 \subsection{Relative forms and two valuation tests}
+
+We use the calculus of differential forms in differential algebra
+developed by \citet{ax1971} and \citet[Props.~2--6]{rosenlicht1976}.
+The one-variable argument below is an instance of the dependence
+criterion of \citet[Theorem~1 and its corollary]{rosenlicht1976}.
+We give the argument to identify the two places on the Gaussian
+spectral curve that supply the obstruction.
 
 For differential fields $k\subset K$, write $d$ for the universal
 derivation into the relative K\"ahler differentials $\Omega^1_{K/k}$.
-It is distinct from the total derivative $D$. On relative forms, $D$
-induces the additive operator
+These forms record algebraic variations with the elements of $k$ held
+fixed. For example, if $k=\mathbb C(t)$ and $w$ is transcendental
+over $k$, then $dt=0$ and $dw\ne0$, even though $Dt=1$ along the
+endpoint family. In characteristic zero the differentials of a
+transcendence basis form a $K$-basis of $\Omega^1_{K/k}$. On this
+space the total derivative $D$ induces the additive operator
 \[
   \nabla_D(a\,db)=Da\,db+a\,d(Db).
 \]
 The defining relations for differentials are preserved because $Dk\subset k$.
-A form is horizontal if $\nabla_D$ annihilates it. In particular,
+A form is called horizontal if $\nabla_D$ annihilates it. Here
+horizontality refers to this operator, independently of the Riemannian
+submersion in Section~\ref{sec:bivariate}. In particular,
 if $DL=DU/U$, the form
 \begin{equation}\label{eq:horizontal-log}
    \omega_U=dL-\frac{dU}{U}
 \end{equation}
 is horizontal, since $\nabla_D(dU/U)=d(DU/U)$.
-Horizontal forms independent over $\mathbb C$ are independent over $K$.
+Horizontal forms independent over $C_K=\ker(D|_K)$ are independent over $K$.
 Indeed, in a shortest $K$-linear relation, normalize one nonzero
 coefficient to $1$. Applying $\nabla_D$ gives a shorter relation unless
 all the coefficients have derivative zero.
@@ -46,7 +68,7 @@ and $u_i\in K^\times$, then $dv=0$. In particular, if $dv=du/u$, both
 $v$ and $u$ are algebraic over $k$.
 \end{lemma}
 \begin{proof}
-We use the valuation method of \citet[pp.~21--22]{rosenlicht1969}.
+We give the pole argument underlying \citet[Prop.~4]{rosenlicht1976}.
 In characteristic zero the map on differentials from a subfield is injective
 after scalar extension, so we may restrict to the finitely generated field
 of the entries of the identity. If $v$ is transcendental over $k$, complete it to a
@@ -63,10 +85,11 @@ by separability.
 We shall also use that an exact differential on a curve has residue zero
 and that the residue of $du/u$ at a place $P$ equals $\operatorname{ord}_P u$.
 These identities follow by differentiating a Laurent series and by writing
-$u=q^m$ times a unit, respectively.
+$u=q^m$ times a unit, respectively. See \citet[p.~20]{rosenlicht1969}
+for the use of residues to test relations among logarithmic differentials.
 
 \begin{lemma}\label{lem:spectral-valuations}
-Let $k$ contain the base parameter field and suppose $w$ is
+Let $k$ contain $\mathbb C(t)$ and suppose $w$ is
 transcendental over $k$. The spectral functions $X,Y$ have two linearly
 independent vectors of orders
 \[
@@ -81,7 +104,7 @@ First, neither $X$ nor $Y$ is algebraic over $k$. Otherwise the
 corresponding root $z=X+X^{-1}$ or $Y+Y^{-1}$ in
 \eqref{eq:spectral-roots} would be algebraic over $k$. The equation
 $z^2-(S_0+s_2w^2)z+P_0+p_1w+p_2w^2=0$ would then give a nonzero
-polynomial relation for $w$ over $k(z)$, since $p_1\ne0$.
+polynomial relation for $w$ over $k(z,\sqrt{bt})$, since $p_1\ne0$.
 At a place above $w=\infty$, one spectral root has a pole and the
 other is finite, by \eqref{eq:infinity}.
 Whenever $z=U+U^{-1}$, $z$ has a pole precisely when $U$ has nonzero
@@ -92,6 +115,7 @@ vectors are independent. Each place extends to a finite cover, where
 its order vector is multiplied by the ramification index.
 \end{proof}
 
+\paragraph*{The base field.}
 Consider first the possibility that $w$ itself is algebraic over
 $\mathbb C(t)$. The recovery identity \eqref{eq:log-recovery} then puts
 $L_X,L_Y$ in an algebraic function field over $\mathbb C(t)$. Its
@@ -100,10 +124,18 @@ Consequently $DL_U=DU/U$ implies $dL_U=dU/U$ for $U=X,Y$.
 Lemma~\ref{lem:exact-log} forces both spectral functions and both logs
 to be constant. This contradicts $D R\ne0$, since $R=L_X/L_Y$.
 
-Now suppose a tower as in Theorem~\ref{thm:gauge-obstruction} exists
-over which $w$ becomes algebraic. Take the first such stage $F/k$.
-Then $w$ is transcendental over $k$, and we may pass to the finite
-algebraic differential extension $K=F(w,X,Y,R)$. By
+\begin{lemma}\label{lem:rank-one}
+Let $k$ be any differential field containing $\mathbb C(t)$ in the
+common overfield with constants $\mathbb C$. If $w$ is transcendental
+over $k$, it stays transcendental after any finite sequence of
+differential extensions of transcendence degree at most one in that
+overfield.
+\end{lemma}
+\begin{proof}
+Consider a single extension $F/k$ of transcendence degree at most one.
+If $w$ is algebraic over $F$, then so are $X,Y,R$. Thus the field
+$K=F(w,X,Y,R)$ is a finite algebraic extension of $F$ and is closed
+under differentiation. By
 \eqref{eq:log-recovery}, $L_X,L_Y\in K$. The forms
 \[
     \omega_X=dL_X-dX/X,\qquad \omega_Y=dL_Y-dY/Y
@@ -121,80 +153,158 @@ residues give
 at both places. The two independent vectors force
 $\alpha=\beta=0$. A stage of transcendence degree zero is already
 excluded by transcendence of $w$ over $k$.
+\end{proof}
 
-\subsection{Strongly normal extensions}
+\subsection{Strongly normal extensions and two field copies}
 
-Suppose the first stage $F/k$ is strongly normal. Replace $k$ by
-its algebraic closure in the common algebraically closed overfield,
-and take the compositum with $F$. The fiber coordinate remains transcendental over
-the enlarged base. For strong normality, a differential embedding over
-this base restricts to one over the original base, so the image of the
-compositum agrees with the compositum after adjoining the ambient constants.
-The constant field of the compositum is $\mathbb C$. Again denote the
-resulting fields by $k,F,K$, with $K/F$ finite as above.
+The preceding argument uses the dimension of the space of relative
+forms. A strongly normal extension can have arbitrarily large
+transcendence degree. Here we use a different feature of these
+extensions. Two differential copies of the field agree after adjoining
+constants. We first explain the precise form of this property, then
+show how it reduces our problem to two successive integrations.
 
-The torsor characterization of strongly normal extensions
-\citep[Proposition~4.8]{blazquez2020} identifies $F$ with the function
-field of a torsor under an algebraic group over $\mathbb C$. Over the
-algebraically closed field $k$, this torsor has a $k$-point. Choosing a
-point identifies $F=k(G)$ for a connected algebraic group $G$ over
-$\mathbb C$, with the differential automorphisms acting by right
-translations by $G(\mathbb C)$. On $k(G)$ subtract the derivation of
-the coefficients from $D$. The resulting rational vector field commutes
-with the Zariski-dense group of constant right translations, hence is
-right invariant. Its Lie derivative annihilates each left-invariant
-form. Indeed, it commutes with every left-invariant vector field, and
-pairing a left-invariant form with a left-invariant vector field gives
-an element of $k$.
-The coefficient derivation also annihilates the left-invariant forms
-defined over $\mathbb C$. These forms therefore give a horizontal
-basis of $\Omega^1_{F/k}$. By separability the same basis works for
-$\Omega^1_{K/k}$. In that basis every horizontal form has coefficients
-in $\mathbb C$, so it descends to a left-invariant form over $F$.
+For a differential field $E$ let $C_E=\ker(D|_E)$. Let $F/k$ be an
+ordinary strongly normal extension in the sense of
+\citet[Ch.~VI]{kolchin1973}. We use the finitely differentially
+generated convention. In a universal differential overfield, every
+differential $k$-embedding of $F$ fixes its constants, and its image
+generates the same field as $F$ after adjoining the universal constants.
+Here $C_F=C_k$. For differential $k$-embeddings $j,\sigma:F\to E$
+into a common differential overfield we use the inclusion
+\begin{equation}\label{eq:copies}
+                 j(F)\subseteq \sigma(F)C_E ,
+\end{equation}
+where juxtaposition denotes the compositum. Interchanging the two
+embeddings gives equality after adjoining $C_E$ to both images.
+For example, if $F$ is generated by the entries of a fundamental
+matrix $Y$ of $DY=AY$ over $k$, then
+$D(\sigma(Y)^{-1}j(Y))=0$, which proves \eqref{eq:copies} directly.
 
-Fix $(U,L)=(X,L_X)$ or $(Y,L_Y)$, and put $n=[K:F]$. Its form
-$\omega_U$ descends. Taking the trace of \eqref{eq:horizontal-log}
-gives the identity in $\Omega^1_{F/k}$
+We recall why the universal-field definition of strong normality
+\citep[Sec.~1]{kolchin1980} suffices for \eqref{eq:copies}. We use the
+linear disjointness of a differential field $M$ and the constants of a
+differential overfield $N$ over $C_M$
+\citep[Lemma~1.1]{umemura1996}. Indeed, a shortest dependence over $M$
+among $C_M$-independent elements of $C_N$ can be normalized to have
+one coefficient $1$. Differentiation forces all coefficients to lie in
+$C_M$, a contradiction.
+
+Put $M=j(F)\sigma(F)\subseteq E$. This is finitely differentially
+generated over $j(F)$, so we can realize it over $j(F)$ in a universal
+differential field $\mathcal U$ for $k$. Strong normality there expresses
+any $a\in j(F)$ as a quotient of two finite sums of elements of
+$\sigma(F)$ multiplied by constants of $\mathcal U$. Choose a
+$C_M$-basis $c_1,\ldots,c_r$ of the span of these constants. Clearing
+the denominator yields
 \[
-    n\omega_U=d\operatorname{Tr}_{K/F}(L)
-      -\frac{d\operatorname{N}_{K/F}(U)}{\operatorname{N}_{K/F}(U)}.
+          \sum_{i=1}^r (a b_i-e_i)c_i=0,\qquad
+          b_i,e_i\in\sigma(F)C_M ,
 \]
-Indeed, one may sum over the $F$-embeddings into a normal closure and
-use the product rule for the norm. Subtracting this identity from
-$n\omega_U=n\,dL-n\,dU/U$ shows that
-\[
-    d\bigl(nL-\operatorname{Tr}_{K/F}(L)\bigr)
-       =\frac{d\bigl(U^n/\operatorname{N}_{K/F}(U)\bigr)}
-               {U^n/\operatorname{N}_{K/F}(U)}.
-\]
-Lemma~\ref{lem:exact-log} puts both arguments in $k$, which is now
-algebraically closed. Hence $L,U^n\in F$.
+with some $b_i\ne0$. Linear disjointness gives $a=e_i/b_i$ for this
+index. Hence $a\in\sigma(F)C_M\subseteq\sigma(F)C_E$ as required.
 
-For $g\in G(\mathbb C)$, let $\lambda_g$ be left translation.
-Since $n\omega_U=d(nL)-d(U^n)/U^n$ is left invariant, subtracting
-this identity from its translate gives
-\[
-    d\bigl(n(\lambda_g^* L-L)\bigr)
-       =\frac{d\bigl(\lambda_g^*(U^n)/U^n\bigr)}
-               {\lambda_g^*(U^n)/U^n}.
-\]
-Both sides vanish by Lemma~\ref{lem:exact-log}. Thus $dL$ and
-$d(U^n)/U^n$ are individually left invariant, by density of
-$G(\mathbb C)$. In the $k$-space of left-invariant forms, put
-\[
-   V=\operatorname{span}_k\{dL_X,dL_Y\},\qquad
-   W=\operatorname{span}_k\{d(X^n)/X^n,d(Y^n)/Y^n\}.
-\]
-Lemma~\ref{lem:exact-log} gives $V\cap W=0$, since an element of
-$V$ is exact. The invariant basis identifies the scalar extension of
-this space of forms to $K$ with $\Omega^1_{K/k}$. Hence the two spans
-still have zero intersection over $K$.
+\begin{proposition}[Descent of a logarithmic derivative]\label{prop:descent}
+Let $k\subseteq F\subseteq K$ be differential fields of characteristic
+zero, with $K/F$ algebraic. Suppose \eqref{eq:copies} holds for $F/k$
+whenever the underlying field of $E$ is algebraically closed.
+If $L,u\in K$, $u\ne0$, and $DL=Du/u$, then $DL$ is algebraic over $k$.
+\end{proposition}
 
-But $w$ is algebraic over $k(R)\subset k(L_X,L_Y)$ by the rational
-recovery from $R$, and over $k(X^n,Y^n)$ by spectral recovery. Taking
-the differential of a separable minimal polynomial therefore puts
-$dw$ in the $K$-span of $V$ and in that of $W$. It follows that
-$dw=0$, contradicting transcendence of $w$ over $k$.
+The conclusion concerns $DL$. For instance, over $\mathbb C(t)$ a
+primitive $L=\log t$ may be transcendental even though $DL=1/t$.
+The two auxiliary fields in the proof may have new constants. We keep
+track of them explicitly.
+
+\begin{proof}
+\emph{A differential copy of $F$.}
+Choose a transcendence basis $(r_i)$ of $F/k$, take variables $(y_i)$
+algebraically independent over $K$ with the same index set, and put
+$E=\overline{K(y)}$. Identify $K$ with its image under the inclusion
+$j$. First extend $r_i\mapsto y_i$ to an ordinary $k$-embedding
+$\sigma:F\to E$. Then prescribe the derivation on the variables by
+\[
+                       Dy_i=\sigma(Dr_i).
+\]
+These values may lie outside $K(y)$. Together with $D$ on $K$ they
+define a derivation $K(y)\to E$ which extends uniquely to $E$ by
+separability. The difference $D\sigma-\sigma D$ is a derivation along
+$\sigma$ vanishing on $k(r)$, hence on its algebraic extension $F$.
+Thus $\sigma$ is differential. Write $B=\sigma(F)$. By
+\eqref{eq:copies}, $F\subseteq BC_E$. Since $K/F$ is algebraic and
+$y_i\in B$, it follows that
+\begin{equation}\label{eq:constant-extension}
+                         E/BC_E\ \text{is algebraic}.
+\end{equation}
+
+\emph{Relative forms over $B$.}
+In $\Omega^1_{E/B}$ the form $\omega=dL-du/u$ is horizontal.
+By \eqref{eq:constant-extension}, differentials of elements of $C_E$
+span this space over $E$. Select a basis among them and expand
+$\omega$ in finitely many of its elements. Each basis element $dc_i$
+is horizontal since $Dc_i=0$. Applying $\nabla_D$ to the expansion
+shows that the coefficients are constants as well. Thus
+\begin{equation}\label{eq:constant-form}
+                 dL-\frac{du}{u}=\sum_i a_i\,dc_i,
+                 \qquad a_i,c_i\in C_E .
+\end{equation}
+The right side need not vanish, since $C_E$ can be larger than $C_B$.
+
+\emph{A copy of $E$ in a field of constants.}
+Let $(s_i)$ be a transcendence basis of $B/C_B$. By linear
+disjointness, the monomials in $s$ remain linearly independent over
+$C_E$. Hence $s$ is a transcendence basis of $E/C_E$ by
+\eqref{eq:constant-extension}. Take new variables $(z_i)$ algebraically
+independent over $E$, declare $Dz_i=0$, and put $V=\overline{E(z)}$.
+Its constant field $C_V$ is algebraically closed, since elements
+algebraic over constants have zero derivative in characteristic zero.
+Extend $s_i\mapsto z_i$ to a field embedding
+\[
+                      \tau:E\longrightarrow C_V
+                      \quad\text{fixing } C_E.
+\]
+This second embedding is an ordinary field map. Commutation with $D$
+would force $DE=0$.
+
+Let $Z$ be the relative algebraic closure of $B(z)$ in $V$. It is a
+differential subfield, and it contains both $B$ and $\tau(B)$ because
+$\tau(B)$ is algebraic over $C_B(z)$. The inclusion of $E$ in $V$ and
+the map $\tau$ therefore both send relative forms over $B$ to forms
+in $\Omega^1_{V/Z}$. They may act differently on $B$, but agree on
+every $a_i$ and $c_i$ in \eqref{eq:constant-form}. Subtracting their
+images of that equation gives
+\[
+                 d(L-\tau L)=\frac{d(u/\tau u)}{u/\tau u}.
+\]
+Lemma~\ref{lem:exact-log} makes $L-\tau L$ algebraic over $Z$.
+Differentiating now gives $DL$ algebraic over $Z$, and hence over
+$B(z)$, since $D(\tau L)=0$.
+
+Finally, $DL\in E$ and $z$ is independent over $E$. A transcendental
+element of $E/B$ would remain transcendental over $B(z)$, so $DL$ is
+algebraic over $B$. The same argument applies once more. The field
+$B$ is algebraic over $k(y)$, while $DL\in K$ and $y$ is independent
+over $K$. Thus $DL$ is algebraic over $k$.
+\end{proof}
+
+\paragraph*{Application to the two spectral logarithms.}
+Suppose a strongly normal step $F/k$ were the first to make $w$
+algebraic. Let $K$ be the relative algebraic closure of $F$ in the
+original common field of germs, enlarged algebraically if needed.
+It contains $w,X,Y,R$ and, by \eqref{eq:log-recovery}, both $L_X$ and
+$L_Y$. Apply Proposition~\ref{prop:descent} to $(L_X,X)$ and $(L_Y,Y)$.
+Both derivatives belong to the relative algebraic closure $k_0$ of $k$
+in $K$. We can now work entirely inside $K$, where the constants are
+$\mathbb C$. The tower
+\[
+             k_0\ \subseteq\ k_0(L_X)\
+                  \subseteq\ k_0(L_X,L_Y)
+\]
+consists of two primitive adjunctions. Its last field contains
+$R=L_X/L_Y$, over which $w$ is algebraic by
+Section~\ref{sec:bivariate}. Yet $w$ is transcendental over $k_0$,
+and Lemma~\ref{lem:rank-one} preserves this through both adjunctions.
+This contradiction excludes the strongly normal step.
 
 \subsection{Differential order of the minimizing coordinate}
 
@@ -235,8 +345,8 @@ containing $w$, which the two valuation tests have excluded.
 
 \subsection{Inverse primitives with exponential integrands}
 
-It remains to finish Theorem~\ref{thm:gauge-obstruction} when the first
-stage evaluates $T=\phi^{-1}(g)$, where $g\in k$ and
+To complete the proof of Theorem~\ref{thm:gauge-obstruction}, suppose
+the first step $F/k$ over which $w$ is algebraic evaluates $T=\phi^{-1}(g)$, where $g\in k$ and
 $\phi'(z)=e^{-p(z)}$. Constant inputs give constants. A constant $p$
 gives an affine inverse and a linear $p$ gives a logarithm of an affine
 function, so these cases are covered. Let $d_0=\deg p\ge2$, and set
@@ -260,7 +370,8 @@ $\mathbb C$. Indeed, project any constant relation to ordinary
 differentials over $k(L)$. On the resulting curve the terms
 $dL_X,dL_Y$ are still exact. The two vectors of orders from
 Lemma~\ref{lem:spectral-valuations}, now with coefficient field
-$k(L)$, force both coefficients to vanish. By horizontality the two
+$k(L)$, force both coefficients to vanish. Here $k(L)$ serves only as a coefficient field
+for ordinary differentials. By horizontality the two
 forms are independent over $K$. They constitute a basis, since
 $\operatorname{trdeg}_k K=2$. The form $d(p(T))-dH/H$ is horizontal
 as well, so for some $\alpha,\beta\in\mathbb C$ we have

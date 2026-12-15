@@ -4,7 +4,7 @@
 
 The [mathematical background](MATH.md) describes the Fisher metric, the explicit exponential map, and the horizontal lift used below.
 
-The [Lean certificate](formalization/README.md) covers a nonempty open set of bivariate endpoint pairs for mixed towers of rank-one differential extensions and inverse primitives. It also verifies the elementary scalar geodesic. The passage from general strongly normal extensions to the required invariant forms, and the extension to dimensions above two, have outstanding proof obligations in Lean.
+The [Lean certificate](formalization/README.md) covers a nonempty open set of bivariate endpoint pairs for mixed towers of rank-one differential extensions and inverse primitives. It also verifies the elementary scalar geodesic. A separate [field-copy certificate](formalization/FieldCopies.md) proves the strongly normal step from its embedding property and applies the larger tower class to the bivariate witnesses. The extension to independently chosen formula branches for that larger class and the argument in dimensions above two remain outside the certificate.
 
 Let the input be two Gaussians, and let the output be a minimizing Fisher–Rao midpoint, a point on a minimizing geodesic at fractional or absolute arc length, or the Fisher distance. Start with rational functions of the inputs and arbitrary complex constants. On a one-parameter slice, restrict branches to meromorphic germs and take the endpoint parameter as the differential variable. The following finite operations may be mixed in any order.
 
@@ -95,6 +95,8 @@ At a place over $w=\infty$, the displayed expansions show that exactly one of $x
 If the stage has transcendence degree one, the two horizontal forms must be constant-proportional. This is impossible by the two valuation tests, since their residues are the negatives of the valuations of $X,Y$. One may take residues in a finite subfield over $k(w)$ containing all quantities in the relative identity. If instead $w$ was already algebraic over $\mathbb C(t)$, (1) makes both logs algebraic. Their logarithmic derivative equalities with respect to $t$ imply the relative differential equalities on a curve over $\mathbb C$, because $Dt=1$. Residues force both spectral arguments to be constant, contrary to $DR\ne0$. This proves the obstruction for finite sequences of transcendence-degree-one steps, including genuinely nonlinear first-order equations.
 
 ## Strongly normal steps
+
+Section 4 of the [manuscript](paper/manuscript.pdf) uses [two field copies](formalization/FieldCopies.md) to reduce a strongly normal step to two primitive adjunctions. For comparison, the argument below uses the torsor representation.
 
 Let $F/k$ be an ordinary strongly normal extension at the first stage in the argument. Enlarge $k$ to its algebraic closure in a common algebraically closed differential overfield and replace $F$ by the compositum. This preserves the constant field, strong normality, and transcendence of $w$ over $k$. For strong normality, an embedding over the enlarged base fixes the original base, agrees on the algebraic base extension, and preserves the original extension up to constants as in the definition. The algebraic trivialization of a torsor can alternatively be included as a finite base step. See the [strongly normal torsor characterization](https://cahierstgdc.com/wp-content/uploads/2020/10/BLAZQUEZ-SANZ-al-LXI-4.pdf#page=20) and the [Picard–Vessiot torsor theorem](https://www2.math.upenn.edu/~harbater/DiffEmb.pdf#page=13).
 

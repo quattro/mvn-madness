@@ -251,6 +251,31 @@ theorem regular_distance_germs :
   rw [HD.deriv_eq]
   exact pointwise_envelope hT he hw'.differentiableAt hd'.differentiableAt h1 (h2.trans h3) hm.deriv_eq_zero
 
+/-- The envelope argument only needs a transcendental minimizing
+coordinate and stability of the relative algebraic closure under differentiation. -/
+theorem scalar_conclusion_of {a : ℝ} {w d : ℝ → ℝ} (hw : AnalyticAt ℝ w a)
+    (hd : AnalyticAt ℝ d a)
+    (F : IntermediateField (RationalParameter a) (At a)) (htr : Transcendental F (ofReal w hw))
+    (closed : DifferentiallyClosed (closedStage F))
+    (recovers : ∀ F : IntermediateField (Coefficients a) (At a),
+      (ofReal d hd)′ ∈ F → IsAlgebraic F (ofReal w hw)) :
+    Transcendental F (ofReal d hd) ∧ Transcendental F (ofReal d hd)′ := by
+  let V : IntermediateField (Coefficients a) (At a) := closedStage F
+  have hn : (ofReal d hd)′ ∉ V := by
+    intro h
+    have H := recovers V h
+    let : Algebra.IsIntegral F (algebraicClosure F (At a)) :=
+      ⟨fun z => ((algebraicClosure.isAlgebraic F (At a)).isAlgebraic z).isIntegral⟩
+    exact htr ((isIntegral_trans (R := F) _ (show IsIntegral (algebraicClosure F (At a))
+      (ofReal w hw) from H.isIntegral)).isAlgebraic)
+  exact ⟨fun h => hn (closed _ (mem_algebraicClosure_iff.mpr h)), fun h => hn (mem_algebraicClosure_iff.mpr h)⟩
+
+theorem closed_relative_tower {a : ℝ} (F : IntermediateField (RationalParameter a) (At a))
+    (t : RankOneInverseTower F) : DifferentiallyClosed (closedStage F) := by
+  let V : IntermediateField (Coefficients a) (At a) := closedStage F
+  have hV : RankOneInverseTower V := t.closedStage
+  exact hV.closed
+
 theorem scalar_tower_conclusion {a : ℝ} {w d : ℝ → ℝ} (hw : AnalyticAt ℝ w a)
     (hd : AnalyticAt ℝ d a)
     (htr : ∀ F : IntermediateField (RationalParameter a) (At a), RankOneInverseTower F →
@@ -258,17 +283,8 @@ theorem scalar_tower_conclusion {a : ℝ} {w d : ℝ → ℝ} (hw : AnalyticAt �
     (recovers : ∀ F : IntermediateField (Coefficients a) (At a),
       (ofReal d hd)′ ∈ F → IsAlgebraic F (ofReal w hw))
     (F : IntermediateField (RationalParameter a) (At a)) (tower : RankOneInverseTower F) :
-    Transcendental F (ofReal d hd) ∧ Transcendental F (ofReal d hd)′ := by
-  let V : IntermediateField (Coefficients a) (At a) := closedStage F
-  have hV : RankOneInverseTower V := tower.closedStage
-  have hn : (ofReal d hd)′ ∉ V := by
-    intro h
-    have H := recovers V h
-    let : Algebra.IsIntegral F (algebraicClosure F (At a)) :=
-      ⟨fun z => ((algebraicClosure.isAlgebraic F (At a)).isAlgebraic z).isIntegral⟩
-    exact htr F tower ((isIntegral_trans (R := F) _ (show IsIntegral (algebraicClosure F (At a))
-      (ofReal w hw) from H.isIntegral)).isAlgebraic)
-  exact ⟨fun h => hn (hV.closed _ (mem_algebraicClosure_iff.mpr h)), fun h => hn (mem_algebraicClosure_iff.mpr h)⟩
+    Transcendental F (ofReal d hd) ∧ Transcendental F (ofReal d hd)′ :=
+  scalar_conclusion_of hw hd F (htr F tower) (closed_relative_tower F tower) recovers
 
 /-- The Fisher distance and its endpoint derivative on every nearby nonzero-mean
 slice are transcendental over every finite mixed tower of rank-one differential

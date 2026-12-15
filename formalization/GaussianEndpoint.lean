@@ -8,6 +8,7 @@ import GaussianEndpoint.ScalarGaussian
 import GaussianEndpoint.SpectralPolynomial
 import GaussianEndpoint.FiniteGaussianOutputs
 import GaussianEndpoint.LinearSystemForms
+import GaussianEndpoint.StrongEndpoint
 
 /-! Checked components of the manuscript's endpoint argument. The audit below
 lists the axioms of the principal results. See README.md for the precise scope. -/
@@ -56,6 +57,13 @@ lists the axioms of the principal results. See README.md for the precise scope. 
 #print axioms GaussianEndpoint.FisherDistance.distance_eq_fiber
 #print axioms GaussianEndpoint.FisherDistance.analytic_witness_unique_paths
 #print axioms GaussianEndpoint.InvariantForms.no_gauge_on_invariant_cover
+#print axioms GaussianEndpoint.FieldCopies.log_derivative_descent
+#print axioms GaussianEndpoint.FieldCopies.strongly_normal_log_derivative
+#print axioms GaussianEndpoint.FieldCopies.transcendental_strongly_normal
+#print axioms GaussianEndpoint.FieldCopies.transcendental_over_tower
+#print axioms GaussianEndpoint.FieldCopies.normalized_witness
+#print axioms GaussianEndpoint.FieldCopies.path_obstruction
+#print axioms GaussianEndpoint.FieldCopies.distance_obstruction
 #print axioms GaussianEndpoint.InverseStep.no_inverse_stage
 #print axioms GaussianEndpoint.MeromorphicGerm.adjoin_algebraic_germ
 #print axioms GaussianEndpoint.MeromorphicGerm.adjoin_exp_germ
