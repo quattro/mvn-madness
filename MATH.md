@@ -7,11 +7,9 @@ This note summarizes the mathematical and computational structure used in this r
 3. what the horizontal-lift formulation tells us about endpoint geodesics;
 4. Nielsen-style discretized approximations to Fisher--Rao distances.
 
-The main distinction is:
-
-$$ \boxed{\text{The exponential map / IVP is closed-form computable.}} $$
-
-$$ \boxed{\text{The endpoint geodesic / logarithm map is not known in closed form in full generality.}} $$
+The exponential map solves the initial-value problem in closed form. The
+[endpoint formula obstruction](NO_GO.md) rules out general endpoint formulas
+in the operation class stated there.
 
 The implementation in this repository uses the closed-form IVP for optimization and the horizontal-lift formulation as a numerical oracle for endpoint geodesics.
 
@@ -481,19 +479,17 @@ $$ (\mu,\Sigma). $$
 
 ---
 
-## 3.4 What remains unresolved
+## 3.4 Minimizing gauges and closed forms
 
-The horizontal-lift formulation does not provide a closed-form endpoint solution.
-
-The unresolved mathematical object is still:
+The horizontal-lift solver searches numerically for a minimizing gauge
 
 $$ \boxed{ \Omega_\star(\mu,\Sigma) } $$
 
-where
+that satisfies the horizontal condition
 
 $$ \boxed{ (\log G_{\Omega_\star})_{13}=0. } $$
 
-Equivalently, in IVP coordinates, the unresolved object is the initial tangent $(x,B)$ satisfying the boundary conditions
+Equivalently, the endpoint problem asks for a minimizing initial tangent $(x,B)$ satisfying the boundary conditions
 
 $$ \Delta(1)=\Sigma^{-1}, \qquad \delta(1)=\Sigma^{-1}\mu. $$
 
@@ -512,7 +508,11 @@ The smallest nontrivial case is
 
 $$ d=2, \qquad \Sigma=\mathrm{diag}(s_1,s_2), \qquad \mu=(u,v), \qquad s_1\ne s_2, \qquad uv\ne0. $$
 
-In that case, solving the endpoint problem reduces to solving for one scalar gauge variable $\omega_\star$. A closed form for this scalar case would be real mathematical progress.
+In this bivariate case, the endpoint problem reduces to minimizing over one scalar
+gauge $\omega_\star$. The [no-go theorem](NO_GO.md#statement-and-scope) applies on
+an open family of such endpoints. In dimension one the gauge is absent, and the
+[scalar formula](NO_GO.md#geometric-transfers-and-the-scalar-result) gives the path
+and arc length.
 
 ---
 
@@ -672,21 +672,12 @@ This enables exact Fisher--Rao Riemannian gradient descent over full MVNs.
 
 ---
 
-### 5.2 What is not solved
+### 5.2 Endpoint formula obstruction
 
-The arbitrary endpoint problem is not solved in closed form.
-
-Given
-
-$$ (\mu_0,\Sigma_0), \qquad (\mu_1,\Sigma_1), $$
-
-we do not know a general closed-form expression for
-
-$$ \mathrm{Log}_{(\mu_0,\Sigma_0)}(\mu_1,\Sigma_1). $$
-
-Equivalently, we do not know a closed-form formula for the horizontal gauge
-
-$$ \Omega_\star(\mu,\Sigma). $$
+The [no-go theorem](NO_GO.md) excludes universal formulas in the stated class
+for minimizing endpoint paths and distances in each fixed dimension $d\ge2$.
+A formula for the minimizing initial tangent in that class would also give
+the midpoint by evaluation of the exponential map.
 
 ---
 

@@ -7,3 +7,4 @@ build/
 *.egg-info/
 experiments/output/
 
+.DS_Store

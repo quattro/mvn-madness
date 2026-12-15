@@ -1,0 +1,177 @@
+\section{Recovering the fiber coordinate from the midpoint and distance}
+\label{sec:observables}
+
+On the interval of Lemma~\ref{lem:minimizer}, let $w=w(t)$ denote the unique minimizing
+fiber coordinate. By \eqref{eq:lift-distance}, the minimizing Gaussian geodesic
+from the standard Gaussian to the target is the projection of
+$G(w)^\tau$, where $\tau\in[0,1]$ is the fraction of Fisher arc
+length. Theorem~\ref{thm:gauge-obstruction}, proved in
+Section~\ref{sec:algebra}, states that $w$ is transcendental over every
+admissible tower. We show here that computing any one of the claimed
+outputs would make $w$ algebraic over such a tower.
+
+\subsection{The midpoint and an arc-length parametrization}
+
+Write $\mu_m$ and $\Theta_m$ for the mean and precision of the
+midpoint and set $\delta_m=\Theta_m\mu_m$. Its lift along the
+minimizing geodesic is $H=G(w)^{1/2}$. The fiber description
+\eqref{eq:lift} expresses $H$ in terms of the midpoint and one
+unknown scalar $\eta$. With
+$W_m=\eta J_2-\mu_m\mu_m^\top/2$, the first block row of $H$ is
+$(\Theta_m,\delta_m,\Theta_m W_m^\top)$. Thus $H^2=G(w)$ gives
+\begin{equation}
+  \Theta_m^2+\delta_m\delta_m^\top
+       +\Theta_m W_m^\top W_m\Theta_m=\Theta,
+  \label{eq:midpoint-quadratic}
+\end{equation}
+where $\Theta$ is the target precision. Either diagonal entry gives
+a quadratic equation for $\eta$ with leading coefficient
+$(\Theta_m^2)_{ii}>0$. Hence the actual $\eta$ is algebraic over
+the endpoint and midpoint coordinates. Having adjoined this root,
+we know $H^2$. Its lower-left block is
+$(wJ_2-\mu\mu^\top/2)\Theta$, which recovers $w$. This excludes a
+midpoint formula. Evaluating a fractional-arc-length formula at
+$\tau=1/2$ gives the same obstruction.
+
+A formula taking absolute arc length as input need not give the
+midpoint at a known input. Fix $s>0$ small enough that
+$2s<d_{\mathrm F}$ throughout a smaller interval and write $H$ for
+the actual lift at $s$. The lift at $2s$ is $H^2$. Using the two
+Gaussian path values in \eqref{eq:midpoint-quadratic}, with the
+precision at $2s$ on the right, makes $H$ algebraic over their
+coordinates. We may concatenate the two towers inside the field of germs.
+Under this change of base a step of transcendence degree at most one
+retains that bound, and an inverse-function step retains its defining
+relation. Strong normality also persists: an embedding fixing the enlarged
+base restricts to one fixing the original base, and the compositum has
+the same constants.
+
+Since $H=G(w)^{s/d_{\mathrm F}}$, the commutator $[H,G(W)]$
+vanishes at $W=w$. Its entries are polynomials in the indeterminate
+$W$. To see that one of these polynomials is nonzero, set
+$t=8$ and $\varepsilon=0$. Then $w=0$ and
+$G(0)=\operatorname{diag}(1/8,1/2,1,8,2)$. The diagonal entries of
+its positive power $H$ are distinct, and
+$(\partial_W G(0))_{15}=-1/8$. Consequently
+$[H,\partial_W G(0)]_{15}\ne0$. This coefficient remains nonzero
+for small positive $\varepsilon$ and $t$ near $8$. The actual endpoint
+fiber coordinate is therefore algebraic over the two evaluations.
+
+\subsection{Distance}
+
+Let $E_*(t)=E(t,w(t))=2d_{\mathrm F}^2$. The stationarity condition
+removes the term involving $Dw$ from $DE_*$. Using
+$E=2(\ell_X^2+\ell_Y^2)$ and \eqref{eq:stationarity}, we obtain
+\begin{equation}
+  8(Dd_{\mathrm F})^2=\frac{(DE_*)^2}{E_*}
+     =Q(t,w),\qquad
+  Q(t,w)=8\,\frac{(R\,\partial_t\ell_X+\partial_t\ell_Y)^2}
+                         {1+R^2}.
+  \label{eq:distance-envelope}
+\end{equation}
+Here the partial derivatives hold $w$ fixed. They are algebraic
+since they are logarithmic derivatives of the algebraic spectral
+arguments. The expression
+\[
+ Q=8\,\frac{(\partial_w\ell_X\,\partial_t\ell_Y
+              -\partial_w\ell_Y\,\partial_t\ell_X)^2}
+             {(\partial_w\ell_X)^2+(\partial_w\ell_Y)^2}
+\]
+is unchanged by exchanging the two spectral roots or changing
+either logarithm's sign. It thus gives the same algebraic function
+of $(t,w)$ for each of those branch choices.
+
+It remains to show that $Q(t,W)$ depends on the variable $W$.
+On the branch where $x$ grows quadratically as $W\to+\infty$,
+$R\to0$ and $\partial_t\ell_X$ stays bounded. The other root
+tends to $(t+2)/\sqrt{2t}$, so $\ell_Y$ has leading
+term $\tfrac12\log(t/2)$ in its expansion at infinity. Hence
+$\partial_t\ell_Y\to1/(2t)$ and $Q(t,W)\to2/t^2$.
+At $W=0$ and $\varepsilon>0$, $S_w=0$ and $P_w\ne0$. Differentiating
+the root equation \eqref{eq:spectral-roots} gives
+\[
+ R(t,0)=\frac{\sqrt{x^2-4}}{\sqrt{y^2-4}}.
+\]
+As $\varepsilon\to0$, this ratio has a positive finite limit $R_0$,
+and both $\partial_t\ell_X$ and $\partial_t\ell_Y$ tend to $1/(2t)$.
+It follows that
+\[
+ \lim_{\varepsilon\to0} Q(t,0)
+    =\frac{2}{t^2}\frac{(R_0+1)^2}{1+R_0^2}
+    >\frac{2}{t^2}.
+\]
+The two values remain separated for sufficiently small positive
+$\varepsilon$ near $t=8$. Therefore $Q(t,W)$ is nonconstant as an
+algebraic function of $W$ over $\mathbb C(t)$. It follows that $W$
+is algebraic over $\mathbb C(t,Q(t,W))$. On the minimizing branch,
+\eqref{eq:distance-envelope} now makes $w$ algebraic over
+$\mathbb C(t,Dd_{\mathrm F})$. A differential tower containing the
+distance would also contain its derivative, which proves the
+distance obstruction.
+
+\subsection{Domains of the obstruction}
+
+The argument survives independent variations of the fixed parameters
+$b,u,v$ near $(2,\varepsilon,\varepsilon)$. In this neighborhood $t>b$
+and $uv>0$, so the linear coefficient $p_1$ of $P$ stays nonzero.
+The confinement interval still shrinks with $uv$, and the positive
+Hessian selects the same analytic minimizing branch. The spectral
+roots stay distinct, $DR$ stays nonzero, and the strict separation
+of the two values of $Q$ persists. Thus each choice of these fixed
+parameters gives an obstructed slice in $t$.
+
+To identify the resulting domain in the space of endpoint pairs,
+whiten the source by an affine isometry and diagonalize the target
+covariance by an orthogonal transformation. The two covariance
+eigenvalues are distinct near $(8,2)$, so their ordered eigenbasis
+can be chosen smoothly there. Varying the source, this basis, the
+two eigenvalues, and the two components of the normalized mean
+therefore fills an open set of bivariate endpoint pairs. A dense
+open domain of a proposed formula must meet this set. Since its
+domain is open, the formula would restrict to a subinterval of a
+witness slice through a point of intersection. Undoing its fixed
+affine transformation preserves the allowed formula class.
+
+Now fix $d>2$. The map adjoining $d-2$ independent standard normal
+coordinates preserves Fisher speed, as the score of the product
+along a path is the score of its bivariate factor. Conversely,
+projection to the first two coordinates decreases Fisher speed.
+Indeed, the marginal score is the conditional expectation of the
+full score given those coordinates, and conditional expectation
+contracts the $L^2$ norm. Marginalizing the product returns the
+original Gaussian, so the two maps give opposite inequalities for
+the endpoint distances and hence equality. For any minimizing full
+path between product endpoints, its marginal has the same length
+and realizes the bivariate distance. The pointwise speed inequality
+must then be an equality along the geodesic. Marginalization thus
+preserves the midpoint and both arc-length parametrizations on
+these paths. A formula covering all endpoint pairs in dimension
+$d$ would yield the corresponding bivariate formula by restriction
+to these product pairs.
+
+\subsection{The univariate case}
+
+For $d=1$ the skew matrix in \eqref{eq:lift} vanishes. Normalize the
+source to the standard Gaussian, and denote the target mean and
+variance in these coordinates by $m$ and $r$. The scalar lift $G$
+has eigenvalues $1,e^A,e^{-A}$, with $A\ge0$. Taking its trace gives
+\[
+  \cosh^2(A/2)=\frac{\operatorname{tr}G+1}{4}
+                =\frac{(1+r+m^2/2)^2}{4r}.
+\]
+By \eqref{eq:lift-distance} the distance is $A/\sqrt{2}$. For
+arbitrary univariate endpoints $p,q$, substitute
+$m=(\mu_q-\mu_p)/\sigma_p$ and $r=\sigma_q^2/\sigma_p^2$ to get
+\begin{equation}
+ d_{\mathrm F}(p,q)=\sqrt{2}\,\operatorname{arcosh}\!\left(
+   1+\frac{(\mu_q-\mu_p)^2+2(\sigma_q-\sigma_p)^2}
+           {4\sigma_p\sigma_q}\right).
+ \label{eq:scalar-distance}
+\end{equation}
+This is the univariate Gaussian distance formula
+\citep{costa2015}. The minimizing path in normalized coordinates is
+the projection of $G^\tau$. Algebraic spectral operations,
+exponentials, and logarithms suffice to take this power and undo the
+normalization. The cumulative length is $\tau d_{\mathrm F}$, so
+for distinct endpoints an absolute length $s$ corresponds to
+$\tau=s/d_{\mathrm F}$. For coincident endpoints the path is constant.

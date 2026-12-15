@@ -1,0 +1,89 @@
+import GaussianEndpoint.Manuscript
+import GaussianEndpoint.FullEndpoint
+import GaussianEndpoint.ElementaryExpressions
+import GaussianEndpoint.EndpointMidpoint
+import GaussianEndpoint.InvariantForms
+import GaussianEndpoint.InverseGerm
+import GaussianEndpoint.ScalarGaussian
+import GaussianEndpoint.SpectralPolynomial
+import GaussianEndpoint.FiniteGaussianOutputs
+import GaussianEndpoint.LinearSystemForms
+
+/-! Checked components of the manuscript's endpoint argument. The audit below
+lists the axioms of the principal results. See README.md for the precise scope. -/
+
+#print axioms GaussianEndpoint.spectralSum_sq
+#print axioms GaussianEndpoint.diagonalLift_posDef
+#print axioms GaussianEndpoint.diagonalLift_preserves_exchange
+#print axioms GaussianEndpoint.spectralRoot_transcendental
+#print axioms GaussianEndpoint.Stationarity.base_hessian_pos
+#print axioms GaussianEndpoint.Stationarity.eventually_critical_point_confined
+#print axioms GaussianEndpoint.no_two_logs_in_rank_one
+#print axioms GaussianEndpoint.Midpoint.no_midpoint_of_transcendental
+#print axioms GaussianEndpoint.ArcLength.no_two_samples_of_transcendental
+
+#print axioms GaussianEndpoint.witness_matrix_invariants
+#print axioms GaussianEndpoint.SpectralEnergy.analytic_matrix_minimizer
+#print axioms GaussianEndpoint.Stationarity.minimizing_branch_log_recovery
+#print axioms GaussianEndpoint.spectralPolynomial_no_rational_root
+#print axioms GaussianEndpoint.exists_simple_pole_embedding
+#print axioms GaussianEndpoint.independent_spectral_orders_of_pole_expansions
+#print axioms GaussianEndpoint.RationalLog.dX_not_span_logarithmic
+#print axioms GaussianEndpoint.derivative_not_mem_polynomial_field
+#print axioms GaussianEndpoint.Distance.distance_derivative_recovers_skew
+#print axioms GaussianEndpoint.Distance.nearby_polynomial_separation
+
+#print axioms GaussianEndpoint.MeromorphicGerm.constants
+#print axioms GaussianEndpoint.MeromorphicGerm.base_obstruction
+#print axioms GaussianEndpoint.BranchGerms.minimizing_germs
+#print axioms GaussianEndpoint.BranchGerms.Data.ratio_mem
+#print axioms GaussianEndpoint.HorizontalMetric.metric_decomposition
+#print axioms GaussianEndpoint.HorizontalMetric.GaussianCurve.path_distance_to_fiber
+#print axioms GaussianEndpoint.RatioRecovery.nearby_ratio_separation
+#print axioms GaussianEndpoint.RatioRecovery.ratio_recovers_skew
+#print axioms GaussianEndpoint.exists_independent_spectral_expansions
+#print axioms GaussianEndpoint.no_two_spectral_logs_in_rank_one
+#print axioms GaussianEndpoint.RationalLog.algebraic_of_exact_eq_log_sum
+#print axioms GaussianEndpoint.transcendental_over_rank_one_tower
+
+#print axioms GaussianEndpoint.rank_one_endpoint_obstruction
+#print axioms GaussianEndpoint.rank_one_midpoint_obstruction
+#print axioms GaussianEndpoint.EndpointDistance.rank_one_fisher_distance_obstruction
+#print axioms GaussianEndpoint.RankOneTower.primitive
+#print axioms GaussianEndpoint.RankOneTower.exponential
+#print axioms GaussianEndpoint.exists_rank_one_stage_of_first_order
+#print axioms GaussianEndpoint.SPDDistance.powerPath_minimizes
+#print axioms GaussianEndpoint.FisherDistance.distance_eq_fiber
+#print axioms GaussianEndpoint.FisherDistance.analytic_witness_unique_paths
+#print axioms GaussianEndpoint.InvariantForms.no_gauge_on_invariant_cover
+#print axioms GaussianEndpoint.InverseStep.no_inverse_stage
+#print axioms GaussianEndpoint.MeromorphicGerm.adjoin_algebraic_germ
+#print axioms GaussianEndpoint.MeromorphicGerm.adjoin_exp_germ
+#print axioms GaussianEndpoint.MeromorphicGerm.adjoin_log_germ
+#print axioms GaussianEndpoint.inverse_primitive_derivatives
+#print axioms GaussianEndpoint.transcendental_over_rank_one_inverse_tower
+#print axioms GaussianEndpoint.inverse_endpoint_obstruction
+#print axioms GaussianEndpoint.EndpointOrder.minimizing_fiber_exact_order
+#print axioms GaussianEndpoint.EndpointDistance.inverse_fisher_distance_obstruction
+#print axioms GaussianEndpoint.inverse_fisher_midpoint_output
+#print axioms GaussianEndpoint.inverse_two_fisher_samples
+#print axioms GaussianEndpoint.inverse_absolute_fisher_samples
+#print axioms GaussianEndpoint.no_finite_distance_selection
+#print axioms GaussianEndpoint.bivariate_endpoint_no_go
+#print axioms GaussianEndpoint.analytic_inverse_in_tower
+#print axioms GaussianEndpoint.ScalarGaussian.Curve.speed_sq_ofMeanSD
+#print axioms GaussianEndpoint.ScalarGaussian.geodesic_minimizes
+#print axioms GaussianEndpoint.ScalarGaussian.path_distance_eq
+#print axioms GaussianEndpoint.ScalarGaussian.geodesic_absolute_arc
+#print axioms GaussianEndpoint.no_finite_fisher_midpoint_selection
+#print axioms GaussianEndpoint.no_finite_two_sample_selection
+#print axioms GaussianEndpoint.no_finite_absolute_sample_selection
+#print axioms GaussianEndpoint.LinearSystemForms.no_gauge_on_linear_system_cover
+#print axioms GaussianEndpoint.MeromorphicGerm.Elementary.in_tower
+#print axioms GaussianEndpoint.RankOneInverseTower.finset_sup
+#print axioms GaussianEndpoint.NormalizedWitness.minimizing_fiber_exact_order
+#print axioms GaussianEndpoint.NormalizedWitness.open_path_obstructions
+#print axioms GaussianEndpoint.FullDistance.coordinate_field
+#print axioms GaussianEndpoint.FullDistance.open_endpoint_distance_obstruction
+#print axioms GaussianEndpoint.FullEndpoint.open_endpoint_obstructions
+#print axioms GaussianEndpoint.FullEndpoint.obstruction_on_dense_open

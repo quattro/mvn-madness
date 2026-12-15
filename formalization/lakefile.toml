@@ -1,0 +1,13 @@
+name = "gaussian_fisher_certificate"
+defaultTargets = ["GaussianEndpoint", "GaussianFisherCertificate"]
+
+[[require]]
+name = "LeanCert"
+git = "https://github.com/alerad/leancert.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "GaussianFisherCertificate"
+
+[[lean_lib]]
+name = "GaussianEndpoint"
