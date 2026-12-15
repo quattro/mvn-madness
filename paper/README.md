@@ -4,6 +4,8 @@ Read the [paper (PDF)](manuscript.pdf). Section 4 uses [two field copies](../for
 
 Theorem 1.1 gives the local obstruction for midpoint and distance. Proposition 3.1 treats observations at two fixed arc lengths. Corollary 1.2 states the consequence for formulas valid for every pair in each dimension $d\geq 2$. Definition 1.3 specifies the allowed operations and the regularity required on endpoint lines.
 
+Section 2.5 gives a separate [scalar counterexample](bivariate-family.tex#L243) to the proposed midpoint and subdivision algorithms in [Nielsen (2024)](https://arxiv.org/abs/2307.10644v3). The [Lean proof](../formalization/GaussianEndpoint/Nielsen.lean) checks the projected point and the strict relative error bound.
+
 Section 5 describes the scope of formal verification. The [Lean certificate index](../formalization/README.md#correspondence-with-the-manuscript) maps the statements to their proofs.
 
 Edit the introduction, theorem statement, and discussion in [manuscript.md](manuscript.md). The proof sections have native LaTeX sources for the [bivariate endpoint condition](bivariate-family.tex), [midpoint and distance](endpoint-observables.tex), and [differential algebra](differential-algebra.tex). Bibliographic records are in [references.bib](references.bib).

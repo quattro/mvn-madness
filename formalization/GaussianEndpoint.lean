@@ -5,6 +5,7 @@ import GaussianEndpoint.EndpointMidpoint
 import GaussianEndpoint.InvariantForms
 import GaussianEndpoint.InverseGerm
 import GaussianEndpoint.ScalarGaussian
+import GaussianEndpoint.Nielsen
 import GaussianEndpoint.SpectralPolynomial
 import GaussianEndpoint.FiniteGaussianOutputs
 import GaussianEndpoint.LinearSystemForms
@@ -88,6 +89,12 @@ lists the axioms of the principal results. See README.md for the precise scope. 
 #print axioms GaussianEndpoint.ScalarGaussian.geodesic_minimizes
 #print axioms GaussianEndpoint.ScalarGaussian.path_distance_eq
 #print axioms GaussianEndpoint.ScalarGaussian.geodesic_absolute_arc
+#print axioms GaussianEndpoint.Nielsen.principal_root
+#print axioms GaussianEndpoint.Nielsen.midpoint_off_arc
+#print axioms GaussianEndpoint.Nielsen.jeffreys_bound
+#print axioms GaussianEndpoint.Nielsen.detour_gap
+#print axioms GaussianEndpoint.Nielsen.path_gap
+#print axioms GaussianEndpoint.Nielsen.subdivision_gap
 #print axioms GaussianEndpoint.no_finite_fisher_midpoint_selection
 #print axioms GaussianEndpoint.no_finite_two_sample_selection
 #print axioms GaussianEndpoint.no_finite_absolute_sample_selection

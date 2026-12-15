@@ -46,7 +46,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
 \renewcommand{\bibfont}{\small}
-\setlength{\bibsep}{4pt plus 1pt}
+\setlength{\bibsep}{2.5pt plus 1pt minus 0.5pt}
 \providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -134,13 +134,17 @@ obtain the midpoint as a limit of arithmetic and harmonic means. The
 projection forgets part of the lifted endpoint. In dimension two the
 missing data amount to a single real number.
 
-\citet[Eqs.~(6)--(9)]{nielsen2023pmlr} proposes to form two matrix
+\citet[Section~2.2]{nielsen2023pmlr} proposes to form two matrix
 representatives directly from the distributions and project the matrix
-geodesic between them. The choice of representatives matters. In
-Remark~\ref{rem:representatives} we check the printed construction and
-show why even choosing a valid representative with zero skew part can
-give the wrong path. This raises the more general question of whether
-any finite formula in a specified class can solve the endpoint problem.
+geodesic between them. Section~\ref{sec:nielsen} examines this
+prescription and the revised algorithm of \citet{nielsen2024}. A scalar
+example shows that the proposed midpoint can lie off the minimizing arc,
+which invalidates the relative error guarantee for the associated
+subdivision algorithm. In dimension two, even a valid representative
+with zero skew part can give the wrong path
+(Remark~\ref{rem:representatives}). This raises the more general
+question of whether any finite formula in a specified class can solve
+the endpoint problem.
 
 Write \(\mathcal N_d\) for the manifold of normal distributions on
 \(\mathbb R^d\) with positive-definite covariance. We call an endpoint
@@ -321,8 +325,16 @@ lengths of \(C^1\) curves. For every positive diagonal target it proves
 equality of the two infima underlying \eqref{eq:lift-distance}. It
 proves attainment and uniqueness on the family used for the obstruction.
 The general attainment argument in Section~\ref{sec:bivariate} and the
-comparison in Remark~\ref{rem:representatives} lie outside the
+zero skew comparison in Remark~\ref{rem:representatives} lie outside the
 formalization.
+
+For Proposition~\ref{prop:nielsen}, Lean computes the principal square
+root and proves the length bound for every \(C^1\) path through its
+projection. For Corollary~\ref{cor:nielsen} it proves the strict error
+bound for the unsplit estimate and for arbitrary finite subdivisions
+retaining the proposed midpoint. The application to even uniform
+partitions and the observations in Remark~\ref{rem:nielsen} are given in
+the text.
 
 Lean proves that each tower in Definition~\ref{def:admissible} is
 contained in a tower to which the obstruction applies. For a strongly
