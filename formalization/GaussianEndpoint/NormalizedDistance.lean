@@ -309,16 +309,20 @@ theorem inverse_fisher_distance_obstruction :
 
 /-- There is a nonempty open set in the four independent normalized coordinates
 on which the scalar distance and its derivative are both excluded. -/
-theorem open_fisher_distance_obstruction :
+theorem open_distance_of (allowed : GermFieldClass)
+    (obs : ∀ᶠ p : Params in 𝓝 base, positiveMeans p →
+      ∃ hd : AnalyticAt ℝ (fun t => fisher (t,p.2)) p.1,
+        ∀ F : IntermediateField (RationalParameter p.1) (At p.1), allowed p.1 F →
+          Transcendental F (ofReal _ hd) ∧ Transcendental F (ofReal _ hd)′) :
     ∃ U : Set Params, IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, 0 < p.2.1 ∧ p.2.1 < p.1 ∧ positiveMeans p ∧
       ∃ hd : AnalyticAt ℝ (fun t => fisher (t,p.2)) p.1,
-        ∀ F : IntermediateField (RationalParameter p.1) (At p.1), RankOneInverseTower F →
+        ∀ F : IntermediateField (RationalParameter p.1) (At p.1), allowed p.1 F →
           Transcendental F (ofReal _ hd) ∧ Transcendental F (ofReal _ hd)′ := by
   have hb : ∀ᶠ p : Params in 𝓝 base, 0 < p.2.1 :=
     continuousAt_const.eventually_lt (by fun_prop) (by norm_num)
   have hab : ∀ᶠ p : Params in 𝓝 base, p.2.1 < p.1 :=
     ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by norm_num)
-  obtain ⟨V,inc,ho,hb⟩ := mem_nhds_iff.mp (hb.and (hab.and inverse_fisher_distance_obstruction))
+  obtain ⟨V,inc,ho,hb⟩ := mem_nhds_iff.mp (hb.and (hab.and obs))
   refine ⟨V ∩ {p | positiveMeans p}, ho.inter (isOpen_lt continuous_const
     (show Continuous (fun p : Params => p.2.2.1*p.2.2.2) by fun_prop)),?_,?_⟩
   · have ct : ContinuousAt (fun t : ℝ => ((8,2,t,t) : Params)) 0 := by fun_prop
@@ -328,6 +332,13 @@ theorem open_fisher_distance_obstruction :
     exact ⟨(8,2,t,t),v,mul_pos gt gt⟩
   · intro p ⟨v,uv⟩
     exact ⟨(inc v).1,(inc v).2.1,uv,(inc v).2.2 uv⟩
+
+theorem open_fisher_distance_obstruction :
+    ∃ U : Set Params, IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, 0 < p.2.1 ∧ p.2.1 < p.1 ∧ positiveMeans p ∧
+      ∃ hd : AnalyticAt ℝ (fun t => fisher (t,p.2)) p.1,
+        ∀ F : IntermediateField (RationalParameter p.1) (At p.1), RankOneInverseTower F →
+          Transcendental F (ofReal _ hd) ∧ Transcendental F (ofReal _ hd)′ :=
+  open_distance_of (fun _ F ↦ RankOneInverseTower F) inverse_fisher_distance_obstruction
 
 end
 end GaussianEndpoint.NormalizedDistance

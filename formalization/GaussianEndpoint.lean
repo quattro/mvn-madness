@@ -9,6 +9,9 @@ import GaussianEndpoint.SpectralPolynomial
 import GaussianEndpoint.FiniteGaussianOutputs
 import GaussianEndpoint.LinearSystemForms
 import GaussianEndpoint.StrongEndpoint
+import GaussianEndpoint.Kolchin
+import GaussianEndpoint.FundamentalMatrix
+import GaussianEndpoint.HigherEndpoint
 
 /-! Checked components of the manuscript's endpoint argument. The audit below
 lists the axioms of the principal results. See README.md for the precise scope. -/
@@ -95,3 +98,21 @@ lists the axioms of the principal results. See README.md for the precise scope. 
 #print axioms GaussianEndpoint.FullDistance.open_endpoint_distance_obstruction
 #print axioms GaussianEndpoint.FullEndpoint.open_endpoint_obstructions
 #print axioms GaussianEndpoint.FullEndpoint.obstruction_on_dense_open
+
+#print axioms GaussianEndpoint.FieldCopies.constants_intersection
+#print axioms GaussianEndpoint.FieldCopies.StronglyNormalIn.copies
+#print axioms GaussianEndpoint.FieldCopies.Reach.stronglyNormal
+#print axioms GaussianEndpoint.FieldCopies.fundamental_matrix
+#print axioms GaussianEndpoint.FieldCopies.Reach.linearSystem
+#print axioms GaussianEndpoint.FieldCopies.NormalStep.sup
+#print axioms GaussianEndpoint.FieldCopies.Admissible.finset_sup
+#print axioms GaussianEndpoint.FieldCopies.admissible_obstruction
+#print axioms GaussianEndpoint.FieldCopies.all_normalized
+#print axioms GaussianEndpoint.FieldCopies.all_distance
+#print axioms GaussianEndpoint.FullEndpoint.open_endpoint_lines
+#print axioms GaussianEndpoint.FullEndpoint.dense_open_lines
+#print axioms GaussianEndpoint.Marginal.marginal_le
+#print axioms GaussianEndpoint.Marginal.product_distance
+#print axioms GaussianEndpoint.Marginal.product_minimizes
+#print axioms GaussianEndpoint.Marginal.project_minimizer
+#print axioms GaussianEndpoint.Marginal.all_dimensions

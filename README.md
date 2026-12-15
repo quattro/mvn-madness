@@ -5,7 +5,7 @@ Numerical experiments for Fisher-Rao geodesics between multivariate normal distr
 For the mathematical background and computational formulation, see [MATH.md](MATH.md).
 The [endpoint formula obstruction](NO_GO.md) gives the no-go theorem and its precise scope.
 The [paper (PDF)](paper/manuscript.pdf) develops the proof and its relation to earlier work. Its [sources and build instructions](paper/README.md) are in the same folder.
-The [Lean certificate](formalization/README.md) checks the bivariate endpoint obstruction for finite towers of rank-one differential extensions and inverse primitives, as well as the elementary univariate solution. The certificate index records the manuscript claims that still require formalization.
+The [Lean certificate](formalization/README.md) checks the bivariate obstruction for all three tower steps, including strongly normal extensions. It also covers product endpoints in higher dimensions and the elementary univariate solution. The certificate index explains the assumptions on fields, paths and formulas.
 
 The package focuses on a reliable harness for testing candidate geodesic formulations. The initial implementation includes:
 

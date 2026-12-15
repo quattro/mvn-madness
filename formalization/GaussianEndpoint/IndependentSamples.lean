@@ -1,3 +1,4 @@
+import GaussianEndpoint.AdmissibleEndpoint
 import GaussianEndpoint.FiniteMenu
 import GaussianEndpoint.FisherArcOutput
 import GaussianEndpoint.InverseEndpoint
@@ -30,7 +31,7 @@ def GaussianMenuEntry.mono {F G : IntermediateField (RationalParameter a) (At a)
 /-- A candidate scalar output carries its own mixed tower. -/
 structure ScalarMenuEntry (a : ℝ) where
   field : IntermediateField (RationalParameter a) (At a)
-  tower : RankOneInverseTower field
+  tower : FieldCopies.Admissible field
   value : ℝ → ℝ
   represents : RepresentsIn (field.restrictScalars ℂ) value
 
@@ -47,8 +48,8 @@ def scalarMenuAgrees {ι : Fin 5 → Type*} (M : (k : Fin 5) → ι k → Scalar
 private def jointField (M : Fin 5 → ScalarMenuEntry a) : IntermediateField (RationalParameter a) (At a) :=
   Finset.univ.sup (fun k => (M k).field)
 
-private theorem jointTower (M : Fin 5 → ScalarMenuEntry a) : RankOneInverseTower (jointField M) :=
-  RankOneInverseTower.finset_sup _ _ (fun k _ => (M k).tower)
+private theorem jointTower (M : Fin 5 → ScalarMenuEntry a) : FieldCopies.Admissible (jointField M) :=
+  FieldCopies.Admissible.finset_sup _ _ (fun k _ => (M k).tower)
 
 private def jointCandidate (M : Fin 5 → ScalarMenuEntry a) : GaussianMenuEntry a (jointField M) := by
   have h (k : Fin 5) : RepresentsIn ((jointField M).restrictScalars ℂ) (M k).value :=
@@ -65,7 +66,7 @@ private theorem chooseCandidate {ι : Fin 5 → Type*}
 theorem scalar_menu_lift {ι : Fin 5 → Type*} [∀ k, Finite (ι k)]
     {M : (k : Fin 5) → ι k → ScalarMenuEntry a} {C : ℝ → GaussianCurve} {s : ℝ → ℝ}
     (h : ∀ᶠ t in 𝓝[≠] a, scalarMenuAgrees M (C t) (s t) t) :
-    ∃ F : IntermediateField (RationalParameter a) (At a), RankOneInverseTower F ∧ GaussianLiftValue F C s := by
+    ∃ F : IntermediateField (RationalParameter a) (At a), FieldCopies.Admissible F ∧ GaussianLiftValue F C s := by
   obtain ⟨i,hi⟩ := finite_gaussian_menu_lift
     (fun (i : (k : Fin 5) → ι k) => jointField (fun k => M k (i k)))
     (fun i => jointCandidate (fun k => M k (i k))) C s (h.mono fun _ => chooseCandidate)
@@ -79,7 +80,7 @@ theorem no_independent_midpoint_selection :
         (M : (k : Fin 5) → ι k → ScalarMenuEntry p.1) (C : ℝ → GaussianCurve),
       (∀ᶠ t in 𝓝 p.1, WitnessMinimizer t p.2 (C t)) →
       ¬ (∀ᶠ t in 𝓝[≠] p.1, scalarMenuAgrees M (C t) (1/2) t) := by
-  have obs := fisher_midpoint_lift_of (fun _ F => RankOneInverseTower F) inverse_endpoint_obstruction
+  have obs := fisher_midpoint_lift_of FieldCopies.formulas FieldCopies.all_witness
   filter_upwards [obs] with p hp he ι hι M C hC hs
   obtain ⟨F, hF, hl⟩ := scalar_menu_lift hs
   exact hp he F hF C hC hl
@@ -102,7 +103,7 @@ theorem scalar_pair_lifts {ι κ : Fin 5 → Type*} [∀ k, Finite (ι k)] [∀ 
     {C : ℝ → GaussianCurve} {s r : ℝ → ℝ}
     (h : ∀ᶠ t in 𝓝[≠] a, scalarMenuAgrees M (C t) (s t) t ∧ scalarMenuAgrees N (C t) (r t) t) :
     ∃ F : IntermediateField (RationalParameter a) (At a),
-      RankOneInverseTower F ∧ GaussianLiftValue F C s ∧ GaussianLiftValue F C r := by
+      FieldCopies.Admissible F ∧ GaussianLiftValue F C s ∧ GaussianLiftValue F C r := by
   obtain ⟨i, hi⟩ := choose_on_filter (h.mono fun _ hx => hx.1)
   obtain ⟨j, hj⟩ := choose_on_filter (h.mono fun _ hx => hx.2)
   let P := jointField (fun k => M k (i k))
@@ -123,7 +124,7 @@ theorem no_independent_two_sample_selection :
       (∀ᶠ t in 𝓝 p.1, 0 < s t ∧ 2*s t ≤ 1) →
       ¬ (∀ᶠ t in 𝓝[≠] p.1, scalarMenuAgrees M (C t) (s t) t ∧
           scalarMenuAgrees N (C t) (2*s t) t) := by
-  have obs := two_fisher_lifts_of (fun _ F => RankOneInverseTower F) inverse_endpoint_obstruction
+  have obs := two_fisher_lifts_of FieldCopies.formulas FieldCopies.all_witness
   filter_upwards [obs] with p hp he ι κ hι hκ M N C s hC hr hs
   obtain ⟨F, tower, hl⟩ := scalar_pair_lifts hs
   exact hp he F tower C s hC hr hl
@@ -138,7 +139,7 @@ theorem no_independent_absolute_sample_selection :
       (∀ᶠ t in 𝓝 p.1, WitnessMinimizer t p.2 (C t)) →
       ¬ (∀ᶠ t in 𝓝[≠] p.1, scalarMenuAgrees M (C t) (d/(C t).fisherLength) t ∧
           scalarMenuAgrees N (C t) (2*d/(C t).fisherLength) t) := by
-  obtain ⟨d, hd, obs⟩ := absolute_fisher_lifts_of (fun _ F => RankOneInverseTower F) inverse_endpoint_obstruction
+  obtain ⟨d, hd, obs⟩ := absolute_fisher_lifts_of FieldCopies.formulas FieldCopies.all_witness
   refine ⟨d, hd, ?_⟩
   filter_upwards [obs] with p hp he ι κ hι hκ M N C hC hs
   obtain ⟨F, tower, hl⟩ := scalar_pair_lifts hs

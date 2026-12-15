@@ -13,19 +13,21 @@ noncomputable section
 variable {B K : Type*} [Field B] [Field K] [Algebra B K] [Differential K]
   [Differential B] [DifferentialAlgebra B K]
 
-private theorem inverse_step_over_sup {P F : IntermediateField B K}
-    (prev : RankOneInverseTower (P ⊔ F))
-    (hF : DifferentiallyClosed F) (t u : K) (p : F[X]) (b : F)
-    (degree : 2 ≤ p.natDegree)
+omit [Differential B] [DifferentialAlgebra B K] in
+/-- An inverse-integral equation persists when its coefficients are
+viewed in a larger differential field inside the same ambient field. -/
+theorem inverse_equations_over {F G : IntermediateField B K}
+    (inc : F ≤ G) (hF : DifferentiallyClosed F) (hG : DifferentiallyClosed G)
+    (t u : K) (p : F[X]) (b : F) (degree : 2 ≤ p.natDegree)
     (constant : letI := restrictedDifferential F hF; Differential.mapCoeffs p = 0)
-    (hu : u ≠ 0) (hb : b ≠ 0)
-    (dt : t′ = algebraMap F K b*u) (du : u′ = algebraMap F K b*u^2*aeval t p.derivative) :
-    RankOneInverseTower (P ⊔ F⟮t,u⟯.restrictScalars B) := by
-  let G := P ⊔ F
-  have hG : DifferentiallyClosed G := prev.closed
+    (hb : b ≠ 0) (dt : t′ = algebraMap F K b*u)
+    (du : u′ = algebraMap F K b*u^2*aeval t p.derivative) :
+    ∃ (q : G[X]) (c : G), 2 ≤ q.natDegree ∧
+      (letI := restrictedDifferential G hG; Differential.mapCoeffs q = 0) ∧ c ≠ 0 ∧
+      t′ = algebraMap G K c*u ∧ u′ = algebraMap G K c*u^2*aeval t q.derivative := by
   let := restrictedDifferential F hF
   let := restrictedDifferential G hG
-  let emb : F →+* G := (inclusion (show F ≤ G from le_sup_right)).toRingHom
+  let emb : F →+* G := (inclusion inc).toRingHom
   let := emb.toAlgebra
   let : IsScalarTower F G K := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   let q := p.map emb
@@ -41,8 +43,21 @@ private theorem inverse_step_over_sup {P F : IntermediateField B K}
   have qd : aeval t q.derivative = aeval t p.derivative := by
     rw [show q.derivative = p.derivative.map emb from derivative_map ..]
     exact aeval_map_algebraMap G t _
-  have nextTower := RankOneInverseTower.inverse prev hG t u q (emb b)
-    (by simpa [q] using degree) qc hu ((_root_.map_ne_zero emb).mpr hb) dt (qd ▸ du)
+  exact ⟨q,emb b,by simpa [q] using degree,qc,(_root_.map_ne_zero emb).mpr hb,dt,qd ▸ du⟩
+
+private theorem inverse_step_over_sup {P F : IntermediateField B K}
+    (prev : RankOneInverseTower (P ⊔ F))
+    (hF : DifferentiallyClosed F) (t u : K) (p : F[X]) (b : F)
+    (degree : 2 ≤ p.natDegree)
+    (constant : letI := restrictedDifferential F hF; Differential.mapCoeffs p = 0)
+    (hu : u ≠ 0) (hb : b ≠ 0)
+    (dt : t′ = algebraMap F K b*u) (du : u′ = algebraMap F K b*u^2*aeval t p.derivative) :
+    RankOneInverseTower (P ⊔ F⟮t,u⟯.restrictScalars B) := by
+  let G := P ⊔ F
+  have hG : DifferentiallyClosed G := prev.closed
+  obtain ⟨q,c,d,hq,hc,ht,hu'⟩ :=
+    inverse_equations_over le_sup_right hF hG t u p b degree constant hb dt du
+  have nextTower := RankOneInverseTower.inverse prev hG t u q c d hq hu hc ht hu'
   simpa only [G, restrictScalars_adjoin_eq_sup, sup_assoc] using nextTower
 
 /-- The compositum of two mixed towers is again a mixed tower. The inverse

@@ -10,7 +10,7 @@ namespace GaussianEndpoint.FieldCopies
 open IntermediateField
 open scoped Differential IntermediateField
 
-private def constants (E : Type*) [Field E] [Differential E] : Subfield E where
+def constantField (E : Type*) [Field E] [Differential E] : Subfield E where
   carrier := {x | x′ = 0}
   add_mem' := fun {x y} hx hy ↦ show (x+y)′ = 0 by rw [map_add, hx, hy, add_zero]
   neg_mem' := fun {x} hx ↦ show (-x)′ = 0 by rw [map_neg, hx, neg_zero]
@@ -64,12 +64,12 @@ any logarithmic primitive in E has derivative algebraic over B.
 The construction allows new constants and arbitrary transcendence degree. -/
 theorem log_derivative_descent (gen : ∀ x : E, IsAlgebraic (adjoin B {c : E | c′ = 0}) x)
     (l u : E) (hu : u ≠ 0) (hl : l′ = u′ / u) : IsAlgebraic B l′ := by
-  let C := constants B
+  let C := constantField B
   let : Differential.ContainConstants C B := ⟨fun {x} h ↦ ⟨⟨x,h⟩,rfl⟩⟩
-  have hc (a : C) : algebraMap C E a ∈ constants E := by
+  have hc (a : C) : algebraMap C E a ∈ constantField E := by
     change (algebraMap B E (a:B))′ = 0
     rw [deriv_algebraMap, show (a:B)′ = 0 from a.property, map_zero]
-  let L := (constants E).toIntermediateField hc
+  let L := (constantField E).toIntermediateField hc
   let : CharZero E := charZero_of_injective_algebraMap (algebraMap B E).injective
   obtain ⟨ι,t,ht⟩ := exists_isTranscendenceBasis' C B
   obtain ⟨U,_,_,_,_,_,y,hy,dy⟩ := fresh_constants E ι
@@ -79,10 +79,10 @@ theorem log_derivative_descent (gen : ∀ x : E, IsAlgebraic (adjoin B {c : E | 
     change (algebraMap E U (algebraMap B E b))′ = algebraMap E U (algebraMap B E b′)
     rw [deriv_algebraMap,deriv_algebraMap]⟩
   let : CharZero U := charZero_of_injective_algebraMap (algebraMap E U).injective
-  have hc' (a : L) : algebraMap L U a ∈ constants U := by
+  have hc' (a : L) : algebraMap L U a ∈ constantField U := by
     change (algebraMap E U (a:E))′ = 0
     rw [deriv_algebraMap, show (a:E)′ = 0 from a.property, map_zero]
-  let V := (constants U).toIntermediateField hc'
+  let V := (constantField U).toIntermediateField hc'
   let : IsAlgClosed V := closed_constants V (fun _ ↦ Iff.rfl)
   let v (j : ι) : V := ⟨y j, dy j⟩
   have hv : AlgebraicIndependent L v :=

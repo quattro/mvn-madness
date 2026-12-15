@@ -10,7 +10,7 @@ noncomputable section
 
 variable {k K n : Type*} [Field k] [Field K] [Algebra k K] [Fintype n] [DecidableEq n]
 
-private theorem leibniz_matrix {R : Type*} [CommRing R] [Algebra R K]
+theorem leibniz_matrix {R : Type*} [CommRing R] [Algebra R K]
     (δ : Derivation R K K) (A B : Matrix n n K) :
     (A*B).map δ = A.map δ * B + A * B.map δ := by
   ext i j

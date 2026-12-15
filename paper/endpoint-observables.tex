@@ -165,15 +165,33 @@ distance is unchanged. A formula on any neighborhood would therefore
 supply one on a subinterval of this line. In particular a formula on a
 dense open domain is impossible, since its domain must meet our set.
 
-Now fix $d>2$. The map adjoining $d-2$ independent standard normal
-coordinates preserves Fisher speed, as the score of the product
-along a path is the score of its bivariate factor. Conversely,
-projection to the first two coordinates cannot increase Fisher speed.
-Indeed, the marginal score is the conditional expectation of the
-full score given those coordinates, and conditional expectation
-contracts the $L^2$ norm \citep[Theorem~7]{pollard2011}. For these
-smooth Gaussian paths the score identity also follows by differentiating
-the marginal density under the integral. Marginalizing the product returns the
+Now fix $d>2$. Adjoining $d-2$ independent standard normal coordinates
+preserves Fisher speed by \eqref{eq:metric}. Conversely, projection to
+the first two coordinates cannot increase Fisher speed. This follows
+from the conditional expectation formula for the marginal score
+\citep[Theorem~7]{pollard2011}. We give a direct matrix proof as well,
+since the intermediate distributions along a competing path may have
+nonzero cross-covariance.
+
+Let $P$ project onto the first two coordinates, $S$ be the full
+covariance, and $Q=S^{-1}$. Set $T=P^\top(PSP^\top)^{-1}P$.
+Then $TST=T$, and the identity
+\[
+       Q-T=(I-TS)Q(I-ST)
+\]
+shows that $Q-T$ is positive semidefinite. For a tangent vector
+$(h,B)$ the squared speed of the marginal is
+$h^\top T h+\tfrac12\operatorname{tr}((TB)^2)$. The mean term is
+bounded by $h^\top Qh$. For the covariance term, write
+\begin{align*}
+ \operatorname{tr}((QB)^2)-\operatorname{tr}((TB)^2)
+ &=\operatorname{tr}((Q-T)BQB)\\
+ &\quad+\operatorname{tr}(TB(Q-T)B)\ \geq\ 0 .
+\end{align*}
+Both traces are nonnegative because $B$ is symmetric and the trace
+of a product of two positive semidefinite matrices is nonnegative.
+
+Marginalizing the product returns the
 original Gaussian, so the two maps give opposite inequalities for
 the endpoint distances and hence equality. For any minimizing full
 path between product endpoints, its marginal has the same length

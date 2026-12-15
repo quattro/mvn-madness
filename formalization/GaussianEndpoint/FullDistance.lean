@@ -1,3 +1,4 @@
+import GaussianEndpoint.AdmissibleEndpoint
 import GaussianEndpoint.AffineChart
 import GaussianEndpoint.NormalizedDistance
 
@@ -18,7 +19,7 @@ def rawDistance (x : Point × Point) := (AffineFisher.distance x.1 x.2).toReal
 
 def Excluded (a : ℝ) (d : ℝ → ℝ) : Prop :=
   ∃ hd : AnalyticAt ℝ d a,
-    ∀ F : IntermediateField (RationalParameter a) (At a), RankOneInverseTower F →
+    ∀ F : IntermediateField (RationalParameter a) (At a), FieldCopies.Admissible F →
       Transcendental F (ofReal _ hd) ∧ Transcendental F (ofReal _ hd)′
 
 theorem along_affine (A : Mˣ) (z : V) (p : Params)
@@ -109,7 +110,7 @@ theorem open_endpoint_distance_obstruction :
         (∃ i : Fin 2, 0 < ((A:M) i 0)^2 ∧ ∀ t,
           HasDerivAt (fun s => cov (affineSlice A z p s).2 i i) (((A:M) i 0)^2) t) ∧
         Excluded p.1 (rawDistance ∘ affineSlice A z p) := by
-  obtain ⟨U,openU,⟨p,hp⟩,ob⟩ := NormalizedDistance.open_fisher_distance_obstruction
+  obtain ⟨U,openU,⟨p,hp⟩,ob⟩ := NormalizedDistance.open_distance_of FieldCopies.formulas FieldCopies.all_distance
   obtain ⟨O,openO,center,frames⟩ := AffineChart.open_frame_chart openU hp (ob p hp).2.1
   refine ⟨O,openO,⟨_,center⟩,?_⟩
   intro x hx

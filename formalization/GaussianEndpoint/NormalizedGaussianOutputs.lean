@@ -17,7 +17,7 @@ theorem no_independent_midpoint_selection :
         (M : (k : Fin 5) → ι k → ScalarMenuEntry p.1) (C : ℝ → GaussianCurve),
       (∀ᶠ t in 𝓝 p.1, IsPathMinimizer (t,p.2) (C t)) →
       ¬ (∀ᶠ t in 𝓝[≠] p.1, scalarMenuAgrees M (C t) (1/2) t) := by
-  have obs := midpoint_lifts_of (fun _ F => RankOneInverseTower F) mixed_endpoint_obstruction
+  have obs := midpoint_lifts_of FieldCopies.formulas FieldCopies.all_normalized
   filter_upwards [obs] with p hp he ι hι M C hC hs
   obtain ⟨F, hF, hl⟩ := scalar_menu_lift hs
   exact hp he F hF C hC hl
@@ -34,7 +34,7 @@ theorem no_independent_two_sample_selection :
       (∀ᶠ t in 𝓝 p.1, 0 < s t ∧ 2*s t ≤ 1) →
       ¬ (∀ᶠ t in 𝓝[≠] p.1, scalarMenuAgrees M (C t) (s t) t ∧
           scalarMenuAgrees N (C t) (2*s t) t) := by
-  have obs := two_lifts_of (fun _ F => RankOneInverseTower F) mixed_endpoint_obstruction
+  have obs := two_lifts_of FieldCopies.formulas FieldCopies.all_normalized
   filter_upwards [obs] with p hp he ι κ hι hκ M N C s hC hr hs
   obtain ⟨F, tower, hl⟩ := scalar_pair_lifts hs
   exact hp he F tower C s hC hr hl
@@ -49,7 +49,7 @@ theorem no_independent_absolute_sample_selection :
       (∀ᶠ t in 𝓝 p.1, IsPathMinimizer (t,p.2) (C t)) →
       ¬ (∀ᶠ t in 𝓝[≠] p.1, scalarMenuAgrees M (C t) (d/(C t).fisherLength) t ∧
           scalarMenuAgrees N (C t) (2*d/(C t).fisherLength) t) := by
-  obtain ⟨d, hd, obs⟩ := absolute_lifts_of (fun _ F => RankOneInverseTower F) mixed_endpoint_obstruction
+  obtain ⟨d, hd, obs⟩ := absolute_lifts_of FieldCopies.formulas FieldCopies.all_normalized
   refine ⟨d, hd, ?_⟩
   filter_upwards [obs] with p hp he ι κ hι hκ M N C hC hs
   obtain ⟨F, tower, hl⟩ := scalar_pair_lifts hs
@@ -75,7 +75,7 @@ theorem open_path_obstructions :
             ¬ (HasFinitePathOutput (a := p.1) C s ∧ HasFinitePathOutput (a := p.1) C (fun t => 2*s t))) ∧
           ¬ (HasFinitePathOutput (a := p.1) C (fun t => d/(C t).fisherLength) ∧
              HasFinitePathOutput (a := p.1) C (fun t => 2*d/(C t).fisherLength)) := by
-  obtain ⟨d,hd,ha⟩ := absolute_lifts_of (fun _ F => RankOneInverseTower F) mixed_endpoint_obstruction
+  obtain ⟨d,hd,ha⟩ := absolute_lifts_of FieldCopies.formulas FieldCopies.all_normalized
   have h := unique_minimizing_path.and (no_independent_midpoint_selection.{0}.and
     (no_independent_two_sample_selection.{0}.and ha))
   obtain ⟨V,sub,vo,vb⟩ := mem_nhds_iff.mp h

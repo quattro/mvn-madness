@@ -4,7 +4,7 @@
 
 The [mathematical background](MATH.md) describes the Fisher metric, the explicit exponential map, and the horizontal lift used below.
 
-The [Lean certificate](formalization/README.md) covers a nonempty open set of bivariate endpoint pairs for mixed towers of rank-one differential extensions and inverse primitives. It also verifies the elementary scalar geodesic. A separate [field-copy certificate](formalization/FieldCopies.md) proves the strongly normal step from its embedding property and applies the larger tower class to the bivariate witnesses. The extension to independently chosen formula branches for that larger class and the argument in dimensions above two remain outside the certificate.
+The [Lean certificate](formalization/README.md) covers all three kinds of step below, with independent finite choices of branches, on the bivariate open set. It also proves the elementary univariate result and the obstruction along product families in every higher dimension. The [field-copy proof](formalization/FieldCopies.md) derives the embedding property from the universal-field formulation of strong normality and treats fundamental matrices directly.
 
 Let the input be two Gaussians, and let the output be a minimizing Fisher–Rao midpoint, a point on a minimizing geodesic at fractional or absolute arc length, or the Fisher distance. Start with rational functions of the inputs and arbitrary complex constants. On a one-parameter slice, restrict branches to meromorphic germs and take the endpoint parameter as the differential variable. The following finite operations may be mixed in any order.
 

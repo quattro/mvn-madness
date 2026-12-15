@@ -1,3 +1,4 @@
+import GaussianEndpoint.AdmissibleTower
 import GaussianEndpoint.InverseEndpoint
 import GaussianEndpoint.ElementarySteps
 
@@ -50,20 +51,20 @@ theorem inverse_germ_system {a : ℝ} (p : ℂ[X]) (φ : ℂ → ℂ) (T g : ℝ
 belongs to a mixed tower extending the original one. This includes constant
 inputs and all degrees of the defining polynomial. -/
 theorem inverse_primitive_in_tower {a : ℝ} (F : IntermediateField (RationalParameter a) (At a))
-    (tower : RankOneInverseTower F) (p : ℂ[X]) (φ : ℂ → ℂ) (T g : ℝ → ℂ)
+    (tower : FieldCopies.Admissible F) (p : ℂ[X]) (φ : ℂ → ℂ) (T g : ℝ → ℂ)
     (ht : MeromorphicAt T a) (hg : MeromorphicAt g a)
     (hH : MeromorphicAt (fun t ↦ Complex.exp (p.eval (T t))) a)
     (gm : of a g hg ∈ F)
     (localEq : ∀ᶠ x in 𝓝[≠] a, g =ᶠ[𝓝 x] φ ∘ T)
     (primitive : ∀ᶠ x in 𝓝[≠] a, HasDerivAt φ (Complex.exp (-(p.eval (T x)))) (T x)) :
-    ∃ G : IntermediateField (RationalParameter a) (At a), RankOneInverseTower G ∧ F ≤ G ∧ of a T ht ∈ G := by
+    ∃ G : IntermediateField (RationalParameter a) (At a), FieldCopies.Admissible G ∧ F ≤ G ∧ of a T ht ∈ G := by
   let B := RationalParameter a
   let := restrictedDifferential B (rationalParameter_closed a)
   let : DifferentialAlgebra B (At a) := restrictedDifferential_algebra _ _
   let t := of a T ht
   let h := of a (fun y ↦ Complex.exp (p.eval (T y))) hH
   let z := of a g hg
-  have hF := tower.closed
+  have hF := FieldCopies.Admissible.closed tower
   let emb : ℂ →+* F := (algebraMap B F).comp (algebraMap ℂ B)
   have cm (x : ℂ) : algebraMap ℂ (At a) x ∈ F := (emb x).property
   have cd (x : ℂ) : (algebraMap ℂ (At a) x)′=0 := (derivation a).map_algebraMap x
@@ -92,7 +93,7 @@ theorem inverse_primitive_in_tower {a : ℝ} (F : IntermediateField (RationalPar
     have qd : aeval t q.derivative = aeval t p.derivative := by
       rw [show q.derivative = p.derivative.map emb from derivative_map ..]
       exact aeval_map_algebraMap F t _
-    refine ⟨F⟮t,h⟯.restrictScalars B, RankOneInverseTower.inverse tower hF t h q b
+    refine ⟨F⟮t,h⟯.restrictScalars B, FieldCopies.Reach.inverse tower hF t h q b
       (by simpa [q] using hd) qc hn bn dt (qd ▸ dh), ?_, subset_adjoin _ _ (by simp [t])⟩
     exact fun x hx ↦ F⟮t,h⟯.algebraMap_mem (⟨x,hx⟩ : F)
   · let c := p.derivative.coeff 0
@@ -126,11 +127,11 @@ theorem inverse_primitive_in_tower {a : ℝ} (F : IntermediateField (RationalPar
 A primitive identity and a local inverse identity therefore suffice for
 adjoining its output, for every complex polynomial p. -/
 theorem analytic_inverse_in_tower {a : ℝ} (F : IntermediateField (RationalParameter a) (At a))
-    (tower : RankOneInverseTower F) (p : ℂ[X]) (φ : ℂ → ℂ) (T g : ℝ → ℂ)
+    (tower : FieldCopies.Admissible F) (p : ℂ[X]) (φ : ℂ → ℂ) (T g : ℝ → ℂ)
     (ht : AnalyticAt ℝ T a) (hg : MeromorphicAt g a) (gm : of a g hg ∈ F)
     (inverse : g =ᶠ[𝓝 a] φ ∘ T)
     (primitive : ∀ᶠ y in 𝓝 (T a), HasDerivAt φ (Complex.exp (-(p.eval y))) y) :
-    ∃ G : IntermediateField (RationalParameter a) (At a), RankOneInverseTower G ∧ F ≤ G ∧
+    ∃ G : IntermediateField (RationalParameter a) (At a), FieldCopies.Admissible G ∧ F ≤ G ∧
       of a T ht.meromorphicAt ∈ G := by
   have poly (q : ℂ[X]) : AnalyticAt ℝ (fun x ↦ q.eval (T x)) a := by
     induction q using Polynomial.induction_on' with

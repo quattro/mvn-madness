@@ -98,7 +98,7 @@ private theorem velocity_cong (A : M) {a b c : ℝ → ℝ} {i j k t : ℝ}
     ((((da.const_mul (A l 0)).add (db.const_mul (A l 1))).mul_const (A m 0)).fun_add
     (((db.const_mul (A l 0)).add (dc.const_mul (A l 1))).mul_const (A m 1)))
 
-private theorem fisher_matrix (p q r h z i j k : ℝ) : fisherSpeedSq p q r h z i j k =
+theorem fisher_matrix (p q r h z i j k : ℝ) : fisherSpeedSq p q r h z i j k =
     ![h,z] ⬝ᵥ (sym2 p q r *ᵥ ![h,z]) + ((sym2 p q r * sym2 i j k)^2).trace/2 := by
   unfold fisherSpeedSq
   simp [dotProduct,Matrix.mulVec,Fin.sum_univ_succ,sym2]
