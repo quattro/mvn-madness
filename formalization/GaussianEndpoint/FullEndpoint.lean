@@ -152,7 +152,7 @@ theorem open_endpoint_obstructions :
 def gaussianPairs : Set (Point × Point) :=
   {x | (cov x.1).PosDef ∧ (cov x.2).PosDef}
 
-private theorem valid_endpoints {x : Point × Point} (h : UniqueMinimizer x) : x ∈ gaussianPairs := by
+theorem valid_endpoints {x : Point × Point} (h : UniqueMinimizer x) : x ∈ gaussianPairs := by
   obtain ⟨C,hC,_⟩ := h
   have pos (t : ℝ) : (cov (C.coordinates t)).PosDef := by
     have hc := (C.positive t).inv

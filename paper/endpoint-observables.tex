@@ -7,8 +7,9 @@ from the standard Gaussian to the target is the projection of
 $G(w)^\tau$, where $\tau\in[0,1]$ is the fraction of Fisher arc
 length. Theorem~\ref{thm:gauge-obstruction}, proved in
 Section~\ref{sec:algebra}, states that $w$ is transcendental over every
-admissible tower. We show here that computing any one of the claimed
-outputs would make $w$ algebraic over such a tower.
+admissible tower. We show how to recover $w$ up to algebraic extension
+from either map in Theorem~\ref{thm:main} or from the two observations
+in Proposition~\ref{prop:absolute}.
 
 We first justify working with a single tower at a regular point of the
 line. The power curve, its midpoint, its positive length and its values
@@ -54,11 +55,29 @@ $(\Theta_m^2)_{ii}>0$. Hence the actual $\eta$ is algebraic over
 the endpoint and midpoint coordinates. Having adjoined this root,
 we know $H^2$. Its lower-left block is
 $(wJ_2-\mu\mu^\top/2)\Theta$, which recovers $w$. This excludes a
-midpoint formula. Evaluating a fractional-arc-length formula at
-$\tau=1/2$ gives the same obstruction.
+midpoint formula on the family \eqref{eq:family}.
 
-A formula taking absolute arc length as input need not give the
-midpoint at a known input. Fix $s>0$ small enough that
+For $(p,q)\in U$ with $p\ne q$, let $\bar\gamma_{p,q}$ denote the
+minimizing geodesic parametrized by arc length from $p$, so that
+$\bar\gamma_{p,q}(s)=\gamma_{p,q}(s/d_{\mathrm F}(p,q))$.
+
+\begin{proposition}[Two observations at fixed arc lengths]\label{prop:absolute}
+The open set $U$ in Theorem~\ref{thm:main} can be chosen so that,
+for some fixed $s>0$, one has $2s<d_{\mathrm F}(p,q)$ throughout $U$
+and the map
+\[
+  (p,q)\longmapsto
+    \bigl(\bar\gamma_{p,q}(s),\bar\gamma_{p,q}(2s)\bigr)
+\]
+has no admissible formula on any nonempty open subset of $U$.
+\end{proposition}
+
+An evaluator accepting any valid absolute arc length would supply
+both observations. This also excludes such an evaluator on a dense
+open domain of bivariate pairs.
+
+\begin{proof}[Proof on the family \eqref{eq:family}]
+Fix $s>0$ small enough that
 $2s<d_{\mathrm F}$ throughout a smaller interval and write $H$ for
 the actual lift at $s$. The lift at $2s$ is $H^2$. Using the two
 Gaussian path values in \eqref{eq:midpoint-quadratic}, with the
@@ -76,6 +95,10 @@ $(\partial_W G(0))_{15}=-1/8$. Consequently
 $[H,\partial_W G(0)]_{15}\ne0$. This coefficient remains nonzero
 for small positive $\varepsilon$ and $t$ near $8$. The actual endpoint
 fiber coordinate is therefore algebraic over the two evaluations.
+This contradicts Theorem~\ref{thm:gauge-obstruction} if both
+evaluations have admissible formulas. Section~\ref{sec:domains}
+extends the argument to the open set $U$.
+\end{proof}
 
 \subsection{Distance}
 
@@ -135,8 +158,9 @@ $w$ algebraic over $\mathbb C(t,Dd_{\mathrm F})$. Even the distance
 derivative alone is therefore excluded. A differential field
 containing the distance would also contain this derivative.
 
-\subsection{Domains of the obstruction}
+\subsection{Domains of the obstruction}\label{sec:domains}
 
+\begin{proof}[Completion of the proofs of Theorem~\ref{thm:main} and Proposition~\ref{prop:absolute}]
 The argument survives independent variations of the fixed parameters
 $b,u,v$ near $(2,\varepsilon,\varepsilon)$. In this neighborhood $t>b$
 and $uv>0$, so the linear coefficient $p_1$ of $P$ stays nonzero.
@@ -144,6 +168,8 @@ The confinement interval still shrinks with $uv$, and the positive
 Hessian selects the same analytic minimizing branch. The spectral
 roots stay distinct, $DR$ and the commutator coefficient stay
 nonzero, and the strict separation of the two values of $Q$ persists.
+By continuity we may keep the same $s>0$ with $2s<d_{\mathrm F}$
+throughout a smaller neighborhood.
 For general $b$ the limiting value of $y$ at infinity is
 $(t+b)/\sqrt{bt}$, still greater than $2$. The algebraic and residue
 arguments use $\sqrt{bt}$ in place of $\sqrt{2t}$ and the same
@@ -162,9 +188,13 @@ and vary $t$ alone. Undoing the fixed affine transformation gives
 a line in the original endpoint entries. The midpoint and path values
 transform by polynomial operations with fixed coefficients, and the
 distance is unchanged. A formula on any neighborhood would therefore
-supply one on a subinterval of this line. In particular a formula on a
-dense open domain is impossible, since its domain must meet our set.
+supply one on a subinterval of this line, contradicting
+Theorem~\ref{thm:gauge-obstruction} by the preceding recovery arguments.
+\end{proof}
 
+\begin{proof}[Proof of Corollary~\ref{cor:all-pairs}]
+For $d=2$ the claims follow from Theorem~\ref{thm:main} and
+Proposition~\ref{prop:absolute} by restriction to $U$.
 Now fix $d>2$. Adjoining $d-2$ independent standard normal coordinates
 preserves Fisher speed by \eqref{eq:metric}. Conversely, projection to
 the first two coordinates cannot increase Fisher speed. This follows
@@ -201,8 +231,8 @@ preserves the midpoint and both arc-length parametrizations on
 these paths. A formula covering all endpoint pairs in dimension
 $d$ would yield the corresponding bivariate formula by restriction
 to these product pairs, since the product embedding preserves affine
-lines. This proves Theorem~\ref{thm:main} subject to the field
-obstruction in Section~\ref{sec:algebra}.
+lines.
+\end{proof}
 
 \subsection{The univariate case}
 

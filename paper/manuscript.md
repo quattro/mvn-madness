@@ -49,13 +49,27 @@ A geometric way to see the remaining choice comes from @kobayashi2023 [Theorems 
 
 @nielsen2023pmlr [Eqs. (6)–(9)] proposes to form two matrix representatives directly from the distributions and project the matrix geodesic between them. The choice of representatives matters. In Remark \ref{rem:representatives} we check the printed construction and show why even choosing a valid representative with zero skew part can give the wrong path. This raises the more general question of whether any finite formula in a specified class can solve the endpoint problem.
 
-\begin{theorem}[Gaussian endpoint formulas]\label{thm:main}
-There is a nonempty open set of pairs of nonsingular bivariate normal distributions on which the constant-speed minimizing Fisher--Rao geodesic is unique. No neighborhood of any pair in this set admits a formula in the sense of Definition~\ref{def:admissible} for either the midpoint distribution or the distance. The same holds for a formula evaluating the minimizing path at a supplied fraction of its length or at a supplied absolute arc length from the source.
+Write $\mathcal N_d$ for the manifold of normal distributions on $\mathbb R^d$ with positive-definite covariance. We call an endpoint formula *admissible* if, along affine lines in the endpoint coordinates, its outputs can be obtained locally from finite towers of differential fields. The permitted operations include algebraic functions, exponentials, logarithms, quadratures and solutions of finite linear differential systems. Definition \ref{def:admissible} specifies the full class and the required regularity along each line.
 
-Consequently none of these outputs has such a formula on a dense open set of bivariate pairs. In each fixed dimension greater than two, none has such a formula valid for every pair.
+\begin{theorem}[Local obstruction to Gaussian endpoint formulas]\label{thm:main}
+There exists a nonempty open set $U\subset\mathcal N_2\times\mathcal N_2$ such that each $(p,q)\in U$ is joined by a unique constant-speed minimizing Fisher--Rao geodesic $\gamma_{p,q}\colon[0,1]\to\mathcal N_2$. Neither of the maps
+\[
+  (p,q)\longmapsto\gamma_{p,q}(1/2),
+  \qquad
+  (p,q)\longmapsto d_{\mathrm F}(p,q)
+\]
+has an admissible formula on any nonempty open subset of $U$.
 \end{theorem}
 
-The midpoint assertion concerns the five coordinates of the distribution taken together. The path assertions concern evaluators accepting all valid values of the additional argument. The proof starts with a one-parameter family
+The midpoint assertion concerns the five coordinates of the distribution taken together. An evaluator accepting an arbitrary fraction $\tau$ of the path length would give the midpoint at $\tau=1/2$. All three obstructions persist on any dense open domain of bivariate pairs, since such a domain meets $U$ in a nonempty open set.
+
+An evaluator accepting an absolute arc length presents a separate difficulty. The input that gives the midpoint is $d_{\mathrm F}(p,q)/2$, which depends on the unknown distance. Proposition \ref{prop:absolute} resolves this by using two fixed lengths. Combining the bivariate results with marginalization gives the following consequence for arbitrary endpoints.
+
+\begin{corollary}[Formulas valid for all endpoint pairs]\label{cor:all-pairs}
+For each fixed $d\geq 2$, neither the Fisher--Rao distance nor a choice of minimizing midpoint has an admissible formula valid on all of $\mathcal N_d\times\mathcal N_d$. The same conclusion holds for evaluating a minimizing geodesic at an arbitrary prescribed fraction of its length or at an arbitrary prescribed arc length from the source.
+\end{corollary}
+
+The proof starts with a one-parameter family
 \begin{equation}\label{eq:family}
  p=\mathcal N(0,I_2),\qquad
  q_t=\mathcal N\!\left((\varepsilon,\varepsilon)^\top,
@@ -78,7 +92,7 @@ An admissible tower is a finite chain of differential fields of meromorphic germ
 An endpoint formula is admissible if it satisfies the following condition on every nonconstant affine line segment of endpoint pairs in its domain. Each open subinterval contains a nonempty open subinterval on which, locally, every scalar output is a pointwise choice from a finite list of regular branches belonging to admissible towers. For a path evaluator, impose this condition after fixing any fraction or absolute length valid throughout the segment. The derivative in every step is the total derivative along that line.
 \end{definition}
 
-This definition permits finite comparisons and separate choices for different coordinates. It requires regular branches on subintervals even on special lines where a particular expression might be singular. The definition therefore makes a substantive assumption about the domain of a proposed formula.
+Here a regular branch is analytic at the point in question. Its values may be complex, provided the selected value equals the required real output. This definition permits finite comparisons and separate choices for different coordinates. It requires regular branches on subintervals even on special lines where a particular expression might be singular. The definition therefore makes a substantive assumption about the domain of a proposed formula.
 
 The first type includes algebraic functions, primitives, exponentials and logarithms. For a regular solution of a first-order algebraic differential equation over $k$, the derivative is algebraic over the field generated by the solution. Differentiating its separable minimal polynomial keeps all higher derivatives in that algebraic extension. For instance, a regular branch of the Lambert function satisfies $DW(g)=(Dg/g)W(g)/(1+W(g))$ where the quotient is defined. The second type includes Picard–Vessiot extensions generated by fundamental matrices of finite linear systems [@vanderput2003]. We spell out the property of strong normality used in Section \ref{sec:algebra}. The third type includes the inverse error function up to constant rescaling. When a special function has a varying parameter, an equation for its partial derivative in one argument alone does not establish admissibility.
 
@@ -86,7 +100,7 @@ The first type includes algebraic functions, primitives, exponentials and logari
 
 Section \ref{sec:bivariate} reduces the boundary value problem to minimizing the squared distance to a one-dimensional fiber. The minimizing coordinate $w(t)$ is unique and analytic near the endpoints of interest. Two logarithms $L_X=\log X$ and $L_Y=\log Y$ of algebraic functions of $(t,w)$ enter the distance. Stationarity gives $L_X=R L_Y$ with $R$ algebraic in $(t,w)$. Differentiating this equation recovers both logarithms from $w$ and $Dw$ up to algebraic extension. Conversely, their ratio determines $w$ algebraically.
 
-Section \ref{sec:observables} explains why neither taking a midpoint nor retaining only the distance avoids this coordinate. Squaring a lift of the midpoint determines $w$ algebraically. For the distance the corresponding operation is differentiation with respect to the endpoint variance.
+Section \ref{sec:observables} recovers $w$ algebraically by squaring a lift of the midpoint or by differentiating the distance with respect to the endpoint variance. The two observations in Proposition \ref{prop:absolute} also determine $w$ algebraically. Section \ref{sec:domains} extends these calculations from the family \eqref{eq:family} to the open set in Theorem \ref{thm:main} and proves Corollary \ref{cor:all-pairs} by marginalization.
 
 Section \ref{sec:algebra} asks which step of a proposed tower could first make $w$ algebraic. Two places on the spectral curve give independent residue conditions, which exclude a step of transcendence degree one. The main difficulty is that a linear system can introduce many algebraically independent functions at once. We compare a differential copy of the extension with the original field, then use a second embedding into a field of constants. This shows that both $DL_X$ and $DL_Y$ would already be algebraic over the preceding field. Two integrations would then suffice to recover the logarithms, contradicting the residue argument. A separate calculation using the differential equation of $w$ treats the inverse integrals.
 
@@ -104,8 +118,10 @@ There are geometric limits as well. The argument supplies one open set of bivari
 
 ## Scope of the formal verification
 
-The Lean development checks the obstruction on affine lines through a nonempty open set of bivariate pairs. At every nearby parameter on each such line it excludes the distance, the midpoint coordinates taken together, and the pair of path values used for absolute arc length. The proof allows a separate finite list of branches for each scalar coordinate and each evaluation. It checks closure under finite composita for all three types of step in Definition \ref{def:admissible}.
+The Lean development formalizes Definition \ref{def:admissible} and proves Theorem \ref{thm:main} and Proposition \ref{prop:absolute} on the same open set. The proof passes from germs to domains by restricting a proposed formula to an affine segment. The obstruction holds at every point of a sufficiently short segment, so it holds on whichever regular subinterval the formula supplies. For the two fixed lengths, successive restrictions give a common subinterval even if the two evaluations use different branches and towers. Lean also proves Corollary \ref{cor:all-pairs} for any choice of a constant-speed minimizing path for each endpoint pair.
 
-For strongly normal extensions, the formal proof derives \eqref{eq:copies} from the universal-field formulation in Section \ref{sec:algebra}. It uses the defining embedding property of a universal overfield for finitely differentially generated extensions of $F$. The proof takes such a field as a parameter and does not construct one. A separate calculation proves \eqref{eq:copies} for fields generated by a fundamental matrix. The higher-dimensional proof uses the matrix inequality in Section \ref{sec:observables}, equality of the two path-length infima, and preservation of constant speed for minimizing paths between product endpoints.
+The geometric formalization starts from the Fisher metric \eqref{eq:metric} in coordinates and defines distance as the infimum of lengths of $C^1$ curves. For every positive diagonal target it proves equality of the two infima underlying \eqref{eq:lift-distance}. It proves attainment and uniqueness on the family used for the obstruction. The general attainment argument in Section \ref{sec:bivariate} and the comparison in Remark \ref{rem:representatives} lie outside the formalization.
 
-The formal statements use the Gaussian Fisher metric \eqref{eq:metric} in coordinates, $C^1$ curves, and differential fields of meromorphic germs. To apply the result to a proposed expression, one must check its branch regularity and differential relations on the relevant endpoint lines, as required by Definition \ref{def:admissible}.
+Lean proves that each tower in Definition \ref{def:admissible} is contained in a tower to which the obstruction applies. For a strongly normal step $F/k$, it derives \eqref{eq:copies} for common differential overfields $E$ that are algebraically closed as fields, as required in Proposition \ref{prop:descent}. The proof takes a universal differential field with its embedding property over $F$ as a parameter. It does not construct such a field. For a field generated by a fundamental matrix the inclusion follows directly, without this assumption.
+
+Several intermediate arguments differ. For example, Lean proves nonconstancy of the rational function in \eqref{eq:distance-envelope} by comparing its numerator and denominator at $W=0$ and $W=1$. Section \ref{sec:observables} instead compares $W=0$ with the limit at infinity. Applying the theorem to a proposed expression still requires checking its operations and branch regularity along the endpoint lines.

@@ -2,7 +2,9 @@
 
 Read the [paper (PDF)](manuscript.pdf). Section 4 uses [two field copies](../formalization/FieldCopies.md) to handle strongly normal extensions. The [proof note](../NO_GO.md) retains the alternative argument using a torsor.
 
-Definition 1.2 specifies the allowed operations and the regularity required on endpoint lines. Section 5 distinguishes the mathematical conclusions from their formal verification. The [Lean certificate index](../formalization/README.md) links individual statements to proofs.
+Theorem 1.1 gives the local obstruction for midpoint and distance. Proposition 3.1 treats observations at two fixed arc lengths. Corollary 1.2 states the consequence for formulas valid for every pair in each dimension $d\geq 2$. Definition 1.3 specifies the allowed operations and the regularity required on endpoint lines.
+
+Section 5 describes the scope of formal verification. The [Lean certificate index](../formalization/README.md#correspondence-with-the-manuscript) maps the statements to their proofs.
 
 Edit the introduction, theorem statement, and discussion in [manuscript.md](manuscript.md). The proof sections have native LaTeX sources for the [bivariate endpoint condition](bivariate-family.tex), [midpoint and distance](endpoint-observables.tex), and [differential algebra](differential-algebra.tex). Bibliographic records are in [references.bib](references.bib).
 

@@ -12,6 +12,8 @@ import GaussianEndpoint.StrongEndpoint
 import GaussianEndpoint.Kolchin
 import GaussianEndpoint.FundamentalMatrix
 import GaussianEndpoint.HigherEndpoint
+import GaussianEndpoint.BivariateDomain
+import GaussianEndpoint.HigherDomain
 
 /-! Checked components of the manuscript's endpoint argument. The audit below
 lists the axioms of the principal results. See README.md for the precise scope. -/
@@ -116,3 +118,19 @@ lists the axioms of the principal results. See README.md for the precise scope. 
 #print axioms GaussianEndpoint.Marginal.product_minimizes
 #print axioms GaussianEndpoint.Marginal.project_minimizer
 #print axioms GaussianEndpoint.Marginal.all_dimensions
+
+-- Definition 1.3 and the passage from local germs to endpoint domains.
+#print axioms GaussianEndpoint.Domain.Tower.closed
+#print axioms GaussianEndpoint.Domain.Tower.cover
+#print axioms GaussianEndpoint.Domain.minimizing_coordinate
+#print axioms GaussianEndpoint.Domain.RegularAt.hasScalarFormula
+#print axioms GaussianEndpoint.Domain.admissible_affine
+#print axioms GaussianEndpoint.Domain.AdmissibleOn.regular_subinterval
+#print axioms GaussianEndpoint.Domain.AdmissibleOn.exists_common_center
+
+-- Theorem 1.1, Proposition 3.1, their evaluator consequences and Corollary 1.2.
+#print axioms GaussianEndpoint.FullEndpoint.local_obstruction
+#print axioms GaussianEndpoint.FullEndpoint.fixed_length_obstruction
+#print axioms GaussianEndpoint.FullEndpoint.evaluator_obstruction
+#print axioms GaussianEndpoint.FullEndpoint.dense_open_obstruction
+#print axioms GaussianEndpoint.Marginal.all_pairs_no_formula
