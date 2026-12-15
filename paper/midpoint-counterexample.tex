@@ -1,0 +1,118 @@
+\section{Failure of a proposed midpoint algorithm in dimension one}
+\label{sec:nielsen}
+
+The distinction between a matrix representative and a horizontal
+endpoint also matters for numerical approximation. We examine the
+interpolation proposed by \citet[Section~2.2]{nielsen2023pmlr}.
+As printed, Eqs.~(6)--(9) use $M_iD_iM_i^\top$ with $M_i$ block
+diagonal and $D_i$ unit lower triangular. Even at $\mu_i=0$ the
+upper-left block is then $\Sigma_i^{-2}$, so the projection returns
+$\Sigma_i^2$ at the endpoint.
+
+In the extended version, \citet[Algorithm~1 and Appendix~E]{nielsen2024}
+interchanges the roles of $M_i$ and $D_i$ and recovers the prescribed endpoints.
+Its triangular factor still has a zero lower-left block. In
+\eqref{eq:lift} the symmetric part of that block must be
+$-\mu\mu^\top/2$, even when the skew part vanishes. This difference
+can be tested in one dimension, where there is no skew part to choose.
+
+\begin{proposition}[A projected midpoint off the minimizing arc]
+\label{prop:nielsen}
+For $p=\mathcal N(0,1)$ and $q=\mathcal N(7/6,1)$, Algorithm~1 of
+\citet{nielsen2024} at $\tau=1/2$ returns
+$m=\mathcal N(2/3,29/24)$. No minimizing Fisher--Rao path from $p$
+to $q$ passes through $m$.
+\end{proposition}
+\begin{proof}
+At unit variance the algorithm assigns to mean $\mu$ the matrix
+\[
+  G_\mu=L_\mu L_\mu^\top,\qquad
+  L_\mu=\begin{pmatrix}1&0&0\\ \mu&1&0\\0&-\mu&1\end{pmatrix}.
+\]
+Since $G_0=I_3$, the matrix midpoint is
+\[
+  H=G_{7/6}^{1/2}
+  =\frac1{174}\begin{pmatrix}
+    144&96&18\\96&238&-75\\18&-75&256
+  \end{pmatrix}.
+\]
+Indeed, squaring gives $G_{7/6}$ and the leading principal minors
+are $24/29,24/29,1$. Projection gives mean $H_{12}/H_{11}=2/3$
+and variance $1/H_{11}=29/24$.
+
+In coordinates $(\mu/\sqrt2,\sigma)$ the Fisher metric is twice
+the hyperbolic metric \citep{costa2015}. The unique minimizing arc
+is the semicircle orthogonal to $\sigma=0$ through the endpoints,
+so its variance satisfies
+\[
+  \sigma^2=1+\tfrac12\mu(7/6-\mu).
+\]
+At $\mu=2/3$ this gives $7/6=28/24$. Thus even a change of speed
+cannot recover the minimizing arc.
+\end{proof}
+
+Write $J(a,b)$ for the sum of the two directed Kullback--Leibler
+divergences. Algorithm~2 of \citet{nielsen2024} either returns
+$\sqrt{J(a,b)}$ or splits at the proposed midpoint and adds the two
+recursive estimates. The proof of \citet[Theorem~2.2]{nielsen2024}
+assumes that the two distances after each split sum to the original
+distance.
+
+\begin{corollary}[Error under subdivision]\label{cor:nielsen}
+For the endpoints in Proposition~\ref{prop:nielsen}, every finite
+output of Algorithm~2 exceeds $1.001\,d_{\mathrm F}(p,q)$. In
+particular the claimed relative error guarantee fails at tolerance
+$10^{-3}$. The uniform sums of \citet[Eq.~(10)]{nielsen2023pmlr}
+also fail to converge to $d_{\mathrm F}(p,q)$ when evaluated on the
+curve of Algorithm~1.
+\end{corollary}
+\begin{proof}
+Set $D=d_{\mathrm F}(p,q)$ and
+$S=d_{\mathrm F}(p,m)+d_{\mathrm F}(m,q)$. Each segment estimate
+$\sqrt{J(a,b)}$ bounds $d_{\mathrm F}(a,b)$ from above
+\citep[Property~1]{nielsen2023pmlr}. By the triangle inequality,
+any subdivision retaining $m$ costs at least $S$, regardless of the
+later subdivision points. This includes every uniform partition with
+an even number of intervals. Stopping before the first split costs
+$\sqrt{J(p,q)}=7/6$.
+
+For completeness, the strict error bound can be checked without
+rounding. Put $u=D/\sqrt2$ and $v=S/\sqrt2$. The scalar distance
+formula \eqref{eq:scalar-distance} and the addition formula give
+\[
+ \cosh u=\frac{193}{144},\qquad
+ \cosh v=\frac{1225}{1044}+\sqrt{\frac{61259}{2179872}}.
+\]
+Thus $\cosh v-\cosh u>0.00073$ and $\cosh v<1.342$, so
+$\sinh v<0.9$. Also $\cosh(u/2)=\sqrt{337/288}<1.082$.
+Since $\cosh(u/2)=1+2\sinh^2(u/4)\ge 1+u^2/8$, we have $u<0.81$.
+The mean value theorem gives
+\[
+  0.00073 < \cosh v-\cosh u \le (v-u)\sinh v < 0.9(v-u).
+\]
+It follows that $v>1.001u$, and $1.001\sqrt2\,u<7/6$ as well.
+\end{proof}
+
+\begin{remark}[Scope of the counterexample]\label{rem:nielsen}
+The example extends to any dimension by adjoining independent
+standard normal coordinates to both endpoints. Up to a permutation,
+the matrices acquire an identity block. The distances are unchanged
+by the product and marginalization argument of
+Section~\ref{sec:domains}.
+
+The single-pair lower bound of \citet{calvo1990} remains valid.
+Summing it along the proposed curve, as in
+\citet[Section~4]{nielsen2023pmlr}, need not give a lower bound for
+the endpoint distance. The embedding is isometric, so the sums of
+ambient distances on refining dyadic partitions tend to the Fisher
+length of the curve, which is at least $S>D$ here.
+
+The projection theorem of \citet{kobayashi2023} requires a horizontal
+geodesic. The construction fails to supply one and hence does not
+establish the general uniqueness asserted after Algorithm~1.
+Corollary~\ref{cor:nielsen} concerns the guarantee for Algorithm~2.
+Clustering applications using its output require a separate error
+analysis. Neither the pullback Hilbert metric of
+\citet[Section~4]{nielsen2023pmlr} nor the possibility of computing
+Fisher--Rao distance to arbitrary accuracy by other means is affected.
+\end{remark}

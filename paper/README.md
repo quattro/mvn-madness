@@ -6,9 +6,9 @@ Theorem 1.1 gives the local obstruction for midpoint and distance. Proposition 3
 
 Corollary 4.7 gives the exact differential order of the distance on the bivariate family (1.1). With $t$ the first target variance, $f(t)=d_{\mathrm F}(p,q_t)$ and $f'$ are algebraically independent over $\mathbb C(t)$, while $f''$ is algebraic over $\mathbb C(t,f,f')$. [Lean proof](../formalization/GaussianEndpoint/DistanceOrder.lean)
 
-Section 2.5 gives a separate [scalar counterexample](bivariate-family.tex#L243) to the proposed midpoint and subdivision algorithms in [Nielsen (2024)](https://arxiv.org/abs/2307.10644v3). The [Lean proof](../formalization/GaussianEndpoint/Nielsen.lean) checks the projected point and the strict relative error bound.
+Appendix A gives a [scalar counterexample](midpoint-counterexample.tex) to the proposed midpoint and subdivision algorithms in [Nielsen (2024)](https://arxiv.org/abs/2307.10644v3). The [Lean proof](../formalization/GaussianEndpoint/Nielsen.lean) checks the projected point and the strict relative error bound.
 
-Section 5 describes the scope of formal verification. The [Lean certificate index](../formalization/README.md#correspondence-with-the-manuscript) maps the statements to their proofs.
+[Appendix B](verification.tex) describes the scope of formal verification. The [Lean certificate index](../formalization/README.md#correspondence-with-the-manuscript) maps the statements to their proofs.
 
 Edit the introduction, theorem statement, and discussion in [manuscript.md](manuscript.md). The proof sections have native LaTeX sources for the [bivariate endpoint condition](bivariate-family.tex), [midpoint and distance](endpoint-observables.tex), and [differential algebra](differential-algebra.tex). Bibliographic records are in [references.bib](references.bib).
 
@@ -20,7 +20,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscript.te
 cp build/manuscript.pdf manuscript.pdf
 ```
 
-The supplied [manuscript.tex](manuscript.tex) also builds directly with latexmk using the three section files and the bibliography.
+The supplied [manuscript.tex](manuscript.tex) also builds directly with latexmk using the three proof sections, both appendices and the bibliography.
 
 With Tectonic, use the same Pandoc command and then run the following from this directory.
 

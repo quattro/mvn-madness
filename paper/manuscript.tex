@@ -44,6 +44,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem*{plainremark}{Remark}
 \numberwithin{equation}{section}
 \renewcommand{\bibfont}{\small}
 \setlength{\bibsep}{2.5pt plus 1pt minus 0.5pt}
@@ -72,34 +73,28 @@ Gaussian Fisher--Rao geodesics}
 \begin{document}
 \maketitle
 \begin{abstract}
-The Fisher--Rao exponential map gives a Gaussian geodesic from its
-initial position and velocity. Given two endpoints, can one express the
-midpoint or the distance directly? We exhibit an open set of bivariate
-Gaussian pairs with a unique minimizing geodesic on which neither
-quantity has a local formula in a specified class. The class includes
-elementary functions, quadratures, regular solutions of first-order
-algebraic differential equations, strongly normal extensions, and
-certain inverse integrals. On an explicit family parametrized by one
-endpoint variance, the least order of an algebraic differential equation
-for the distance is two. The proof reduces the endpoint problem to
-minimization over a single coordinate in a symmetric space. The
-derivative of the distance determines this coordinate up to algebraic
-extension. We exclude the proposed formulas by comparing two copies of a
-differential field and computing residues on an algebraic curve.
-Marginalization extends the obstruction to formulas valid for all pairs
-in each dimension greater than two.
+We exhibit an open set of bivariate Gaussian pairs whose minimizing
+Fisher--Rao geodesic is unique and free of conjugate points. Neither the
+midpoint nor the distance admits a local formula in a class that
+includes elementary functions, quadratures and solutions of finite
+linear differential systems. The proof reduces the endpoint problem to
+minimization over one real coordinate. The derivative of the distance
+with respect to one target variance determines this coordinate up to
+algebraic extension. Residues on an algebraic curve and a comparison of
+two copies of a differential field rule out the permitted formulas. On
+the resulting one-parameter family, the distance satisfies an algebraic
+differential equation of order two and none of lower order.
+Marginalization excludes formulas valid for all pairs in each dimension
+greater than one.
 \end{abstract}
 
 \section{Introduction}\label{introduction}
 
-How much of a shortest Fisher--Rao geodesic must we know to compute its
-length? The distance between two Gaussian distributions is a single
-number, whereas a geodesic specifies a mean and a covariance at every
-point. We show that even the variation of the distance with one endpoint
-variance can determine the missing parameter of the geodesic up to
-algebraic extension. This yields both an obstruction to endpoint
-formulas and an exact differential order for the distance on a bivariate
-family.
+How much of a shortest Fisher--Rao path must we know to compute its
+length? In a family of bivariate Gaussian distributions, the derivative
+of the length with respect to a single endpoint variance determines, up
+to algebraic extension, the one missing parameter needed to construct
+the path.
 
 Several endpoint problems have explicit solutions. A univariate normal
 distribution is represented by a point of a rescaled hyperbolic
@@ -115,45 +110,46 @@ with bounds for general pairs. Our example starts with equal means and
 moves one of them by an arbitrarily small amount in two distinct
 eigendirections of the relative covariance.
 
-The distinction between initial and boundary data is central here.
-\citet{skovgaard1984} developed the Riemannian geometry of the
-multivariate normal model. \citet{eriksen1987} and \citet{calvo1991}
-obtained explicit solutions of the geodesic equations for prescribed
-initial data. Given a tangent vector \(v\) at \(p\), these constructions
-evaluate \(\operatorname{Exp}_p(\tau v)\). Given \(p\) and \(q\), one
-must still find a solution of \(\operatorname{Exp}_p(v)=q\) of least
-Fisher norm. \citet{lawson2023} review this distinction and describe
-numerical shooting methods. \citet{nielsen2023} develops numerical
-approximations to Fisher--Rao distance.
+The geometry of the multivariate normal model is classical
+\citep{skovgaard1984}. Explicit solutions of the geodesic equations
+\citep{eriksen1987, calvo1991} give \(\operatorname{Exp}_p(\tau v)\) for
+prescribed initial data. Given two endpoints \(p,q\), one must still
+find a solution of \(\operatorname{Exp}_p(v)=q\) of least Fisher norm.
+Numerical approaches include shooting \citep{lawson2023} and direct
+approximation of the distance \citep{nielsen2023}.
 
-A geometric way to see the remaining choice comes from \citet[Theorems A
-and B]{kobayashi2023}. A Gaussian geodesic lifts horizontally to a
-symmetric space of positive-definite matrices. Once the endpoints of the
-horizontal lift are known, one can interpolate by matrix powers or
-obtain the midpoint as a limit of arithmetic and harmonic means. The
-projection forgets part of the lifted endpoint. In dimension two the
-missing data amount to a single real number.
+For \(d\geq2\), \citet[Introduction and Theorem B]{cortes2026} determine
+the range \([-1,2/7]\) of sectional curvatures at each Gaussian and note
+that no general closed form for the distance is known. We rule out a
+class of local formulas even where the curvature bound excludes
+conjugate points along the unique minimizing path.
 
-\citet[Section~2.2]{nielsen2023pmlr} proposes to form two matrix
-representatives directly from the distributions and project the matrix
-geodesic between them. Section~\ref{sec:nielsen} examines this
-prescription and the revised algorithm of \citet{nielsen2024}. A scalar
-example shows that the proposed midpoint can lie off the minimizing arc,
-which invalidates the relative error guarantee for the associated
-subdivision algorithm. In dimension two, even a valid representative
-with zero skew part can give the wrong path
-(Remark~\ref{rem:representatives}). This raises the more general
-question of whether any finite formula in a specified class can solve
-the endpoint problem.
+To identify the unknown parameter, lift the geodesic to a symmetric
+space of positive-definite matrices \citep[Theorems A and
+B]{kobayashi2023}. Once the endpoints of the horizontal lift are known,
+matrix powers give the entire path. Fixing the initial lift still leaves
+a choice of representatives of the target. In dimension two a single
+real number describes that choice. Appendix~\ref{sec:nielsen} examines a
+proposed choice \citep{nielsen2023pmlr, nielsen2024} whose projected
+midpoint can lie off the minimizing arc.
 
 Write \(\mathcal N_d\) for the manifold of normal distributions on
-\(\mathbb R^d\) with positive-definite covariance. We call an endpoint
-formula \emph{admissible} if, along affine lines in the endpoint
-coordinates, its outputs can be obtained locally from finite towers of
-differential fields. The permitted operations include algebraic
-functions, exponentials, logarithms, quadratures and solutions of finite
-linear differential systems. Definition~\ref{def:admissible} specifies
-the full class and the required regularity along each line.
+\(\mathbb R^d\) with positive-definite covariance. Consider the
+bivariate family \begin{equation}\label{eq:family}
+ p=\mathcal N(0,I_2),\qquad
+ q_t=\mathcal N\!\left((\varepsilon,\varepsilon)^\top,
+                \operatorname{diag}(t,2)\right),
+ \qquad t\text{ near }8,
+\end{equation} where \(\varepsilon>0\) is fixed and sufficiently small.
+Varying \(t\) changes one target variance. We reserve \(\tau\) for time
+along a single geodesic.
+
+We call an endpoint formula \emph{admissible} if, along affine lines in
+the endpoint coordinates, its outputs can be obtained locally from
+finite towers of differential fields. The permitted operations include
+algebraic functions, exponentials, logarithms, quadratures and solutions
+of finite linear differential systems. Definition~\ref{def:admissible}
+specifies the full class and the required regularity along each line.
 
 \begin{theorem}[Local obstruction to Gaussian endpoint formulas]\label{thm:main}
 There exists a nonempty open set $U\subset\mathcal N_2\times\mathcal N_2$ such that each $(p,q)\in U$ is joined by a unique constant-speed minimizing Fisher--Rao geodesic $\gamma_{p,q}\colon[0,1]\to\mathcal N_2$. Neither of the maps
@@ -165,54 +161,50 @@ There exists a nonempty open set $U\subset\mathcal N_2\times\mathcal N_2$ such t
 has an admissible formula on any nonempty open subset of $U$.
 \end{theorem}
 
-The midpoint assertion concerns the five coordinates of the distribution
-taken together. An evaluator accepting an arbitrary fraction \(\tau\) of
-the path length would give the midpoint at \(\tau=1/2\). All three
-obstructions persist on any dense open domain of bivariate pairs, since
-such a domain meets \(U\) in a nonempty open set.
+\begin{plainremark}[Regularity of the minimizing geodesic]
+At $t=8$ in \eqref{eq:family}, the equal-mean distance formula gives
+\[
+  \lim_{\varepsilon\downarrow0}d_{\mathrm F}(p,q_8)
+  =\sqrt{\frac{\log^2 8+\log^2 2}{2}}
+  =\sqrt{5}\log 2 \approx 1.55
+  <\pi\sqrt{7/2}\approx 5.88 .
+\]
+By continuity, we can take $\varepsilon>0$ small and then choose $U$ around $(p,q_8)$ with all distances below this threshold. The upper curvature bound $2/7$ then excludes conjugate points along every such minimizing geodesic \citep[Corollary~3.8(iii)]{cortes2026}. Uniqueness follows separately from the minimization in Lemma~\ref{lem:minimizer}. In a local frame, the minimizing fiber coordinate in \eqref{eq:lift} is a real analytic function of both endpoints (Section~\ref{sec:domains}).
+\end{plainremark}
 
-An evaluator accepting an absolute arc length presents a separate
-difficulty. The input that gives the midpoint is
-\(d_{\mathrm F}(p,q)/2\), which depends on the unknown distance.
-Proposition~\ref{prop:absolute} resolves this by using two fixed
-lengths. Combining the bivariate results with marginalization gives the
-following consequence for arbitrary endpoints.
+The midpoint assertion concerns the five coordinates of the distribution
+taken together. Any formula for an arbitrary fraction of the path would
+give these coordinates at \(\tau=1/2\). These exclusions also apply to a
+formula defined on a dense open set of bivariate pairs, since every such
+set meets \(U\) in a nonempty open set.
+
+An absolute arc length raises a different question. To request the
+midpoint one would have to supply \(d_{\mathrm F}(p,q)/2\), which is
+itself unknown. Two fixed lengths suffice to recover the missing
+parameter (Proposition~\ref{prop:absolute}). Marginalization then gives
+the following consequence for general endpoints.
 
 \begin{corollary}[Formulas valid for all endpoint pairs]\label{cor:all-pairs}
 For each fixed $d\geq 2$, neither the Fisher--Rao distance nor a choice of minimizing midpoint has an admissible formula valid on all of $\mathcal N_d\times\mathcal N_d$. The same conclusion holds for evaluating a minimizing geodesic at an arbitrary prescribed fraction of its length or at an arbitrary prescribed arc length from the source.
 \end{corollary}
 
-The proof starts with a one-parameter family
-\begin{equation}\label{eq:family}
- p=\mathcal N(0,I_2),\qquad
- q_t=\mathcal N\!\left((\varepsilon,\varepsilon)^\top,
-                \operatorname{diag}(t,2)\right),
- \qquad t\text{ near }8,
-\end{equation} where \(\varepsilon>0\) is fixed and sufficiently small.
-Varying \(t\) changes one target variance. We reserve \(\tau\) for time
-along a single geodesic.
-
-On this family we can say precisely how the distance
-\(f(t)=d_{\mathrm F}(p,q_t)\) depends on \(t\). A nonzero polynomial
-over \(\mathbb C(t)\) relates \(f,f',f''\), and no such polynomial
-relates \(f,f'\) alone. Thus the least order of an algebraic
-differential equation for \(f\) is two
-(Corollary~\ref{cor:distance-order}). This assertion concerns the family
-\eqref{eq:family}. The open-set assertion in Theorem~\ref{thm:main}
-concerns the existence of formulas.
+For \eqref{eq:family} we can say more about the distance
+\(f(t)=d_{\mathrm F}(p,q_t)\). A nonzero polynomial over
+\(\mathbb C(t)\) relates \(f,f',f''\), and none relates \(f,f'\) alone
+(Corollary~\ref{cor:distance-order}). Thus the distance has algebraic
+differential order two along this family. The distinction between order
+and explicit solvability matters here, since even elementary functions
+can have order two.
 
 \subsection{The class of endpoint
 formulas}\label{the-class-of-endpoint-formulas}
 
-A formula for a domain of endpoint pairs must in particular compute the
-output as one variance varies along \eqref{eq:family}, whenever this
-family lies in the domain. Along an affine line in the entries of the
-means and covariances, rational expressions in the input belong to
-\(\mathbb C(t)\). We ask how far one can enlarge this field in finitely
-many steps. A differential field here is a field closed under the single
-derivative \(D=d/dt\). A meromorphic germ records a local function up to
-agreement on a smaller neighborhood. Working with complex germs permits
-a local choice of roots and logarithms at regular real inputs.
+Along an affine line in the means and covariances, rational expressions
+in the endpoints belong to \(\mathbb C(t)\). Which functions can we
+obtain by enlarging this field in finitely many steps? We work with
+fields closed under \(D=d/dt\). A meromorphic germ records a local
+function up to agreement on a smaller neighborhood. Complex germs allow
+local choices of roots and logarithms at regular inputs.
 
 \begin{definition}\label{def:admissible}
 An admissible tower is a finite chain of differential fields of meromorphic germs at a common point, starting at $\mathbb C(t)$, with constant field $\mathbb C$ throughout. Each step $k\subseteq F$ is of one of the following types.
@@ -229,8 +221,8 @@ may be complex, provided the selected value equals the required real
 output. This definition permits finite comparisons and separate choices
 for different coordinates. It requires regular branches on subintervals
 even on special lines where a particular expression might be singular.
-The definition therefore makes a substantive assumption about the domain
-of a proposed formula.
+This qualification matters in higher dimensions, where the proof tests a
+formula on pairs with independent standard normal coordinates in common.
 
 The first type includes algebraic functions, primitives, exponentials
 and logarithms. For a regular solution of a first-order algebraic
@@ -238,45 +230,51 @@ differential equation over \(k\), the derivative is algebraic over the
 field generated by the solution. Differentiating its separable minimal
 polynomial keeps all higher derivatives in that algebraic extension. For
 instance, a regular branch of the Lambert function satisfies
-\(DW(g)=(Dg/g)W(g)/(1+W(g))\) where the quotient is defined. The second
-type includes Picard--Vessiot extensions generated by fundamental
-matrices of finite linear systems \citep{vanderput2003}. We spell out
-the property of strong normality used in Section~\ref{sec:algebra}. The
-third type includes the inverse error function up to constant rescaling.
-When a special function has a varying parameter, an equation for its
-partial derivative in one argument alone does not establish
+\(DW(g)=(Dg/g)W(g)/(1+W(g))\) where the quotient is defined.
+
+The second type includes Picard--Vessiot extensions generated by
+fundamental matrices of finite linear systems \citep{vanderput2003}. We
+spell out the property of strong normality used in
+Section~\ref{sec:algebra}.
+
+The third type includes the inverse error function up to constant
+rescaling. Differentiating \(\phi(T)=g\) gives \(DT=(Dg)e^{P(T)}\). Thus
+one inverse can introduce two quantities, \(T\) and \(e^{P(T)}\), whose
+derivatives are coupled. This is why the proof treats these inverses
+separately. When a special function has a varying parameter, an equation
+for its partial derivative in one argument alone does not establish
 admissibility.
 
 \subsection{Idea of the proof}\label{idea-of-the-proof}
 
-Section~\ref{sec:bivariate} reduces the boundary value problem to
-minimizing the squared distance to a one-dimensional fiber. The
-minimizing coordinate \(w(t)\) is unique and analytic near the endpoints
-of interest. Two logarithms \(L_X=\log X\) and \(L_Y=\log Y\) of
-algebraic functions of \((t,w)\) enter the distance. Stationarity gives
-\(L_X=R L_Y\) with \(R\) algebraic in \((t,w)\). Differentiating this
-equation recovers both logarithms from \(w\) and \(Dw\) up to algebraic
-extension. Conversely, their ratio determines \(w\) algebraically.
+With the initial lift fixed, the squared distance is the minimum of a
+function of one real variable \(w\). At the minimum two spectral
+logarithms \(L_X\) and \(L_Y\) satisfy \(L_X=R L_Y\), where \(R\) is
+algebraic in \((t,w)\). Differentiation recovers both logarithms from
+\(w\) and \(Dw\) up to algebraic extension. Conversely, their ratio
+determines \(w\) algebraically (Section~\ref{sec:bivariate}).
 
-Section~\ref{sec:observables} recovers \(w\) algebraically by squaring a
-lift of the midpoint or by differentiating the distance with respect to
-the endpoint variance. The two observations in
-Proposition~\ref{prop:absolute} also determine \(w\) algebraically.
-Section~\ref{sec:domains} extends these calculations from the family
-\eqref{eq:family} to the open set in Theorem~\ref{thm:main} and proves
-Corollary~\ref{cor:all-pairs} by marginalization.
+The key question is whether a formula could bypass the minimization.
+Section~\ref{sec:observables} shows that either the midpoint or the
+derivative of the distance would recover \(w\) up to algebraic
+extension. The same is true of two observations at fixed arc lengths. It
+therefore suffices to exclude \(w\) even after algebraic extensions of
+admissible towers.
 
-Section~\ref{sec:algebra} asks which step of a proposed tower could
-first make \(w\) algebraic. Two places on the spectral curve give
-independent residue conditions, which exclude a step of transcendence
-degree one. The main difficulty is that a linear system can introduce
-many algebraically independent functions at once. We compare a
-differential copy of the extension with the original field, then use a
-second embedding into a field of constants. This shows that both
-\(DL_X\) and \(DL_Y\) would already be algebraic over the preceding
-field. Two integrations would then suffice to recover the logarithms,
-contradicting the residue argument. A separate calculation using the
-differential equation of \(w\) treats the inverse integrals.
+Section~\ref{sec:algebra} asks which step could first make \(w\)
+algebraic. A step of transcendence degree one would make a nontrivial
+constant linear combination of \(dX/X\) and \(dY/Y\) exact. Their
+residues rule this out. Linear systems can introduce many independent
+quantities at once. For strongly normal extensions, including those
+generated by fundamental matrices, we compare two copies of the field.
+The two logarithmic derivatives would already be algebraic over the
+preceding field, so two successive integrations would suffice. Each
+integration falls under the first case. The inverse functions require a
+separate argument using the differential equation for \(w\).
+
+Appendix~\ref{sec:verification} describes the scope of the Lean proofs,
+including the role of a universal differential field for strongly normal
+extensions.
 
 \input{bivariate-family}
 \input{endpoint-observables}
@@ -284,94 +282,41 @@ differential equation of \(w\) treats the inverse integrals.
 
 \section{Discussion}\label{discussion}
 
-The obstruction occurs near a pair with an elementary interpolating
-path. At \(\varepsilon=0\) in \eqref{eq:family}, the mean is fixed and
-the optimal fiber coordinate is zero. A small positive \(\varepsilon\)
-introduces a linear term in the spectral product. This makes both
-spectral arguments nonconstant as functions on the fiber and allows two
-independent residue tests. The minimizing path remains unique throughout
-the perturbation. The difficulty in evaluating the endpoint map
-therefore persists even when there is no ambiguity about which geodesic
-to select.
+At \(\varepsilon=0\) the target in \eqref{eq:family} has the same mean
+as the source. The quadratic in \eqref{eq:spectral-roots} then has roots
+\[
+ x=\frac{2t+1+w^2}{\sqrt{2t}},\qquad y=\frac{t+2}{\sqrt{2t}}.
+\] Only \(x\) varies along the fiber. Moving the target mean slightly in
+both eigendirections introduces the linear term \(p_1w\) in \(xy\). Both
+roots now vary with \(w\), and the zeros and poles of \(X,Y\) give two
+independent residue tests. Throughout this change the minimizer remains
+unique and varies analytically with the endpoints.
 
-Proposition~\ref{prop:exact-order} and
-Corollary~\ref{cor:distance-order} give the same differential order for
-the minimizing coordinate and the distance. An order bound alone would
-give little information about explicit formulas. For example,
-\(e^t+e^{\sqrt{2}t}\) also has order two over \(\mathbb C(t)\), yet is
-elementary. The two exponentials are recovered from the function and its
-derivative and are algebraically independent, since distinct monomials
-have distinct exponential rates. The obstruction in
-Theorem~\ref{thm:main} requires the additional arguments of
-Section~\ref{sec:algebra}.
+For fixed small \(\varepsilon>0\), the derivative of the distance
+recovers the minimizing coordinate up to algebraic extension. The
+distance and the coordinate have the same differential order, namely
+two. Order alone would tell us little about explicit solvability. For
+example, the elementary function \(e^t+e^{\sqrt{2}t}\) also has order
+two over \(\mathbb C(t)\). Its value and derivative recover the two
+exponentials, which are algebraically independent since distinct
+monomials have distinct exponential rates.
 
 Equation~\eqref{eq:gauge-system} gives a local nonlinear system for the
-minimizing branch. Its use requires initial data. The order result
-supplies neither those data nor a rule for selecting the minimizing
-solution. The theorem leaves open representations using special
-functions outside Definition~\ref{def:admissible} and gives no bound on
-the cost of numerical approximation.
+minimizing branch. The order result supplies neither initial data nor a
+rule for selecting the minimizing solution. Our results leave open
+representations using special functions outside
+Definition~\ref{def:admissible} and give no bound on the cost of
+numerical approximation.
 
-There are geometric limits as well. The argument supplies one open set
-of bivariate pairs. It does not classify all endpoint families admitting
-formulas, settle each individual interpolation time, or establish
-uniqueness of minimizing paths for arbitrary pairs. In higher dimensions
-the argument uses a family of product distributions. An open-set
-obstruction in those dimensions remains to be shown.
+Uniqueness for arbitrary pairs and the existence of formulas at other
+individual interpolation times remain open here. In higher dimensions
+the proof uses product pairs, which have empty interior. Does the
+obstruction hold on an open set of pairs when the added coordinates may
+also correlate with the original two?
 
-\subsection{Scope of the formal
-verification}\label{scope-of-the-formal-verification}
-
-The Lean development formalizes Definition~\ref{def:admissible} and
-proves Theorem~\ref{thm:main} and Proposition~\ref{prop:absolute} on the
-same open set. The proof passes from germs to domains by restricting a
-proposed formula to an affine segment. The obstruction holds at every
-point of a sufficiently short segment, so it holds on whichever regular
-subinterval the formula supplies. For the two fixed lengths, successive
-restrictions give a common subinterval even if the two evaluations use
-different branches and towers. Lean also proves
-Corollary~\ref{cor:all-pairs} for any choice of a constant-speed
-minimizing path for each endpoint pair.
-
-The geometric formalization starts from the Fisher metric
-\eqref{eq:metric} in coordinates and defines distance as the infimum of
-lengths of \(C^1\) curves. For every positive diagonal target it proves
-equality of the two infima underlying \eqref{eq:lift-distance}. It
-proves attainment and uniqueness on the family used for the obstruction.
-The general attainment argument in Section~\ref{sec:bivariate} and the
-zero skew comparison in Remark~\ref{rem:representatives} lie outside the
-formalization.
-
-For Proposition~\ref{prop:nielsen}, Lean computes the principal square
-root and proves the length bound for every \(C^1\) path through its
-projection. For Corollary~\ref{cor:nielsen} it proves the strict error
-bound for the unsplit estimate and for arbitrary finite subdivisions
-retaining the proposed midpoint. The application to even uniform
-partitions and the observations in Remark~\ref{rem:nielsen} are given in
-the text.
-
-For Corollary~\ref{cor:distance-order}, Lean identifies the squared
-Fisher distance with the sum of the squared spectral logarithms. It
-proves algebraic independence of \(f,Df\), algebraicity of \(D^2f\) over
-\(\mathbb C(t,f,Df)\), and ordinary transcendence degree two for the
-field generated by all derivatives over \(\mathbb C(t)\).
-
-Lean proves that each tower in Definition~\ref{def:admissible} is
-contained in a tower to which the obstruction applies. For a strongly
-normal step \(F/k\), it derives \eqref{eq:copies} for common
-differential overfields \(E\) that are algebraically closed as fields,
-as required in Proposition~\ref{prop:descent}. The proof takes a
-universal differential field with its embedding property over \(F\) as a
-parameter. It does not construct such a field. For a field generated by
-a fundamental matrix the inclusion follows directly, without this
-assumption.
-
-Several intermediate arguments differ. For example, Lean proves
-nonconstancy of the rational function in \eqref{eq:distance-envelope} by
-comparing its numerator and denominator at \(W=0\) and \(W=1\).
-Section~\ref{sec:observables} instead compares \(W=0\) with the limit at
-infinity. Applying the theorem to a proposed expression still requires
-checking its operations and branch regularity along the endpoint lines.
+\appendix
+\input{midpoint-counterexample}
+\input{verification}
 
 \bibliography{references.bib}
 

@@ -1,42 +1,20 @@
 \section{Recovering the fiber coordinate from the midpoint and distance}
 \label{sec:observables}
 
-On the interval of Lemma~\ref{lem:minimizer}, let $w=w(t)$ denote the unique minimizing
-fiber coordinate. By \eqref{eq:lift-distance}, the minimizing Gaussian geodesic
-from the standard Gaussian to the target is the projection of
-$G(w)^\tau$, where $\tau\in[0,1]$ is the fraction of Fisher arc
-length. Theorem~\ref{thm:gauge-obstruction}, proved in
-Section~\ref{sec:algebra}, states that $w$ is transcendental over every
-admissible tower. We show how to recover $w$ up to algebraic extension
-from either map in Theorem~\ref{thm:main} or from the two observations
-in Proposition~\ref{prop:absolute}.
+On the interval of Lemma~\ref{lem:minimizer} the minimizing geodesic
+is the projection of $G(w(t))^\tau$. Either its midpoint or the
+derivative of its length determines $w(t)$ up to algebraic extension. This will exclude both
+formulas, since Theorem~\ref{thm:gauge-obstruction} makes $w$
+transcendental over every admissible tower. We work first on
+\eqref{eq:family}, assuming the observed coordinates lie in a single
+tower of germs. Section~\ref{sec:domains} justifies this reduction for
+formulas with a choice of branches.
 
-We first justify working with a single tower at a regular point of the
-line. The power curve, its midpoint, its positive length and its values
-at fixed valid absolute lengths are analytic in $t$ on the interval
-in question. Given finitely many evaluations, apply
-Definition~\ref{def:admissible} successively to obtain a common regular
-subinterval. If an analytic scalar output $f$ is a pointwise choice
-among branches $f_1,\ldots,f_m$, then $\prod_i(f-f_i)=0$ as a germ.
-The ring of analytic germs is an integral domain, so one branch equals
-$f$ as a germ. This reasoning needs no regularity of the selection rule.
-
-We may combine finitely many such germs in one tower by adjoining the
-successive fields of each tower to the preceding compositum in the
-common field of germs. Ordinary transcendence degree cannot increase
-under this change of base, and the inverse relation of type 3 persists.
-For type 2, suppose $F/k$ is strongly normal and $M$ is the enlarged
-base. The extension $MF/M$ is finitely differentially generated and
-has the same constants. In a common universal overfield, any
-differential embedding over $M$ restricts to a differential embedding
-of $F$ over $k$. Applying \eqref{eq:copies} in both directions to
-the two images of $F$, then adjoining $M$, gives the defining equality
-of the two images of $MF$ after extending constants. This proves the
-required stability under composita, also recorded by
-\citet[p.~140]{kolchin1980}.
-
-\subsection{The midpoint and an arc-length parametrization}
-
+\subsection{The midpoint and the distance}\label{sec:distance}
+\paragraph*{The midpoint.}
+The lifted midpoint squares to the lifted target. One block of the
+square suffices to recover the missing coordinate of the midpoint
+up to algebraic extension.
 Write $\mu_m$ and $\Theta_m$ for the mean and precision of the
 midpoint and set $\delta_m=\Theta_m\mu_m$. Its lift along the
 minimizing geodesic is $H=G(w)^{1/2}$. The fiber description
@@ -57,53 +35,11 @@ we know $H^2$. Its lower-left block is
 $(wJ_2-\mu\mu^\top/2)\Theta$, which recovers $w$. This excludes a
 midpoint formula on the family \eqref{eq:family}.
 
-For $(p,q)\in U$ with $p\ne q$, let $\bar\gamma_{p,q}$ denote the
-minimizing geodesic parametrized by arc length from $p$, so that
-$\bar\gamma_{p,q}(s)=\gamma_{p,q}(s/d_{\mathrm F}(p,q))$.
-
-\begin{proposition}[Two observations at fixed arc lengths]\label{prop:absolute}
-The open set $U$ in Theorem~\ref{thm:main} can be chosen so that,
-for some fixed $s>0$, one has $2s<d_{\mathrm F}(p,q)$ throughout $U$
-and the map
-\[
-  (p,q)\longmapsto
-    \bigl(\bar\gamma_{p,q}(s),\bar\gamma_{p,q}(2s)\bigr)
-\]
-has no admissible formula on any nonempty open subset of $U$.
-\end{proposition}
-
-An evaluator accepting any valid absolute arc length would supply
-both observations. This also excludes such an evaluator on a dense
-open domain of bivariate pairs.
-
-\begin{proof}[Proof on the family \eqref{eq:family}]
-Fix $s>0$ small enough that
-$2s<d_{\mathrm F}$ throughout a smaller interval and write $H$ for
-the actual lift at $s$. The lift at $2s$ is $H^2$. Using the two
-Gaussian path values in \eqref{eq:midpoint-quadratic}, with the
-precision at $2s$ on the right, makes $H$ algebraic over their
-coordinates. In particular, these two observations determine a lift
-up to algebraic extension without any prior knowledge of $d_{\mathrm F}$.
-
-Since $H=G(w)^{s/d_{\mathrm F}}$, the commutator $[H,G(W)]$
-vanishes at $W=w$. Its entries are polynomials in the indeterminate
-$W$. To see that one of these polynomials is nonzero, set
-$t=8$ and $\varepsilon=0$. Then $w=0$ and
-$G(0)=\operatorname{diag}(1/8,1/2,1,8,2)$. The diagonal entries of
-its positive power $H$ are distinct, and
-$(\partial_W G(0))_{15}=-1/8$. Consequently
-$[H,\partial_W G(0)]_{15}\ne0$. This coefficient remains nonzero
-for small positive $\varepsilon$ and $t$ near $8$. The actual endpoint
-fiber coordinate is therefore algebraic over the two evaluations.
-This contradicts Theorem~\ref{thm:gauge-obstruction} if both
-evaluations have admissible formulas. Section~\ref{sec:domains}
-extends the argument to the open set $U$.
-\end{proof}
-
-\subsection{Distance}\label{sec:distance}
-
-Let $E_*(t)=E(t,w(t))=2d_{\mathrm F}^2$. The stationarity condition
-removes the term involving $Dw$ from $DE_*$. Using
+\paragraph*{The distance.}
+For the distance, the information comes from varying the first target
+variance. Let $E_*(t)=E(t,w(t))=2d_{\mathrm F}^2$. Since $E_w=0$ at the
+minimum, $DE_*=\partial_t E(t,w(t))$. We can therefore obtain an
+equation for $w$ without knowing $Dw$. Using
 $E=2(\ell_X^2+\ell_Y^2)$ and \eqref{eq:stationarity}, we obtain
 \begin{equation}
   8(Dd_{\mathrm F})^2=\frac{(DE_*)^2}{E_*}
@@ -160,32 +96,110 @@ tower. It also excludes the distance itself, since each tower is closed
 under differentiation. In Corollary~\ref{cor:distance-order} we use the
 same recovery of $w$ to determine the least differential order of the distance.
 
-\subsection{Domains of the obstruction}\label{sec:domains}
+\subsection{Two observations at fixed arc lengths}
+
+The squaring identity also applies at two absolute lengths in the
+ratio $1:2$, even when we do not know the total length.
+
+For $(p,q)\in U$ with $p\ne q$, let $\bar\gamma_{p,q}$ denote the
+minimizing geodesic parametrized by arc length from $p$, so that
+$\bar\gamma_{p,q}(s)=\gamma_{p,q}(s/d_{\mathrm F}(p,q))$.
+
+\begin{proposition}[Two observations at fixed arc lengths]\label{prop:absolute}
+The open set $U$ in Theorem~\ref{thm:main} can be chosen so that,
+for some fixed $s>0$, one has $2s<d_{\mathrm F}(p,q)$ throughout $U$
+and the map
+\[
+  (p,q)\longmapsto
+    \bigl(\bar\gamma_{p,q}(s),\bar\gamma_{p,q}(2s)\bigr)
+\]
+has no admissible formula on any nonempty open subset of $U$.
+\end{proposition}
+
+An evaluator accepting any valid absolute arc length would supply
+both observations. This also excludes such an evaluator on a dense
+open domain of bivariate pairs.
+
+\begin{proof}[Proof on the family \eqref{eq:family}]
+Fix $s>0$ small enough that
+$2s<d_{\mathrm F}$ throughout a smaller interval and write $H$ for
+the actual lift at $s$. The lift at $2s$ is $H^2$. Using the two
+Gaussian path values in \eqref{eq:midpoint-quadratic}, with the
+precision at $2s$ on the right, makes $H$ algebraic over their
+coordinates. In particular, these two observations determine a lift
+up to algebraic extension without any prior knowledge of $d_{\mathrm F}$.
+
+Since $H=G(w)^{s/d_{\mathrm F}}$, the commutator $[H,G(W)]$
+vanishes at $W=w$. Its entries are polynomials in the indeterminate
+$W$. To see that one of these polynomials is nonzero, set
+$t=8$ and $\varepsilon=0$. Then $w=0$ and
+$G(0)=\operatorname{diag}(1/8,1/2,1,8,2)$. The diagonal entries of
+its positive power $H$ are distinct, and
+$(\partial_W G(0))_{15}=-1/8$. Consequently
+$[H,\partial_W G(0)]_{15}\ne0$. This coefficient remains nonzero
+for small positive $\varepsilon$ and $t$ near $8$. The actual endpoint
+fiber coordinate is therefore algebraic over the two evaluations.
+This contradicts Theorem~\ref{thm:gauge-obstruction} if both
+evaluations have admissible formulas. Section~\ref{sec:domains}
+extends the argument to the open set $U$.
+\end{proof}
+
+\subsection{From a single family to open sets and higher dimensions}\label{sec:domains}
+
+We first justify working with a single tower at a regular point of the
+line. The power curve, its midpoint, its positive length and its values
+at fixed valid absolute lengths are analytic in $t$ on the interval
+in question. Given finitely many evaluations, apply
+Definition~\ref{def:admissible} successively to obtain a common regular
+subinterval. If an analytic scalar output $f$ is a pointwise choice
+among branches $f_1,\ldots,f_m$, then $\prod_i(f-f_i)=0$ as a germ.
+The ring of analytic germs is an integral domain, so one branch equals
+$f$ as a germ. This reasoning needs no regularity of the selection rule.
+
+We may combine finitely many such germs in one tower by adjoining the
+successive fields of each tower to the preceding compositum in the
+common field of germs. Ordinary transcendence degree cannot increase
+under this change of base, and the inverse relation of type 3 persists.
+For type 2, suppose $F/k$ is strongly normal and $M$ is the enlarged
+base. The extension $MF/M$ is finitely differentially generated and
+has the same constants. In a common universal overfield, any
+differential embedding over $M$ restricts to a differential embedding
+of $F$ over $k$. Applying \eqref{eq:copies} in both directions to
+the two images of $F$, then adjoining $M$, gives the defining equality
+of the two images of $MF$ after extending constants. This proves the
+required stability under composita, also recorded by
+\citet[p.~140]{kolchin1980}.
 
 \begin{proof}[Completion of the proofs of Theorem~\ref{thm:main} and Proposition~\ref{prop:absolute}]
-The argument survives independent variations of the fixed parameters
-$b,u,v$ near $(2,\varepsilon,\varepsilon)$. In this neighborhood $t>b$
-and $uv>0$, so the linear coefficient $p_1$ of $P$ stays nonzero.
-The confinement interval still shrinks with $uv$, and the positive
-Hessian selects the same analytic minimizing branch. The spectral
-roots stay distinct, $DR$ and the commutator coefficient stay
-nonzero, and the strict separation of the two values of $Q$ persists.
-By continuity we may keep the same $s>0$ with $2s<d_{\mathrm F}$
-throughout a smaller neighborhood.
-For general $b$ the limiting value of $y$ at infinity is
-$(t+b)/\sqrt{bt}$, still greater than $2$. The algebraic and residue
-arguments use $\sqrt{bt}$ in place of $\sqrt{2t}$ and the same
-nonvanishing conditions. Thus each choice of these fixed parameters
-gives an obstructed slice in $t$.
+We first allow $b,u,v$ to vary independently near
+$(2,\varepsilon,\varepsilon)$. At
+$(t,b,u,v,w)=(8,2,0,0,0)$ we have $E_w=0$ and $E_{ww}>0$.
+The analytic implicit function theorem gives a unique nearby critical
+point $w=w(t,b,u,v)$. For $t>b$ and $uv>0$ we have $p_1<0$.
+As in Lemma~\ref{lem:minimizer}, every minimum lies in
+$(0,-p_1/(2p_2))$, whose width is $O(uv)$. Thus for small positive
+$u,v$ the analytic branch gives the unique global minimum.
 
-To identify the resulting domain in the space of endpoint pairs,
-whiten the source by an affine isometry and diagonalize the target
-covariance by an orthogonal transformation. The two covariance
-eigenvalues are distinct near $(8,2)$, so their ordered eigenbasis
-can be chosen smoothly there. Varying the source, this basis, the
-two eigenvalues, and the two components of the normalized mean
-therefore fills an open set in the ten-dimensional space of bivariate
-pairs. Through each point, hold the source, eigenbasis, $b,u,v$ fixed
+By continuity the spectral roots remain distinct, $DR$ and the
+commutator coefficient remain nonzero, and the two values of $Q$
+remain separated. We may keep the same $s>0$ with $2s<d_{\mathrm F}$
+on a smaller neighborhood. For general $b$ the limit of $y$ at infinity
+is $(t+b)/\sqrt{bt}>2$. With $\sqrt{bt}$ in place of $\sqrt{2t}$,
+the algebraic and residue arguments apply for each fixed triple
+$(b,u,v)$ as $t$ varies.
+
+For pairs near $(p,q_8)$ in \eqref{eq:family}, center at the source mean
+and whiten by the inverse Cholesky factor of the source covariance.
+These operations are real analytic. The transformed target covariance
+$A$ has simple eigenvalues $t>b$, analytic by the quadratic formula.
+Normalize $(A-bI)e_1$, which is nonzero near $\operatorname{diag}(8,2)$,
+and rotate the resulting unit vector by $\pi/2$ to obtain the second
+basis vector. In this frame the transformed target mean has analytic
+coordinates $u,v$. The conditions on $(t,b,u,v)$ thus define an open
+neighborhood $U$ of $(p,q_8)$ in the space of endpoint pairs, and $w$
+is real analytic on $U$.
+
+Through each point of $U$, hold the source, eigenbasis, $b,u,v$ fixed
 and vary $t$ alone. Undoing the fixed affine transformation gives
 a line in the original endpoint entries. The midpoint and path values
 transform by polynomial operations with fixed coefficients, and the
@@ -236,7 +250,7 @@ to these product pairs, since the product embedding preserves affine
 lines.
 \end{proof}
 
-\subsection{The univariate case}
+\subsection{Why the univariate case is different}
 
 For $d=1$ the skew matrix in \eqref{eq:lift} vanishes. Normalize the
 source to the standard Gaussian, and denote the target mean and

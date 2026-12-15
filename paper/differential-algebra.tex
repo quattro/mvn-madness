@@ -1,5 +1,11 @@
 \section{An obstruction in differential fields}\label{sec:algebra}
 
+Recall the two implications of Section~\ref{sec:bivariate}. If $w$
+is algebraic over a differential field containing $\mathbb C(t)$,
+so are both spectral logarithms. Conversely, their ratio recovers
+$w$ up to algebraic extension. We use the first implication to
+constrain a proposed tower and the second to shorten it.
+
 Write $D=d/dt$ along the minimizing branch and work with differential
 fields of meromorphic germs with constant field $\mathbb C$. We may pass
 to an algebraic closure of their common differential overfield. In
@@ -20,14 +26,16 @@ is taken on a local analytic branch.
 All fields are taken with constant field $\mathbb C$.
 \end{theorem}
 
-The proof proceeds by considering the first extension over which $w$
-could become algebraic. We first rule out steps of transcendence degree
-at most one by a residue argument. For a strongly normal step we use
-two field embeddings to reduce the problem to that case. Finally the
-differential equation for $w$ gives a separate test for the inverse
-functions in Definition~\ref{def:admissible}.
+Suppose a tower first makes $w$ algebraic at the step $F/k$.
+We will exclude each of the three types of step in
+Definition~\ref{def:admissible}, starting with the one-dimensional case.
 
-\subsection{Relative forms and two valuation tests}
+\subsection{Extensions of transcendence degree one}
+
+The idea is to vary $w$ while holding $k$ fixed. In one dimension,
+a nontrivial constant linear combination of $dX/X$ and $dY/Y$ would
+have to be exact. We will see that no such combination can have zero
+residue at both of two suitably chosen points on the spectral curve.
 
 We use the calculus of differential forms in differential algebra
 developed by \citet{ax1971} and \citet[Props.~2--6]{rosenlicht1976}.
@@ -249,6 +257,9 @@ shows that the coefficients are constants as well. Thus
                  \qquad a_i,c_i\in C_E .
 \end{equation}
 The right side need not vanish, since $C_E$ can be larger than $C_B$.
+We will cancel it by comparing two images of this identity that
+agree on the constants. Choosing one image entirely in a field of
+constants will also let us recover $DL$ by differentiation.
 
 \emph{A copy of $E$ in a field of constants.}
 Let $(s_i)$ be a transcendence basis of $B/C_B$. By linear
@@ -308,6 +319,10 @@ This contradiction excludes the strongly normal step.
 
 \subsection{Differential order of the distance and the minimizing coordinate}
 \label{sec:order}
+
+The remaining inverse functions can introduce two algebraically
+independent quantities in one step. We first ask how many are needed
+to describe $w$ and all its derivatives.
 
 Fix $\varepsilon>0$ as in Lemma~\ref{lem:minimizer} and put
 $K=\mathbb C(t)$. We differentiate with respect to the target variance
@@ -389,6 +404,13 @@ Lemma~\ref{lem:rank-one} would keep $w$ transcendental over it.
 \end{proof}
 
 \subsection{Inverse primitives with exponential integrands}
+
+A count of independent quantities alone leaves a possibility open.
+We show that if an inverse of the third type in
+Definition~\ref{def:admissible} supplied $w$ in a step of transcendence
+degree two, its defining polynomial $p$ would have to satisfy
+$p'(T)\in A(p(T))$ over a field $A$ with $T$ transcendental over it.
+For $\deg p\ge2$ the pole orders at infinity preclude this.
 
 To complete the proof of Theorem~\ref{thm:gauge-obstruction}, suppose
 the first step $F/k$ over which $w$ is algebraic evaluates $T=\phi^{-1}(g)$, where $g\in k$ and
