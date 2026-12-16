@@ -11,7 +11,7 @@ The standardized witness has source $N(0,I_2)$ and target $N((\varepsilon,\varep
 Run the following from this directory with the toolchain specified in [lean-toolchain](lean-toolchain).
 
 ```sh
-lake build GaussianEndpoint
+lake build
 lake env lean GaussianEndpoint.lean
 lake env leanchecker --fresh GaussianEndpoint
 ```
@@ -108,7 +108,3 @@ The scalar calculation uses [Algorithms 1 and 2 of arXiv:2307.10644v3](https://a
 The [field-copy argument](FieldCopies.md) uses the inclusion (4.2) in the form required by Proposition 4.5. To derive it from strong normality, Lean takes a universal field as a parameter with its embedding property for finitely differentially generated extensions of the fixed copy of $F$. The construction of universal differential fields lies outside the certificate. The direct linear-system argument has no universal-field premise.
 
 The geometric statements start with the coordinate formula for the Gaussian Fisher metric and use $C^1$ curves, with distance defined by the infimum of their lengths. For a path evaluator, choose one minimizing path per endpoint pair. Each fraction or absolute length is tested wherever it is valid. The choice of path may depend arbitrarily on the endpoints. Applying them to a proposed endpoint expression requires its operations and branches to satisfy Definition 1.3 of the [manuscript](../paper/manuscript.pdf). The proof gives no obstruction for an unrestricted class of special functions.
-
-## Earlier interval certificate
-
-The separate `GaussianFisherCertificate` library proves that a different scalar energy for mean $(100,5)$ and covariance $\operatorname{diag}(s,10^{-4})$ has two distinct minimizers on the normalized interval $[0,1]$ for some $11<s<12$. LeanCert checks the dyadic interval bounds in kernel mode. Run `lake build GaussianFisherCertificate` for that proof or `lake build` for both libraries. [Earlier theorem](GaussianFisherCertificate.lean)
