@@ -5,17 +5,6 @@ import GaussianEndpoint.Stationarity
 real-variable analysis. -/
 namespace GaussianEndpoint
 
-theorem witness_sum (t e w : ℝ) :
-    spectralSum t 2 e e w = Stationarity.spectralSum t e w := by
-  unfold spectralSum spectralSumNumerator Stationarity.spectralSum
-  rw [mul_comm t 2]
-  ring
-
-theorem witness_product (t e w : ℝ) :
-    spectralProduct t 2 e e w = Stationarity.spectralProduct t e w := by
-  unfold spectralProduct Stationarity.spectralProduct
-  ring
-
 theorem witness_matrix_invariants (t e w : ℝ) (ht : 0 < t) :
     let G := diagonalLift t 2 e e w
     G.PosDef ∧ G * exchange * G = exchange ∧

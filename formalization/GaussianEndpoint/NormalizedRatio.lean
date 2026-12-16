@@ -32,7 +32,7 @@ private theorem factors (p : Params) :
   change total j = _ ∧ product j = _
   constructor <;> simp only [total, product, zeroTotal, zeroProduct, SpectralJet.D,
     denominator, hs, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul,
-    mul_zero, zero_sub, sub_zero, zero_add, add_zero] <;> ring
+    mul_zero, sub_zero, zero_add] <;> ring
 
 private def separation (p : Params) : ℝ :=
   zeroTotal (realJet p 0) * product (realJet p 1) - total (realJet p 1) * zeroProduct (realJet p 0)
@@ -80,9 +80,9 @@ theorem envelope_of_critical {p : Params} {w : ℝ} (hb : 0 < p.2.1) (ha : p.2.1
   unfold Envelope
   rw [(div_eq_iff (Stationarity.spectralLog_pos hy).ne').mpr eqn]
   obtain ⟨js,jp⟩ := NormalizedJet.actual_invariants p w
-  have hdisc : 0 < Real.sqrt (S p w^2 - 4*P p w) := by unfold low high at hxy; linarith
-  have sx : j.S = x+y := by rw [js]; unfold x y high low; ring
-  have px : j.P = x*y := by rw [jp]; unfold x y high low; nlinarith [Real.sq_sqrt (Real.sqrt_pos.mp hdisc).le]
+  obtain ⟨sum,prod⟩ := roots hxy
+  have sx : j.S = x+y := js.trans sum.symm
+  have px : j.P = x*y := jp.trans prod.symm
   apply symmetric_ratio j x y r sx px hr
   let A := Real.sqrt (x^2-4)
   let B := Real.sqrt (y^2-4)
@@ -175,3 +175,20 @@ theorem ratio_recovers_germ {a b u v : ℝ} {w r : ℝ → ℝ} (ha : 0 < a) (hb
 
 end
 end GaussianEndpoint.NormalizedRatio
+
+namespace GaussianEndpoint.RatioRecovery
+open Distance Polynomial Filter NormalizedWitness
+open scoped Topology
+
+/-- Specialize the two trial values to the family with equal means. -/
+theorem nearby_ratio_separation :
+    ∀ᶠ p : ℝ × ℝ in 𝓝 (8,0), p.2 ≠ 0 →
+      let j := sliceJet (C : ℝ →+* ℝ[X]) p.1 p.2 (Real.sqrt (2*p.1))⁻¹ X
+      (total j).eval 0 * (product j).eval 1 ≠ (total j).eval 1 * (product j).eval 0 := by
+  filter_upwards [on_standardSlice NormalizedRatio.nearby_ratio_separation] with p hp he
+  dsimp only
+  rw [(eval_pair _ _ _ 0).1, (eval_pair _ _ _ 0).2,
+    (eval_pair _ _ _ 1).1, (eval_pair _ _ _ 1).2]
+  simpa only [NormalizedRatio.Separated, ← NormalizedDistance.jet_eq, standardSlice_jet] using hp he
+
+end GaussianEndpoint.RatioRecovery

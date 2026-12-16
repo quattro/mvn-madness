@@ -1,6 +1,5 @@
 import GaussianEndpoint.AdmissibleTower
 import GaussianEndpoint.InverseEndpoint
-import GaussianEndpoint.ElementarySteps
 
 /-! Realizing a complex inverse-primitive branch in the differential field
 of meromorphic germs of the real endpoint parameter. -/

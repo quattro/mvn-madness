@@ -1,6 +1,5 @@
 import GaussianEndpoint.EndpointDistance
 import GaussianEndpoint.InverseObservables
-import GaussianEndpoint.EndpointOrder
 import GaussianEndpoint.FiniteSelection
 
 /-! The bivariate endpoint theorem on the standardized witness.

@@ -1,8 +1,5 @@
 import GaussianEndpoint.AdmissibleEndpoint
 import GaussianEndpoint.FiniteMenu
-import GaussianEndpoint.FisherArcOutput
-import GaussianEndpoint.InverseEndpoint
-import GaussianEndpoint.MixedCompositum
 
 /-! Independent choices of towers and branches for the five scalar coordinates
 of each returned Gaussian and for successive evaluations of a path. -/
@@ -14,13 +11,6 @@ open scoped Topology
 noncomputable section
 
 variable {a : ℝ}
-
-local instance (a : ℝ) : Differential (RationalParameter a) :=
-  restrictedDifferential _ (rationalParameter_closed a)
-local instance (a : ℝ) : DifferentialAlgebra (RationalParameter a) (At a) :=
-  restrictedDifferential_algebra _ (rationalParameter_closed a)
-local instance (a : ℝ) : CharZero (RationalParameter a) :=
-  charZero_of_injective_algebraMap (algebraMap ℂ (RationalParameter a)).injective
 
 /-- View all entries of a Gaussian candidate in a larger field. -/
 def GaussianMenuEntry.mono {F G : IntermediateField (RationalParameter a) (At a)}
@@ -72,19 +62,6 @@ theorem scalar_menu_lift {ι : Fin 5 → Type*} [∀ k, Finite (ι k)]
     (fun i => jointCandidate (fun k => M k (i k))) C s (h.mono fun _ => chooseCandidate)
   exact ⟨_, jointTower (fun k => M k (i k)), hi⟩
 
-/-- A midpoint cannot be selected even if each individual covariance or mean
-coordinate has its own finite menu and its own tower. -/
-theorem no_independent_midpoint_selection :
-    ∀ᶠ p : ℝ × ℝ in 𝓝 (8,0), p.2 ≠ 0 →
-      ∀ (ι : Fin 5 → Type*) [∀ k, Finite (ι k)]
-        (M : (k : Fin 5) → ι k → ScalarMenuEntry p.1) (C : ℝ → GaussianCurve),
-      (∀ᶠ t in 𝓝 p.1, WitnessMinimizer t p.2 (C t)) →
-      ¬ (∀ᶠ t in 𝓝[≠] p.1, scalarMenuAgrees M (C t) (1/2) t) := by
-  have obs := fisher_midpoint_lift_of FieldCopies.formulas FieldCopies.all_witness
-  filter_upwards [obs] with p hp he ι hι M C hC hs
-  obtain ⟨F, hF, hl⟩ := scalar_menu_lift hs
-  exact hp he F hF C hC hl
-
 private theorem choose_on_filter {ι : Fin 5 → Type*} [∀ k, Finite (ι k)]
     {M : (k : Fin 5) → ι k → ScalarMenuEntry a} {C : ℝ → GaussianCurve} {s : ℝ → ℝ}
     (h : ∀ᶠ t in 𝓝[≠] a, scalarMenuAgrees M (C t) (s t) t) :
@@ -111,39 +88,6 @@ theorem scalar_pair_lifts {ι κ : Fin 5 → Type*} [∀ k, Finite (ι k)] [∀ 
   refine ⟨P ⊔ Q, (jointTower (fun k => M k (i k))).sup (jointTower (fun k => N k (j k))), ?_, ?_⟩
   · exact lift_over_larger_field _ (le_sup_left : P ≤ P ⊔ Q) C s hi
   · exact lift_over_larger_field _ (le_sup_right : Q ≤ P ⊔ Q) C r hj
-
-/-- Two independent evaluations at s and 2s each allow a separate finite
-menu of towers and pointwise choices for every scalar coordinate. -/
-theorem no_independent_two_sample_selection :
-    ∀ᶠ p : ℝ × ℝ in 𝓝 (8,0), p.2 ≠ 0 →
-      ∀ (ι κ : Fin 5 → Type*) [∀ k, Finite (ι k)] [∀ k, Finite (κ k)]
-        (M : (k : Fin 5) → ι k → ScalarMenuEntry p.1)
-        (N : (k : Fin 5) → κ k → ScalarMenuEntry p.1)
-        (C : ℝ → GaussianCurve) (s : ℝ → ℝ),
-      (∀ᶠ t in 𝓝 p.1, WitnessMinimizer t p.2 (C t)) →
-      (∀ᶠ t in 𝓝 p.1, 0 < s t ∧ 2*s t ≤ 1) →
-      ¬ (∀ᶠ t in 𝓝[≠] p.1, scalarMenuAgrees M (C t) (s t) t ∧
-          scalarMenuAgrees N (C t) (2*s t) t) := by
-  have obs := two_fisher_lifts_of FieldCopies.formulas FieldCopies.all_witness
-  filter_upwards [obs] with p hp he ι κ hι hκ M N C s hC hr hs
-  obtain ⟨F, tower, hl⟩ := scalar_pair_lifts hs
-  exact hp he F tower C s hC hr hl
-
-/-- The absolute arc-length obstruction permits ten independent scalar
-menus, with arbitrary switches between branches near the endpoint. -/
-theorem no_independent_absolute_sample_selection :
-    ∃ d : ℝ, 0 < d ∧ ∀ᶠ p : ℝ × ℝ in 𝓝 (8,0), p.2 ≠ 0 →
-      ∀ (ι κ : Fin 5 → Type*) [∀ k, Finite (ι k)] [∀ k, Finite (κ k)]
-        (M : (k : Fin 5) → ι k → ScalarMenuEntry p.1)
-        (N : (k : Fin 5) → κ k → ScalarMenuEntry p.1) (C : ℝ → GaussianCurve),
-      (∀ᶠ t in 𝓝 p.1, WitnessMinimizer t p.2 (C t)) →
-      ¬ (∀ᶠ t in 𝓝[≠] p.1, scalarMenuAgrees M (C t) (d/(C t).fisherLength) t ∧
-          scalarMenuAgrees N (C t) (2*d/(C t).fisherLength) t) := by
-  obtain ⟨d, hd, obs⟩ := absolute_fisher_lifts_of FieldCopies.formulas FieldCopies.all_witness
-  refine ⟨d, hd, ?_⟩
-  filter_upwards [obs] with p hp he ι κ hι hκ M N C hC hs
-  obtain ⟨F, tower, hl⟩ := scalar_pair_lifts hs
-  exact (hp he F tower C hC).2 hl
 
 end
 end GaussianEndpoint

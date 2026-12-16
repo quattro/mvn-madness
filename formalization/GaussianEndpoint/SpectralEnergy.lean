@@ -127,22 +127,20 @@ theorem spectralArgument_reciprocal {r : ℝ} (hr : 2 < r) :
       Stationarity.spectralArgument r + (Stationarity.spectralArgument r)⁻¹ = r := by
   have hrad : 0 ≤ r ^ 2 - 4 := by nlinarith
   have hs := Real.sq_sqrt hrad
-  have hpos : 0 < Stationarity.spectralArgument r := by unfold Stationarity.spectralArgument; positivity
+  have hpos := Stationarity.spectralArgument_pos hr
   refine ⟨hpos, ?_⟩
   field_simp
   unfold Stationarity.spectralArgument
   nlinarith
 
+open NormalizedWitness in
 theorem witness_roots {t e w : ℝ}
     (hxy : Stationarity.lowRoot t e w < Stationarity.highRoot t e w) :
     Stationarity.highRoot t e w + Stationarity.lowRoot t e w = Stationarity.spectralSum t e w ∧
     Stationarity.highRoot t e w * Stationarity.lowRoot t e w = Stationarity.spectralProduct t e w := by
-  unfold Stationarity.highRoot Stationarity.lowRoot at *
-  have hpos : 0 < Real.sqrt ((Stationarity.spectralSum t e w) ^ 2 - 4 * Stationarity.spectralProduct t e w) := by
-    linarith
-  constructor
-  · ring
-  · nlinarith [Real.sq_sqrt (Real.sqrt_pos.mp hpos).le]
+  have h := NormalizedWitness.roots (p := standardSlice (t, e)) (w := w)
+  simp only [standardSlice_high, standardSlice_low] at h
+  simpa only [S, P, standardSlice, witness_sum, witness_product] using h hxy
 
 /-- Characteristic polynomial of the normalized lift, with independently
 varying positive variances and mean coordinates. -/

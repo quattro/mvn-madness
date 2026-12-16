@@ -1,4 +1,3 @@
-import GaussianEndpoint.InvariantForms
 import GaussianEndpoint.InverseTower
 import GaussianEndpoint.ElementarySteps
 

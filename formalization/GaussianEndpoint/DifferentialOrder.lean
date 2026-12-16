@@ -11,6 +11,7 @@ noncomputable section
 
 variable {B H : Type*} [Field B] [Field H] [Algebra B H] [Differential H]
 
+omit [Differential H] in
 private theorem eval_mem_field (A : IntermediateField B H) {z : H} (hz : z ∈ A)
     (q : H[X]) (hq : ∀ i, q.coeff i ∈ A) : q.eval z ∈ A := by
   rw [eval_eq_sum, Polynomial.sum_def]
@@ -80,8 +81,8 @@ theorem exists_rank_one_stage_of_first_order (z : H) (hd : IsAlgebraic B⟮z⟯ 
       (PerfectField.separable_of_irreducible (minpoly.irreducible halg.isIntegral))
   refine ⟨A, RankOneTower.step .base bot_le closed ?_, inc (mem_adjoin_simple_self B z)⟩
   let F : IntermediateField B H := ⊥
-  letI : Algebra F A := (inclusion (bot_le : F ≤ A)).toRingHom.toAlgebra
-  letI : IsScalarTower B F A := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let : Algebra F A := (inclusion (bot_le : F ≤ A)).toRingHom.toAlgebra
+  let : IsScalarTower B F A := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have h₁ := trdeg_add_eq B F (A := A)
   rw [trdeg_eq_zero_iff.mpr (inferInstance : Algebra.IsAlgebraic B F), zero_add] at h₁
   have h₂ := trdeg_add_eq B S (A := algebraicClosure S H)

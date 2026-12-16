@@ -1,4 +1,5 @@
 import GaussianEndpoint.DomainFormulas
+import GaussianEndpoint.FullEndpoint
 
 /-! Domain statements of Theorem 1.1 and Proposition 3.1.
 The affine line through a point of the open set is used on an entire interval.

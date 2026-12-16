@@ -1,11 +1,11 @@
 import GaussianEndpoint.FiniteMenu
-import GaussianEndpoint.FisherArcOutput
-import GaussianEndpoint.InverseEndpoint
+import GaussianEndpoint.NormalizedEndpoint
+import GaussianEndpoint.NormalizedOutputTransfer
 
 /-! Actual midpoint and path outputs with arbitrary finite branch selection.
 Different candidates may use different allowed fields. -/
 namespace GaussianEndpoint
-open Filter MeromorphicGerm HorizontalMetric OutputGermField
+open Filter MeromorphicGerm HorizontalMetric OutputGermField NormalizedWitness
 open scoped Topology
 noncomputable section
 
@@ -18,8 +18,8 @@ theorem no_finite_fisher_midpoint_selection {ι : Type*} [Finite ι] :
       ∀ (menu : (i : ι) → GaussianMenuEntry p.1 (F i)) (C : ℝ → GaussianCurve),
       (∀ᶠ t in 𝓝 p.1, WitnessMinimizer t p.2 (C t)) →
       ¬ (∀ᶠ t in 𝓝[≠] p.1, ∃ i, (menu i).agrees (C t) (1/2) t) := by
-  have obs := fisher_midpoint_lift_of (fun _ F => RankOneInverseTower F) inverse_endpoint_obstruction
-  filter_upwards [obs] with p hp he F towers menu C hC hselection
+  have obs := midpoint_lifts_of (fun _ F => RankOneInverseTower F) mixed_endpoint_obstruction
+  filter_upwards [on_standardSlice obs] with p hp he F towers menu C hC hselection
   obtain ⟨i,hi⟩ := finite_gaussian_menu_lift F menu C (fun _ => 1/2) hselection
   exact hp he (F i) (towers i) C hC hi
 
@@ -43,8 +43,8 @@ theorem no_finite_two_sample_selection {ι : Type*} [Finite ι] :
       (∀ᶠ t in 𝓝 p.1, WitnessMinimizer t p.2 (C t)) →
       (∀ᶠ t in 𝓝 p.1, 0 < s t ∧ 2*s t ≤ 1) →
       ¬ (∀ᶠ t in 𝓝[≠] p.1, ∃ i, (M i).agrees (C t) (s t) t ∧ (N i).agrees (C t) (2*s t) t) := by
-  have obs := two_fisher_lifts_of (fun _ F => RankOneInverseTower F) inverse_endpoint_obstruction
-  filter_upwards [obs] with p hp he F towers M N C s hC hs hselection
+  have obs := two_lifts_of (fun _ F => RankOneInverseTower F) mixed_endpoint_obstruction
+  filter_upwards [on_standardSlice obs] with p hp he F towers M N C s hC hs hselection
   obtain ⟨i,hi⟩ := paired_menu_lifts F M N C s (fun t => 2*s t) hselection
   exact hp he (F i) (towers i) C s hC hs hi
 
@@ -58,12 +58,12 @@ theorem no_finite_absolute_sample_selection {ι : Type*} [Finite ι] :
       (∀ᶠ t in 𝓝 p.1, WitnessMinimizer t p.2 (C t)) →
       ¬ (∀ᶠ t in 𝓝[≠] p.1, ∃ i,
         (M i).agrees (C t) (d/(C t).fisherLength) t ∧ (N i).agrees (C t) (2*d/(C t).fisherLength) t) := by
-  obtain ⟨d,hd,obs⟩ := absolute_fisher_lifts_of (fun _ F => RankOneInverseTower F) inverse_endpoint_obstruction
+  obtain ⟨d,hd,obs⟩ := absolute_lifts_of (fun _ F => RankOneInverseTower F) mixed_endpoint_obstruction
   refine ⟨d,hd,?_⟩
-  filter_upwards [obs] with p hp he F towers M N C hC hselection
+  filter_upwards [on_standardSlice obs] with p hp he F towers M N C hC hselection
   obtain ⟨i,hi⟩ := paired_menu_lifts F M N C (fun t => d/(C t).fisherLength)
     (fun t => 2*d/(C t).fisherLength) hselection
-  exact (hp he (F i) (towers i) C hC).2 hi
+  exact (hp he C hC).2 (F i) (towers i) hi
 
 end
 end GaussianEndpoint

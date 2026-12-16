@@ -1,4 +1,5 @@
 import GaussianEndpoint.EndpointObstruction
+import GaussianEndpoint.NormalizedTargetGerm
 
 /-! The matrix-square midpoint test specialized to the bivariate endpoint and
 its minimizing germ. All eight Gaussian coordinates of the putative midpoint
@@ -7,24 +8,6 @@ namespace GaussianEndpoint
 open MeromorphicGerm Filter IntermediateField
 open scoped Topology Matrix.Norms.Frobenius
 noncomputable section
-
-def targetGerm {a : ℝ} (e : ℝ) (F : IntermediateField (RationalParameter a) (At a)) :
-    Midpoint.Coordinates F :=
-  let t := algebraMap (RationalParameter a) F (AdjoinSimple.gen ℂ (coordinate a))
-  let u := algebraMap (RationalParameter a) F (algebraMap ℂ (RationalParameter a) (e : ℂ))
-  ⟨t⁻¹, 0, 2⁻¹, t, 0, 2, u, u⟩
-
-theorem targetGerm_invertible {a : ℝ} (e : ℝ) (F : IntermediateField (RationalParameter a) (At a)) :
-    (targetGerm e F).p*(targetGerm e F).r-(targetGerm e F).q^2 ≠ 0 := by
-  have h : coordinate a ≠ 0 := by
-    intro hz
-    exact parameter_transcendental a (hz ▸ isAlgebraic_zero)
-  have h' : AdjoinSimple.gen ℂ (coordinate a) ≠ 0 :=
-    fun hz => h (congrArg Subtype.val hz)
-  letI : CharZero F := charZero_of_injective_algebraMap (algebraMap (RationalParameter a) F).injective
-  simpa [targetGerm] using (mul_ne_zero
-    (inv_ne_zero ((map_ne_zero (algebraMap (RationalParameter a) F)).2 h'))
-    (inv_ne_zero (by norm_num : (2 : F) ≠ 0)))
 
 /-- The minimizing endpoint lift has no square-root Gaussian representative
 with its coordinates in a finite rank-one differential tower, provided that

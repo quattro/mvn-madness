@@ -1,6 +1,5 @@
 import GaussianEndpoint.AdmissibleEndpoint
 import GaussianEndpoint.AffineChart
-import GaussianEndpoint.NormalizedDistance
 
 /-! Scalar Fisher distance obstructions for open sets of unstandardized
 bivariate Gaussian endpoint pairs. -/

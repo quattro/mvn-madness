@@ -14,7 +14,7 @@ theorem trdeg_simple_le_one (z : H) : Algebra.trdeg B B⟮z⟯ ≤ 1 := by
     apply lift_injective B⟮z⟯
     rw [lift_adjoin_simple, lift_top]
     rfl
-  letI : Algebra.IsAlgebraic (Algebra.adjoin B {u}) B⟮z⟯ := ⟨fun x => by
+  let : Algebra.IsAlgebraic (Algebra.adjoin B {u}) B⟮z⟯ := ⟨fun x => by
     have hx : x ∈ B⟮u⟯ := htop ▸ mem_top
     exact (isAlgebraic_algebraMap_iff (algebraMap B⟮u⟯ B⟮z⟯).injective).mpr
       (Algebra.IsAlgebraic.isAlgebraic (R := Algebra.adjoin B {u}) (⟨x,hx⟩ : B⟮u⟯))⟩

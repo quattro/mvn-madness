@@ -1,5 +1,3 @@
-import GaussianEndpoint.InverseStep
-import GaussianEndpoint.Tower
 import GaussianEndpoint.SlopeField
 import GaussianEndpoint.TowerBaseChange
 

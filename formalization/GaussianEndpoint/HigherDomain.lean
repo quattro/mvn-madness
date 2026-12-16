@@ -1,4 +1,5 @@
 import GaussianEndpoint.DomainFormulas
+import GaussianEndpoint.HigherEndpoint
 
 /-! Corollary 1.2 for the entire domain of Gaussian endpoint pairs in dimension
 2+n. The obstructing line consists of product pairs, while the minimizing

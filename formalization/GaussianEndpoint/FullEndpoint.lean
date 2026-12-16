@@ -102,22 +102,11 @@ theorem open_endpoint_lines :
         0 < p.2.1 ∧ p.2.1 < p.1 ∧ positiveMeans p ∧ x = affineSlice A z p p.1 ∧
         ∀ᶠ t in 𝓝 p.1, LineExclusions d t (affineSlice A z p) := by
   obtain ⟨d,hd,hpaths⟩ := path_exclusions
-  have hb : ∀ᶠ p : Params in 𝓝 base, 0 < p.2.1 :=
-    continuousAt_const.eventually_lt (by fun_prop) (by norm_num)
-  have hab : ∀ᶠ p : Params in 𝓝 base, p.2.1 < p.1 :=
-    ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by norm_num)
-  have near := hb.and (hab.and (FieldCopies.all_distance.and
+  have near := second_variance_pos.and (variance_order.and (FieldCopies.all_distance.and
     (unique_minimizing_path.and hpaths)))
   obtain ⟨W,sub,wo,wb⟩ := mem_nhds_iff.mp near
-  let U := W ∩ {p | positiveMeans p}
-  have op : IsOpen U := wo.inter (isOpen_lt continuous_const
-    (show Continuous (fun p : Params => p.2.2.1*p.2.2.2) by fun_prop))
-  have ct : ContinuousAt (fun t : ℝ => ((8,2,t,t) : Params)) 0 := by fun_prop
-  have nh := ct.tendsto.eventually (wo.mem_nhds wb)
-  have pos := (self_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Set.Ioi 0)
-  obtain ⟨t,wt,gt⟩ := ((nh.filter_mono nhdsWithin_le_nhds).and pos).exists
-  have mem : ((8,2,t,t) : Params) ∈ U := ⟨wt,mul_pos gt gt⟩
-  obtain ⟨O,openO,center,frames⟩ := AffineChart.open_frame_chart op mem (by norm_num)
+  obtain ⟨op,⟨p,hp⟩⟩ := positive_region wo wb
+  obtain ⟨O,openO,center,frames⟩ := AffineChart.open_frame_chart op hp (sub hp.1).2.1
   refine ⟨O,d,openO,⟨_,center⟩,hd,?_⟩
   intro x hx
   obtain ⟨p,hp,A,z,rfl⟩ := frames x hx

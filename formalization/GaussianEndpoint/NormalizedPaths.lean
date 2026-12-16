@@ -39,9 +39,8 @@ theorem path_exists {p : Params} {w : ℝ} (ha : 0 < p.1) (hb : 0 < p.2.1)
   exact ⟨C.val,C.property,hmin,fun t ht =>
     (projected_power_constant_speed hG C.val z.property.1 hpow hl ht).trans hl.symm⟩
 
-theorem positive_variances : ∀ᶠ p : Params in 𝓝 base, 0 < p.1 ∧ 0 < p.2.1 := by
-  exact (continuousAt_const.eventually_lt (show ContinuousAt (fun p : Params => p.1) base by fun_prop) (by norm_num)).and
-    (continuousAt_const.eventually_lt (show ContinuousAt (fun p : Params => p.2.1) base by fun_prop) (by norm_num))
+theorem positive_variances : ∀ᶠ p : Params in 𝓝 base, 0 < p.1 ∧ 0 < p.2.1 :=
+  (second_variance_pos.and variance_order).mono fun _ h => ⟨h.1.trans h.2,h.1⟩
 
 /-- Every regular endpoint admits a minimizing Gaussian curve, and all such
 constant-speed curves agree at each path fraction. -/

@@ -1,21 +1,15 @@
-import GaussianEndpoint.Manuscript
-import GaussianEndpoint.FullEndpoint
-import GaussianEndpoint.ElementaryExpressions
-import GaussianEndpoint.EndpointMidpoint
-import GaussianEndpoint.InvariantForms
-import GaussianEndpoint.InverseGerm
-import GaussianEndpoint.ScalarGaussian
-import GaussianEndpoint.Nielsen
-import GaussianEndpoint.DistanceOrder
-import GaussianEndpoint.SpectralPolynomial
-import GaussianEndpoint.FiniteGaussianOutputs
-import GaussianEndpoint.LinearSystemForms
-import GaussianEndpoint.StrongEndpoint
-import GaussianEndpoint.Kolchin
-import GaussianEndpoint.FundamentalMatrix
-import GaussianEndpoint.HigherEndpoint
 import GaussianEndpoint.BivariateDomain
 import GaussianEndpoint.HigherDomain
+import GaussianEndpoint.DistanceOrder
+import GaussianEndpoint.FundamentalMatrix
+import GaussianEndpoint.Nielsen
+import GaussianEndpoint.SpectralPolynomial
+import GaussianEndpoint.ElementaryExpressions
+import GaussianEndpoint.BranchRatio
+import GaussianEndpoint.EndpointMidpoint
+import GaussianEndpoint.FiniteGaussianOutputs
+import GaussianEndpoint.Manuscript
+import GaussianEndpoint.StrongEndpoint
 
 /-! Checked components of the manuscript's endpoint argument. The audit below
 lists the axioms of the principal results. See README.md for the precise scope. -/

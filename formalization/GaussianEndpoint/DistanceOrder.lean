@@ -1,5 +1,4 @@
 import GaussianEndpoint.EndpointDistance
-import GaussianEndpoint.SlopeOrder
 import GaussianEndpoint.ElementaryGerms
 
 /-! Exact algebraic differential order of the Fisher distance when the first

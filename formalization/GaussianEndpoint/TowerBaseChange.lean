@@ -8,7 +8,7 @@ open IntermediateField
 open scoped Differential
 noncomputable section
 
-variable {B H : Type*} [Field B] [Field H] [Algebra B H] [Differential H]
+variable {B H : Type*} [Field B] [Field H] [Algebra B H]
 
 /-- Regard the relative algebraic closure of each stage as a field above the
 enlarged coefficient field. -/
@@ -17,19 +17,19 @@ def closedStage (F : IntermediateField B H) : IntermediateField (algebraicClosur
 
 theorem closedStage_mono {F G : IntermediateField B H} (inc : F ≤ G) :
     closedStage F ≤ closedStage G := by
-  letI := (inclusion inc).toRingHom.toAlgebra
-  letI : IsScalarTower F G H := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let := (inclusion inc).toRingHom.toAlgebra
+  let : IsScalarTower F G H := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact algebraicClosure.le_restrictScalars F G H
 
 theorem closedStage_degree {F G : IntermediateField B H} (inc : F ≤ G)
     (degree : RankOneStep inc) : RankOneStep (closedStage_mono inc) := by
   let FF := algebraicClosure F H
   let GG := algebraicClosure G H
-  letI := (inclusion inc).toRingHom.toAlgebra
-  letI : Algebra F GG := ((algebraMap G GG).comp (algebraMap F G)).toAlgebra
-  letI : IsScalarTower F G GG := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  letI : Algebra FF GG := (inclusion (closedStage_mono inc)).toRingHom.toAlgebra
-  letI : IsScalarTower F FF GG := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let := (inclusion inc).toRingHom.toAlgebra
+  let : Algebra F GG := ((algebraMap G GG).comp (algebraMap F G)).toAlgebra
+  let : IsScalarTower F G GG := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let : Algebra FF GG := (inclusion (closedStage_mono inc)).toRingHom.toAlgebra
+  let : IsScalarTower F FF GG := IsScalarTower.of_algebraMap_eq fun _ => rfl
   change Algebra.trdeg FF GG ≤ 1
   have h₁ := trdeg_add_eq F G (A := GG)
   have h₂ := trdeg_add_eq F FF (A := GG)
@@ -38,7 +38,7 @@ theorem closedStage_degree {F G : IntermediateField B H} (inc : F ≤ G)
   rw [h₂, ← h₁]
   exact degree
 
-theorem RankOneTower.closedStage [CharZero B] {F : IntermediateField B H} (tower : RankOneTower F) :
+theorem RankOneTower.closedStage [Differential H] [CharZero B] {F : IntermediateField B H} (tower : RankOneTower F) :
     RankOneTower (GaussianEndpoint.closedStage F) := by
   induction tower with
   | base =>
@@ -56,7 +56,6 @@ theorem RankOneTower.closedStage [CharZero B] {F : IntermediateField B H} (tower
       exact differentiallyClosed_algebraicClosure G hc x hx
     exact .step ih (closedStage_mono inc) hg (closedStage_degree inc degree)
 
-omit [Differential H] in
 theorem transcendental_of_closedStage {F : IntermediateField B H} {x : H}
     (h : Transcendental (closedStage F) x) : Transcendental F x := by
   change Transcendental (algebraicClosure F H) x at h

@@ -1,4 +1,4 @@
-import GaussianEndpoint.HigherEndpoint
+import GaussianEndpoint.EndpointFormulas
 import GaussianEndpoint.ManuscriptTower
 
 /-! Definition 1.3 on endpoint domains. We test all nonconstant affine segments.

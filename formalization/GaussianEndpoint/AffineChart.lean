@@ -47,7 +47,7 @@ private theorem differential (p : Params) (d : Vars) :
   all_goals
     apply HasDerivAt.congr_deriv (DifferentiableAt.hasDerivAt (by fun_prop))
     simp (disch := fun_prop) [deriv_fun_add,deriv_fun_mul,pow_two,deriv_id'']
-    <;> ring
+  all_goals ring
 
 private theorem differential_surjective {p : Params} (ab : p.2.1 ≠ p.1) :
     Function.Surjective (fderiv ℝ chart (center p)) := by

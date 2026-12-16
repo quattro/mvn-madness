@@ -1,5 +1,3 @@
-import GaussianEndpoint.NormalizedEndpoint
-import GaussianEndpoint.NormalizedOutputTransfer
 import GaussianEndpoint.IndependentSamples
 
 /-! Finite independent scalar menus cannot choose the coordinates of a Fisher
@@ -79,26 +77,21 @@ theorem open_path_obstructions :
   have h := unique_minimizing_path.and (no_independent_midpoint_selection.{0}.and
     (no_independent_two_sample_selection.{0}.and ha))
   obtain ⟨V,sub,vo,vb⟩ := mem_nhds_iff.mp h
-  refine ⟨V ∩ {p | positiveMeans p},d,vo.inter (isOpen_lt continuous_const
-    (show Continuous (fun p : Params => p.2.2.1*p.2.2.2) by fun_prop)),?_,hd,?_⟩
-  · have ct : ContinuousAt (fun t : ℝ => ((8,2,t,t) : Params)) 0 := by fun_prop
-    have near := ct.tendsto.eventually (vo.mem_nhds vb)
-    have pos := (self_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Set.Ioi 0)
-    obtain ⟨t,v,gt⟩ := ((near.filter_mono nhdsWithin_le_nhds).and pos).exists
-    exact ⟨(8,2,t,t),v,mul_pos gt gt⟩
-  · intro p hp
-    obtain ⟨hu,hm,hs,hl⟩ := sub hp.1
-    refine ⟨hp.2,hu hp.2,?_⟩
-    intro C hC
-    obtain ⟨length,noAbs⟩ := hl hp.2 C hC
-    refine ⟨length,?_,?_,?_⟩
-    · rintro ⟨n,M,hM⟩
-      exact hm hp.2 _ M C hC hM
-    · rintro s h ⟨⟨n,M,hM⟩,⟨m,N,hN⟩⟩
-      exact hs hp.2 _ _ M N C s hC h (hM.and hN)
-    · rintro ⟨⟨n,M,hM⟩,⟨m,N,hN⟩⟩
-      obtain ⟨F,hF,lifts⟩ := scalar_pair_lifts (hM.and hN)
-      exact noAbs F hF lifts
+  obtain ⟨op,ne⟩ := positive_region vo vb
+  refine ⟨V ∩ {p | positiveMeans p},d,op,ne,hd,?_⟩
+  intro p hp
+  obtain ⟨hu,hm,hs,hl⟩ := sub hp.1
+  refine ⟨hp.2,hu hp.2,?_⟩
+  intro C hC
+  obtain ⟨length,noAbs⟩ := hl hp.2 C hC
+  refine ⟨length,?_,?_,?_⟩
+  · rintro ⟨n,M,hM⟩
+    exact hm hp.2 _ M C hC hM
+  · rintro s h ⟨⟨n,M,hM⟩,⟨m,N,hN⟩⟩
+    exact hs hp.2 _ _ M N C s hC h (hM.and hN)
+  · rintro ⟨⟨n,M,hM⟩,⟨m,N,hN⟩⟩
+    obtain ⟨F,hF,lifts⟩ := scalar_pair_lifts (hM.and hN)
+    exact noAbs F hF lifts
 
 end
 end GaussianEndpoint.NormalizedWitness

@@ -1,5 +1,5 @@
 import GaussianEndpoint.OutputCoordinates
-import GaussianEndpoint.EndpointMidpoint
+import GaussianEndpoint.Midpoint
 import Mathlib.Order.Filter.FilterProduct
 
 /-! A field of pointwise real or complex values along a refinement of the
@@ -90,24 +90,6 @@ theorem transcendental_realValue {a : ℝ} {F : IntermediateField (RationalParam
     {f : ℝ → ℝ} {hf : AnalyticAt ℝ f a} (ht : Transcendental F (ofReal f hf)) :
     Transcendental F (realValue a f) :=
   fun h => ht ((isAlgebraic_algHom_iff (germAlgHom F) (germAlgHom F).injective).mp h)
-
-theorem target_value {a : ℝ} (e : ℝ) (F : IntermediateField (RationalParameter a) (At a))
-    (w : ℝ → ℝ) :
-    matrixValue a (fun t => diagonalLift t 2 e e (w t)) = (targetGerm e F).liftOver (realValue a w) := by
-  unfold diagonalLift
-  rw [matrixValue_lift]
-  let t := algebraMap (RationalParameter a) F (IntermediateField.AdjoinSimple.gen ℂ (coordinate a))
-  have hinv : realValue a (fun t : ℝ => t⁻¹) = algebraMap F (Value a) t⁻¹ := by
-    rw [map_inv₀]
-    apply Germ.coe_eq.mpr
-    exact Eventually.of_forall fun x => Complex.ofReal_inv x
-  have hi2 : realValue a (fun _ : ℝ => (2:ℝ)⁻¹) = algebraMap F (Value a) (2: F)⁻¹ := by
-    rw [map_inv₀,map_ofNat]
-    apply Germ.coe_eq.mpr
-    exact Eventually.of_forall fun x => by norm_num
-  change lift _ _ _ _ _ _ _ _ _ = lift (algebraMap F (Value a) t⁻¹) _ (algebraMap F (Value a) (2:F)⁻¹) _ _ _ _ _ _
-  rw [hinv,hi2]
-  congr 1
 
 theorem gaussian_value {a : ℝ} {F : IntermediateField (RationalParameter a) (At a)}
     {C : ℝ → HorizontalMetric.GaussianCurve} {s : ℝ → ℝ} (rep : RepresentedGaussian F C s) :

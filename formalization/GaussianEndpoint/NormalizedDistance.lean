@@ -1,21 +1,27 @@
-import GaussianEndpoint.EndpointDistance
-import GaussianEndpoint.NormalizedJet
+import Mathlib.Analysis.Calculus.Deriv.Prod
 import GaussianEndpoint.NormalizedEndpoint
 import GaussianEndpoint.NormalizedOutputTransfer
 
 /-! The Fisher distance envelope on the full normalized bivariate parameter chart. -/
 namespace GaussianEndpoint.NormalizedDistance
-open Filter Distance NormalizedWitness Stationarity EndpointDistance MeromorphicGerm
+open Filter Distance NormalizedWitness Stationarity MeromorphicGerm
 open scoped Topology ContDiff Differential
 noncomputable section
 
-/-- The six scalar invariants and partial derivatives packed in a single jet. -/
-def jet (p : Params) (w : ℝ) : SpectralJet ℝ :=
-  ⟨S p w,P p w,2*reciprocalRoot p*w,linearCoeff p + 2*quadCoeff p*w,
-    (p.2.1+1+p.2.2.2^2/2)*reciprocalRoot p-S p w*(1/(2*p.1)),
-    1-((1+p.2.2.1^2/2)^2+(w+p.2.2.1*p.2.2.2/2)^2)/(p.1^2)⟩
-
 def fisher (p : Params) := (FisherDistance.distance p.1 p.2.1 p.2.2.1 p.2.2.2).toReal
+
+private theorem along {F : ℝ × ℝ → ℝ} {t T W dw : ℝ} {w : ℝ → ℝ}
+    (h : DifferentiableAt ℝ F (t,w t)) (ht : HasDerivAt (fun z => F (z,w t)) T t)
+    (hu : HasDerivAt (fun z => F (t,z)) W (w t)) (hw : HasDerivAt w dw t) :
+    HasDerivAt (fun z => F (z,w z)) (T+W*dw) t := by
+  let D := fderiv ℝ F (t,w t)
+  have hD := h.hasFDerivAt
+  have h₁ : D (1,0) = T := (hD.comp_hasDerivAt t ((hasDerivAt_id t).prodMk (hasDerivAt_const t (w t)))).unique ht
+  have h₂ : D (0,1) = W := (hD.comp_hasDerivAt (w t) ((hasDerivAt_const (w t) t).prodMk (hasDerivAt_id (w t)))).unique hu
+  apply (hD.comp_hasDerivAt t ((hasDerivAt_id t).prodMk hw)).congr_deriv
+  change D (1,dw) = _
+  rw [show ((1,dw) : ℝ × ℝ) = (1,0) + dw • (0,1) by ext <;> simp, map_add, map_smul, h₁,h₂]
+  simp [mul_comm]
 
 private theorem partials {t b : ℝ} (ht : 0<t) (hb : 0<b) (u v w : ℝ) :
     let p : Params := (t,b,u,v)
@@ -25,14 +31,8 @@ private theorem partials {t b : ℝ} (ht : 0<t) (hb : 0<b) (u v w : ℝ) :
   let p : Params := (t,b,u,v)
   have hr : 0 < Real.sqrt (t*b) := Real.sqrt_pos.mpr (mul_pos ht hb)
   have hr2 := Real.sq_sqrt (mul_pos ht hb).le
-  refine ⟨?_,?_,?_,?_⟩
-  · rw [funext (sum_poly p)]
-    apply ((((hasDerivAt_id w).pow 2).const_mul (reciprocalRoot p)).const_add _).congr_deriv
-    dsimp [jet]; ring
-  · rw [funext (product_poly p)]
-    apply ((((hasDerivAt_id w).const_mul (linearCoeff p)).const_add _).add
-      (((hasDerivAt_id w).pow 2).const_mul (quadCoeff p))).congr_deriv
-    dsimp [jet]; ring
+  obtain ⟨sw,pw⟩ := fiber_derivatives p w
+  refine ⟨sw,pw,?_,?_⟩
   · have n := (((((hasDerivAt_id t).add_const 1).mul_const (b+1)).add_const ((b+1)*u^2/2)).add
       ((((hasDerivAt_id t).add_const 1).mul_const (v^2)).div_const 2)).add_const (w^2)
     apply (n.div (((hasDerivAt_id t).mul_const b).sqrt (mul_pos ht hb).ne') hr.ne').congr_deriv
@@ -62,6 +62,33 @@ private theorem norm_sq (p : Params) (w : ℝ) : logNorm p w^2 =
   rw [Real.sq_sqrt (by positivity)]
   ring
 
+/-- For two distinct regular roots, a nonzero derivative of their sum rules
+out the zero denominator of the squared distance envelope. -/
+private theorem jet_regular (j : SpectralJet ℝ) {x y : ℝ} (hy : 2 < y) (hxy : y < x)
+    (hS : x+y=j.S) (hP : x*y=j.P) (sw : j.Sw ≠ 0) :
+    (dx x y j.Sw j.Pw)^2+(dy x y j.Sw j.Pw)^2 ≠ 0 ∧ j.D ≠ 0 := by
+  let a := Real.sqrt (x^2-4)
+  let b := Real.sqrt (y^2-4)
+  let Xw := dx x y j.Sw j.Pw
+  let Yw := dy x y j.Sw j.Pw
+  have xy := (sub_pos.mpr hxy).ne'
+  have ha : a ≠ 0 := (Real.sqrt_pos.mpr (by nlinarith)).ne'
+  have hb : b ≠ 0 := (Real.sqrt_pos.mpr (by nlinarith)).ne'
+  have ha₂ : a^2=x^2-4 := Real.sq_sqrt (by nlinarith)
+  have hb₂ : b^2=y^2-4 := Real.sq_sqrt (by nlinarith)
+  have hn : Xw^2+Yw^2 ≠ 0 := by
+    intro hz
+    obtain ⟨hx,hyy⟩ := sq_add_sq_eq_zero.mp hz
+    change (j.Sw*x-j.Pw)/((x-y)*a) = 0 at hx
+    change (j.Pw-j.Sw*y)/((x-y)*b) = 0 at hyy
+    have n₁ := (div_eq_zero_iff.mp hx).resolve_right (mul_ne_zero xy ha)
+    have n₂ := (div_eq_zero_iff.mp hyy).resolve_right (mul_ne_zero xy hb)
+    apply mul_ne_zero sw xy
+    linear_combination n₁+n₂
+  refine ⟨hn,?_⟩
+  rw [SpectralJet.D, ← hS, ← hP, ← scaled_norm x y a b j.Sw j.Pw xy ha hb ha₂ hb₂]
+  exact mul_ne_zero hn (pow_ne_zero _ (mul_ne_zero (mul_ne_zero xy ha) hb))
+
 theorem pointwise_envelope {t b u v : ℝ} {w : ℝ → ℝ} (hb : 0<b) (hab : b<t)
     (huv : 0<u*v) (hw : DifferentiableAt ℝ w t)
     (hd : DifferentiableAt ℝ (fun s => logNorm (s,b,u,v) (w s)) t)
@@ -79,16 +106,12 @@ theorem pointwise_envelope {t b u v : ℝ} {w : ℝ → ℝ} (hb : 0<b) (hab : b
     have hpos := (confined (p:=p) hb hab huv hy hxy hc).1
     change 2*(Real.sqrt (t*b))⁻¹*w t ≠ 0
     positivity
-  have hS : x+y=j.S := by dsimp [x,y,high,low,j,jet]; ring
-  have hP : x*y=j.P := by
-    have rad : 0 < Real.sqrt (S p (w t)^2-4*P p (w t)) := by change low p (w t) < high p (w t) at hxy; unfold high low at hxy; linarith
-    have eq := Real.sq_sqrt (Real.sqrt_pos.mp rad).le
-    dsimp [x,y,high,low,j,jet]; nlinarith
+  obtain ⟨hS,hP⟩ := roots hxy
   obtain ⟨hn,nz⟩ := jet_regular j hy hxy hS hP sw
   refine ⟨nz,?_⟩
   obtain ⟨ds,dp⟩ := moving (u := u) (v := v) ht hb hw
   obtain ⟨dx',dy'⟩ := log_slopes ds dp hy hxy
-  obtain ⟨sw',pw',_,_⟩ := partials ht hb u v (w t)
+  obtain ⟨sw',pw'⟩ := fiber_derivatives p (w t)
   obtain ⟨sx,sy⟩ := log_slopes sw' pw' hy hxy
   let X := fun s => spectralLog (high (s,b,u,v) (w s))
   let Y := fun s => spectralLog (low (s,b,u,v) (w s))
@@ -101,9 +124,8 @@ theorem pointwise_envelope {t b u v : ℝ} {w : ℝ → ℝ} (hb : 0<b) (hab : b
     change dy x y (j.St+j.Sw*deriv w t) (j.Pt+j.Pw*deriv w t) = _
     unfold dy; ring
   have stat : X t * dx x y j.Sw j.Pw + Y t * dy x y j.Sw j.Pw = 0 := by
-    have eq := (((sx.pow 2).add (sy.pow 2)).const_mul 2).deriv.symm.trans hc
-    change 2*(2*(X t)^1*dx x y j.Sw j.Pw + 2*(Y t)^1*dy x y j.Sw j.Pw) = 0 at eq
-    linarith
+    have eq := (twoLogEnergy_hasDerivAt sx sy).deriv.symm.trans hc
+    exact (mul_eq_zero.mp eq).resolve_left (by norm_num)
   have hd0 : d t ≠ 0 := by
     intro h
     have eq := norm_sq p (w t)
@@ -117,56 +139,6 @@ theorem pointwise_envelope {t b u v : ℝ} {w : ℝ → ℝ} (hb : 0<b) (hab : b
   exact env.trans ((envelope_symmetric x y _ _ j.Sw j.Pw j.St j.Pt (sub_pos.mpr hxy).ne'
     (Real.sqrt_pos.mpr ha).ne' (Real.sqrt_pos.mpr hb').ne' (Real.sq_sqrt ha.le) (Real.sq_sqrt hb'.le) D).trans
     (by rw [hS,hP]; rfl))
-
-theorem jet_eq (p : Params) (w : ℝ) : jet p w = NormalizedJet.realJet p w := by
-  obtain ⟨hs,hp⟩ := NormalizedJet.actual_invariants p w
-  cases h : NormalizedJet.realJet p w with
-  | mk S P Sw Pw St Pt =>
-    rw [h] at hs hp
-    have get {X : Type} (F : SpectralJet ℝ → X) := congrArg F h
-    have sw := get SpectralJet.Sw
-    have pw := get SpectralJet.Pw
-    have st := get SpectralJet.St
-    have pt := get SpectralJet.Pt
-    simp only [NormalizedJet.realJet,NormalizedJet.sliceJet,RingHom.id_apply] at sw pw st pt
-    simp only at hs hp
-    unfold jet
-    congr 1
-    · exact hs.symm
-    · exact hp.symm
-
-private def reducedTrial (p : Params) :=
-  zeroNumerator (jet p 0)*(jet p 1).D - (jet p 1).N*zeroDenominator (jet p 0)
-
-set_option maxHeartbeats 3500000 in
-/-- The evaluations at gauges zero and one distinguish the two distance polynomials
-on every nearby parameter slice with positive product of mean coordinates. -/
-theorem trial_separation : ∀ᶠ p : Params in 𝓝 base, positiveMeans p →
-    (jet p 0).N*(jet p 1).D ≠ (jet p 1).N*(jet p 0).D := by
-  have hr : Real.sqrt 16 = 4 := by rw [show (16:ℝ) = 4^2 by norm_num,Real.sqrt_sq (by norm_num)]
-  have hc : ContinuousAt reducedTrial base := by
-    unfold reducedTrial zeroNumerator zeroDenominator SpectralJet.N SpectralJet.D numerator denominator jet
-      S P GaussianEndpoint.spectralSum spectralSumNumerator GaussianEndpoint.spectralProduct
-      linearCoeff quadCoeff reciprocalRoot
-    dsimp
-    fun_prop (disch := norm_num [base,Real.sqrt_ne_zero'])
-  have hv : reducedTrial base ≠ 0 := by
-    norm_num [reducedTrial,jet,base,zeroNumerator,zeroDenominator,SpectralJet.N,SpectralJet.D,
-      numerator,denominator,S,P,GaussianEndpoint.spectralSum,spectralSumNumerator,
-      GaussianEndpoint.spectralProduct,linearCoeff,quadCoeff,reciprocalRoot,hr]
-  have hlin : ContinuousAt (fun p : Params => 1/p.1-1/p.2.1) base := by
-    fun_prop (disch := norm_num [base])
-  filter_upwards [hc.eventually_ne hv,hlin.eventually_ne (by norm_num [base] : 1/base.1-1/base.2.1 ≠ 0)] with p hp hlin hmean
-  have hpw : (jet p 0).Pw ≠ 0 := by simpa [jet,linearCoeff] using mul_ne_zero hlin hmean.ne'
-  have fN : (jet p 0).N = (jet p 0).Pw^2 * zeroNumerator (jet p 0) := by
-    simp only [SpectralJet.N,numerator,jet,zeroNumerator]; ring
-  have fD : (jet p 0).D = (jet p 0).Pw^2 * zeroDenominator (jet p 0) := by
-    simp only [SpectralJet.D,denominator,jet,zeroDenominator]; ring
-  rw [fN,fD]
-  apply sub_ne_zero.mp
-  convert mul_ne_zero (pow_ne_zero 2 hpw) hp using 1
-  unfold reducedTrial
-  ring
 
 open GermJet
 
@@ -247,6 +219,25 @@ private theorem analytic_norm {g : Params → ℝ} (hg : AnalyticAt ℝ g base) 
   congr 1
   ring
 
+/-- The envelope argument only needs a transcendental minimizing
+coordinate and stability of the relative algebraic closure under differentiation. -/
+private theorem scalar_conclusion_of {a : ℝ} {w d : ℝ → ℝ} (hw : AnalyticAt ℝ w a)
+    (hd : AnalyticAt ℝ d a)
+    (F : IntermediateField (RationalParameter a) (At a)) (htr : Transcendental F (ofReal w hw))
+    (closed : DifferentiallyClosed (closedStage F))
+    (recovers : ∀ F : IntermediateField (Coefficients a) (At a),
+      (ofReal d hd)′ ∈ F → IsAlgebraic F (ofReal w hw)) :
+    Transcendental F (ofReal d hd) ∧ Transcendental F (ofReal d hd)′ := by
+  let V : IntermediateField (Coefficients a) (At a) := closedStage F
+  have hn : (ofReal d hd)′ ∉ V := by
+    intro h
+    have H := recovers V h
+    let : Algebra.IsIntegral F (algebraicClosure F (At a)) :=
+      ⟨fun z => ((algebraicClosure.isAlgebraic F (At a)).isAlgebraic z).isIntegral⟩
+    exact htr ((isIntegral_trans (R := F) _ (show IsIntegral (algebraicClosure F (At a))
+      (ofReal w hw) from H.isIntegral)).isAlgebraic)
+  exact ⟨fun h => hn (closed _ (mem_algebraicClosure_iff.mpr h)), fun h => hn (mem_algebraicClosure_iff.mpr h)⟩
+
 /-- Transfer any normalized obstruction to distance and its derivative
 when the relative algebraic closures are differential fields. -/
 theorem distance_of_obstruction (allowed : GermFieldClass) (obs : GermObstruction allowed)
@@ -256,13 +247,9 @@ theorem distance_of_obstruction (allowed : GermFieldClass) (obs : GermObstructio
         ∀ F : IntermediateField (RationalParameter p.1) (At p.1), allowed p.1 F →
           Transcendental F (ofReal _ hd) ∧ Transcendental F (ofReal _ hd)′ := by
   obtain ⟨g,hg,h0,hm⟩ := obs
-  have hb : ∀ᶠ p : Params in 𝓝 base, 0 < p.2.1 :=
-    continuousAt_const.eventually_lt (by fun_prop) (by norm_num)
-  have hab : ∀ᶠ p : Params in 𝓝 base, p.2.1 < p.1 :=
-    ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by norm_num)
   have near : ∀ᶠ p : Params in 𝓝 base, positiveMeans p →
       (∀ w, E p (g p) ≤ E p w) ∧ fisher p = logNorm p (g p) := by
-    filter_upwards [hb,hab,hm,regular] with p b ab h reg huv
+    filter_upwards [second_variance_pos,variance_order,hm,regular] with p b ab h reg huv
     have least := (h huv).1.1
     have eq (k : ℝ) := logEnergy_eq (b.trans ab) b (reg k).1 ((reg k).2.1.trans (reg k).2.2)
     have hr (k : ℝ) : SPDDistance.radius (diagonalLift p.1 p.2.1 p.2.2.1 p.2.2.2 (g p)) ≤
@@ -272,7 +259,7 @@ theorem distance_of_obstruction (allowed : GermFieldClass) (obs : GermObstructio
     rw [fisher,(FisherDistance.minimizing_power (b.trans ab) b hr).1,
       SPDDistance.radius,ENNReal.toReal_ofReal (Real.sqrt_nonneg _),eq]
     rfl
-  have regs := near.and (hb.and (hab.and (regular.and trial_separation)))
+  have regs := near.and (second_variance_pos.and (variance_order.and (regular.and trial_separation)))
   filter_upwards [regs.eventually_nhds,analytic_norm hg h0,hm] with p rn ha h huv
   obtain ⟨hw,htr⟩ := (h huv).2
   let w (t : ℝ) := g (t,p.2)
@@ -305,7 +292,10 @@ theorem inverse_fisher_distance_obstruction :
         ∀ F : IntermediateField (RationalParameter p.1) (At p.1), RankOneInverseTower F →
           Transcendental F (ofReal _ hd) ∧ Transcendental F (ofReal _ hd)′ :=
   distance_of_obstruction (fun _ F ↦ RankOneInverseTower F) mixed_endpoint_obstruction
-    (fun _ F t ↦ closed_relative_tower F t)
+    (fun a F t ↦ by
+      let V : IntermediateField (Coefficients a) (At a) := closedStage F
+      have hV : RankOneInverseTower V := t.closedStage
+      exact hV.closed)
 
 /-- There is a nonempty open set in the four independent normalized coordinates
 on which the scalar distance and its derivative are both excluded. -/
@@ -318,20 +308,11 @@ theorem open_distance_of (allowed : GermFieldClass)
       ∃ hd : AnalyticAt ℝ (fun t => fisher (t,p.2)) p.1,
         ∀ F : IntermediateField (RationalParameter p.1) (At p.1), allowed p.1 F →
           Transcendental F (ofReal _ hd) ∧ Transcendental F (ofReal _ hd)′ := by
-  have hb : ∀ᶠ p : Params in 𝓝 base, 0 < p.2.1 :=
-    continuousAt_const.eventually_lt (by fun_prop) (by norm_num)
-  have hab : ∀ᶠ p : Params in 𝓝 base, p.2.1 < p.1 :=
-    ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by norm_num)
-  obtain ⟨V,inc,ho,hb⟩ := mem_nhds_iff.mp (hb.and (hab.and obs))
-  refine ⟨V ∩ {p | positiveMeans p}, ho.inter (isOpen_lt continuous_const
-    (show Continuous (fun p : Params => p.2.2.1*p.2.2.2) by fun_prop)),?_,?_⟩
-  · have ct : ContinuousAt (fun t : ℝ => ((8,2,t,t) : Params)) 0 := by fun_prop
-    have near := ct.tendsto.eventually (ho.mem_nhds hb)
-    have pos := (self_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Set.Ioi 0)
-    obtain ⟨t,v,gt⟩ := ((near.filter_mono nhdsWithin_le_nhds).and pos).exists
-    exact ⟨(8,2,t,t),v,mul_pos gt gt⟩
-  · intro p ⟨v,uv⟩
-    exact ⟨(inc v).1,(inc v).2.1,uv,(inc v).2.2 uv⟩
+  obtain ⟨V,inc,ho,hb⟩ := mem_nhds_iff.mp (second_variance_pos.and (variance_order.and obs))
+  obtain ⟨op,ne⟩ := positive_region ho hb
+  refine ⟨V ∩ {p | positiveMeans p},op,ne,?_⟩
+  intro p ⟨v,uv⟩
+  exact ⟨(inc v).1,(inc v).2.1,uv,(inc v).2.2 uv⟩
 
 theorem open_fisher_distance_obstruction :
     ∃ U : Set Params, IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, 0 < p.2.1 ∧ p.2.1 < p.1 ∧ positiveMeans p ∧

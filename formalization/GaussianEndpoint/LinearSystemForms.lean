@@ -10,6 +10,7 @@ noncomputable section
 
 variable {k K n : Type*} [Field k] [Field K] [Algebra k K] [Fintype n] [DecidableEq n]
 
+omit [DecidableEq n] in
 theorem leibniz_matrix {R : Type*} [CommRing R] [Algebra R K]
     (δ : Derivation R K K) (A B : Matrix n n K) :
     (A*B).map δ = A.map δ * B + A * B.map δ := by
@@ -65,6 +66,7 @@ theorem horizontal (A : Matrix n n k) (Y : Matrix n n K) (hY : IsUnit Y.det)
   rw [hc,hcomm,leibniz_matrix,hi,neg_mul,Matrix.mul_assoc,mul_sub]
   rw [sub_eq_add_neg, add_comm]
 
+omit [Differential k] [Differential K] [DifferentialAlgebra k K] in
 /-- Over a field generated algebraically by the entries of the fundamental
 matrix, its Maurer–Cartan entries span the entire cotangent space. -/
 theorem span_forms [CharZero k] (Y : Matrix n n K) (hY : IsUnit Y.det)
@@ -104,6 +106,7 @@ theorem exists_horizontal_basis [CharZero k] (A : Matrix n n k) (Y : Matrix n n 
   obtain ⟨l,j,h⟩ := each i
   exact h ▸ horizontal A Y hY eqn l j
 
+omit [Differential k] [Differential K] [DifferentialAlgebra k K] in
 private theorem translate_eval (Y : Matrix n n K) (hY : IsUnit Y.det)
     (σ : K ≃ₐ[k] K) (C : Matrix n n k) (hσ : Y.map σ = C.map (algebraMap k K) * Y)
     (δ : Derivation k K K) (i j : n) :
@@ -124,6 +127,7 @@ private theorem translate_eval (Y : Matrix n n K) (hY : IsUnit Y.det)
   simpa only [form, map_sum, map_smul, smul_eq_mul, Derivation.liftKaehlerDifferential_comp_D,
     Matrix.map_apply, Matrix.mul_apply] using congrFun (congrFun he i) j
 
+omit [Differential k] [Differential K] [DifferentialAlgebra k K] in
 /-- Left matrix translations preserve the coordinates of a coframe chosen
 from the entries of Y⁻¹ dY. These are field automorphisms over k. -/
 theorem coordinate_equivariance {S : Type*} (b : Module.Basis S K Ω[K⁄k])

@@ -1,5 +1,6 @@
 import GaussianEndpoint.AdmissibleTower
-import GaussianEndpoint.StrongEndpoint
+import GaussianEndpoint.ElementaryGerms
+import GaussianEndpoint.NormalizedDistance
 
 namespace GaussianEndpoint.FieldCopies
 open IntermediateField MeromorphicGerm Filter OutputGermField
@@ -47,10 +48,6 @@ theorem Reach.obstruction [CharZero k] [Differential A] [DifferentialAlgebra A K
     exact transcendental_strongly_normal D ih hrF
       (extendScalars inc) (fun x hx ↦ closed x hx) n
 
-local instance (a : ℝ) : Differential (RationalParameter a) :=
-  restrictedDifferential _ (rationalParameter_closed a)
-local instance (a : ℝ) : DifferentialAlgebra (RationalParameter a) (At a) :=
-  restrictedDifferential_algebra _ (rationalParameter_closed a)
 local instance (a : ℝ) : CharZero (RationalParameter a) :=
   charZero_of_injective_algebraMap (algebraMap ℂ (RationalParameter a)).injective
 

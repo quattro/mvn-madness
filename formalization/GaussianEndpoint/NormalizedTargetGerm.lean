@@ -48,3 +48,23 @@ theorem target_value {a : ℝ} (b u v : ℝ) (F : IntermediateField (RationalPar
 
 end
 end GaussianEndpoint.NormalizedWitness
+
+namespace GaussianEndpoint
+open MeromorphicGerm IntermediateField
+noncomputable section
+
+/-- Rational coordinates for the equal-mean witness with second variance two. -/
+def targetGerm {a : ℝ} (e : ℝ) (F : IntermediateField (RationalParameter a) (At a)) :
+    Midpoint.Coordinates F :=
+  let t := algebraMap (RationalParameter a) F (AdjoinSimple.gen ℂ (coordinate a))
+  let u := algebraMap (RationalParameter a) F (algebraMap ℂ (RationalParameter a) (e : ℂ))
+  ⟨t⁻¹, 0, 2⁻¹, t, 0, 2, u, u⟩
+
+theorem targetGerm_invertible {a : ℝ} (e : ℝ) (F : IntermediateField (RationalParameter a) (At a)) :
+    (targetGerm e F).p*(targetGerm e F).r-(targetGerm e F).q^2 ≠ 0 := by
+  simpa [targetGerm, NormalizedWitness.targetCoordinates, NormalizedWitness.parameter,
+    NormalizedWitness.constant] using
+    NormalizedWitness.targetCoordinates_invertible (by norm_num : (2 : ℝ) ≠ 0) e e F
+
+end
+end GaussianEndpoint

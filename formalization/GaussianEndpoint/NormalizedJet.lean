@@ -1,5 +1,6 @@
 import GaussianEndpoint.GermJet
-import GaussianEndpoint.NormalizedWitness
+import GaussianEndpoint.RatioRecovery
+import GaussianEndpoint.WitnessCurve
 
 /-! The symmetric spectral invariants and their first partial derivatives for arbitrary
 normalized bivariate endpoints. The coefficient map permits evaluation at a formal gauge. -/
@@ -90,9 +91,22 @@ theorem reciprocal_rep {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     RepresentsIn (Coefficients a) (fun t => (Real.sqrt (t*b))⁻¹) := by
   apply RepresentsIn.inv
   apply ((sqrt_coordinate_mem_coefficients ha).mul (RepresentsIn.const _ (Real.sqrt (b/2)))).congr
-  filter_upwards [lt_mem_nhds ha] with t ht
-  rw [← Real.sqrt_mul (by positivity)]
+  apply Filter.Eventually.of_forall
+  intro t
+  change Real.sqrt (2*t) * Real.sqrt (b/2) = Real.sqrt (t*b)
+  rw [← Real.sqrt_mul' _ (show 0 ≤ b/2 by positivity)]
   congr 1
   ring
 
 end GaussianEndpoint.NormalizedJet
+
+namespace GaussianEndpoint.NormalizedDistance
+open NormalizedWitness
+
+/-- The pointwise partial derivatives agree with evaluation of the polynomial jet. -/
+theorem jet_eq (p : Params) (w : ℝ) : jet p w = NormalizedJet.realJet p w := by
+  simp only [jet, NormalizedJet.realJet, NormalizedJet.sliceJet, RingHom.id_apply, S, P,
+    linearCoeff, quadCoeff, reciprocalRoot, spectralSum, spectralSumNumerator, spectralProduct,
+    div_eq_mul_inv]
+
+end GaussianEndpoint.NormalizedDistance

@@ -1,6 +1,5 @@
 import GaussianEndpoint.FieldCopies
 import GaussianEndpoint.FreshConstants
-import GaussianEndpoint.AlgebraicBase
 
 /-! The logarithmic derivative descends up to algebraicity in any
 extension generated up to algebraicity by constants. -/

@@ -1,5 +1,4 @@
 import GaussianEndpoint.MeromorphicGerm
-import GaussianEndpoint.DifferentialSubfield
 import GaussianEndpoint.AlgebraicBase
 import GaussianEndpoint.Tower
 
@@ -59,7 +58,7 @@ theorem base_obstruction {a : ℝ} (d : SpectralLogData (Coefficients a) (At a))
   intro hw
   let B := Coefficients a
   let F := RationalParameter a
-  letI : Algebra.IsAlgebraic B B⟮d.w⟯ := IntermediateField.isAlgebraic_adjoin_simple hw.isIntegral
+  let : Algebra.IsAlgebraic B B⟮d.w⟯ := IntermediateField.isAlgebraic_adjoin_simple hw.isIntegral
   have alg (z : At a) (h : IsAlgebraic B⟮d.w⟯ z) : IsAlgebraic B z :=
     (isIntegral_trans (R := B) z h.isIntegral).isAlgebraic
   have ax := alg d.X d.X_algebraic

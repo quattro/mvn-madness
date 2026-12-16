@@ -1,6 +1,5 @@
 import GaussianEndpoint.AffineFisher
 import GaussianEndpoint.IndependentSamples
-import GaussianEndpoint.ElementaryGerms
 
 /-! Scalar and Gaussian-coordinate formulas on a regular endpoint slice.
 Each branch of each coordinate may have its own differential field. -/
@@ -31,7 +30,6 @@ private theorem combine (op : ℝ → ℝ → ℝ)
     (hf : HasScalarFormula a f) (hg : HasScalarFormula a g) :
     HasScalarFormula a (fun t => op (f t) (g t)) := by
   classical
-  letI : CharZero (RationalParameter a) := charZero_of_injective_algebraMap (algebraMap ℂ (RationalParameter a)).injective
   obtain ⟨m,M,hM⟩ := hf
   obtain ⟨n,N,hN⟩ := hg
   let entry : Fin m × Fin n → ScalarMenuEntry a := fun ij =>
